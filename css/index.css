@@ -1,247 +1,136 @@
 /* ==========================================================================
-   index.html（入口）専用スタイル
-   - 導入1・2: 真っ暗な画面に文字 → 下から大きな泡が数個ゆっくり昇って過ぎ去る
-   - 導入3: 真っ暗な背景にキャラクター（仮図形）だけ＋会話吹き出し（背景の泡・魚ゼロ）
-   - チケット選び: 上下バー非表示・ホバー拡大なし・クリック/タップで直接選択
-   - 遷移演出: 右から大きな魚の大群が左へ流れ去り次ページへ遷移
+   index.html（入口）専用スタイル — 絵コンテ準拠
+   1. 最初の画面：白い背景に黒い文字で「ようこそ／ぷかぷか深海水族館へ」とだけ表示
+   2. 次の場面：真っ黒な背景。上部中央にキャラクター（白い丸＋三角の仮図形）。
+      下半分に横長のチケット3枚が、少し斜めに傾いて浮かぶように並ぶ
+   3. 会話の吹き出し：画面下に置く水色の角丸の大きなダイアログボックス（白い太めの枠線つき）
+   4. もぎり演出と、もぎった後に魚の大群が右から左へ流れる場面転換を維持
    ========================================================================== */
-
 body {
-  background: #070b12 !important;
-  color: #f0f7fc;
+  background: #05070c !important;
+  color: #f4fbff;
 }
-
-/* 全ステージを通じて背景の光・泡・小魚・上下バーを一切表示しない */
-.caustics-curtain,
-.ambient-deco-layer,
-.site-header,
-.site-footer,
+/* 入口画面では共通の背景装飾・上下バーを出さない */
 .entrance-chrome {
   display: none !important;
   opacity: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;
 }
-
 /* ==========================================================================
-   導入1・2：真っ暗な画面＋文字＋下から大きな泡がゆっくり昇って過ぎ去る演出
+   1. 最初の画面：白い背景に黒い文字で「ようこそ／ぷかぷか深海水族館へ」とだけ表示
    ========================================================================== */
-.opening-curtain {
+.white-opening-curtain {
   position: fixed;
   inset: 0;
   z-index: 120;
-  background: #070b12;
+  background: #ffffff;
+  color: #11161d;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 2rem;
-  overflow: hidden;
+  text-align: center;
   opacity: 1;
   visibility: visible;
-  transition: opacity 0.75s ease, visibility 0.75s ease;
+  transition: opacity 0.85s ease, visibility 0.85s ease;
 }
-
-.opening-curtain.is-hidden {
+.white-opening-curtain.is-hidden {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
 }
-
-.opening-stage {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-}
-
-.opening-lines {
+.white-opening-curtain__text {
   margin: 0;
   font-family: var(--font-rounded);
-  font-size: clamp(1.3rem, 3.2vw, 2.05rem);
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
   font-weight: 700;
-  line-height: 2.15;
-  letter-spacing: 0.08em;
-  color: #f4fbff;
-  text-shadow: 0 0 22px rgba(143, 216, 247, 0.32);
-  transition: opacity 0.95s ease, transform 0.95s ease;
+  line-height: 2.05;
+  letter-spacing: 0.1em;
+  color: #11161d;
 }
-
-.opening-lines.is-fading {
-  opacity: 0;
-  transform: translateY(-14px);
-}
-
-.opening-bubbles {
-  position: fixed;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.passing-bubble {
-  position: absolute;
-  bottom: -240px;
-  border-radius: 50%;
-  border: 2.5px solid rgba(196, 238, 255, 0.65);
-  background: radial-gradient(
-    circle at 32% 28%,
-    rgba(255, 255, 255, 0.55) 0%,
-    rgba(143, 216, 247, 0.22) 38%,
-    rgba(83, 184, 232, 0.06) 72%,
-    rgba(196, 238, 255, 0.28) 100%
-  );
-  box-shadow:
-    inset 0 0 28px rgba(255, 255, 255, 0.25),
-    0 0 32px rgba(111, 205, 247, 0.16);
-  animation: bigBubblePassUp var(--dur, 3.2s) cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--delay, 0s) forwards;
-}
-
-.passing-bubble::after {
-  content: "";
-  position: absolute;
-  top: 16%;
-  left: 20%;
-  width: 24%;
-  height: 15%;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.72);
-  transform: rotate(-28deg);
-}
-
-@keyframes bigBubblePassUp {
-  0% {
-    transform: translate3d(0, 0, 0) scale(0.92);
-    opacity: 0;
-  }
-  15% {
-    opacity: 0.92;
-  }
-  85% {
-    opacity: 0.88;
-  }
-  100% {
-    transform: translate3d(var(--drift, 24px), calc(-100vh - 460px), 0) scale(1.06);
-    opacity: 0;
-  }
-}
-
 /* ==========================================================================
-   導入3：真っ暗な背景にキャラクター（仮図形）だけ＋会話吹き出し
+   2. 真っ黒な背景：上部中央にキャラクター（白い丸＋三角の仮図形）
    ========================================================================== */
 .entrance-main {
   min-height: 100vh;
+  background: #05070c;
   display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.4rem, 3.5vh, 2.4rem) 1rem clamp(1.2rem, 3vh, 2rem);
+}
+.entrance-stage {
+  width: min(100%, 1040px);
+  min-height: calc(100vh - 3.6rem);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.4rem;
+}
+.gate-character-scene {
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 2rem 1rem;
-  background: #070b12;
-}
-
-.entrance-stage {
-  width: min(100%, 980px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2.2rem;
-}
-
-.gate-character-scene {
-  width: min(100%, 720px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.25rem;
+  padding-top: 0.4rem;
   opacity: 0;
   transform: translateY(10px);
   transition: opacity 0.65s ease, transform 0.65s ease;
 }
-
 body[data-stage="dialogue"] .gate-character-scene,
 body[data-stage="ready"] .gate-character-scene {
   opacity: 1;
   transform: translateY(0);
 }
-
 .character-spot {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.45rem;
 }
-
 .character-figure {
-  width: 172px;
-  height: 172px;
-  border-radius: 50%;
-  border: 2.5px dashed rgba(143, 216, 247, 0.45);
-  background: radial-gradient(circle at 50% 42%, rgba(83, 184, 232, 0.14), rgba(7, 11, 18, 0.9) 74%);
   display: flex;
   align-items: center;
   justify-content: center;
+  filter: drop-shadow(0 0 24px rgba(255, 255, 255, 0.22));
 }
-
 .character-placeholder-label {
   font-family: var(--font-rounded);
   font-size: 0.76rem;
-  color: rgba(214, 239, 255, 0.72);
-  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.72);
+  letter-spacing: 0.08em;
 }
-
-.gate-dialogue-wrap {
+/* ==========================================================================
+   2. 下半分：横長のチケット3枚が、少し斜めに傾いて浮かぶように並ぶ
+   ========================================================================== */
+.ticket-selection-area {
   width: 100%;
   display: flex;
   justify-content: center;
-}
-
-.gate-speech-bubble {
-  width: min(100%, 640px);
-  padding: 1.35rem 1.75rem;
-  border-radius: 28px;
-  background: rgba(16, 26, 42, 0.94);
-  border: 2.5px solid rgba(143, 216, 247, 0.55);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
-  text-align: center;
-}
-
-.gate-speech-bubble__text {
-  margin: 0;
-  min-height: 1.8em;
-  font-family: var(--font-body);
-  font-size: clamp(1rem, 2.2vw, 1.14rem);
-  font-weight: 500;
-  color: #f4fbff;
-  line-height: 1.8;
-}
-
-/* ==========================================================================
-   横長チケット3枚の選択エリア（ホバー演出なし・クリック/タップで直接選択）
-   ========================================================================== */
-.ticket-selection-area {
-  width: min(100%, 980px);
-  display: flex;
-  flex-direction: column;
   align-items: center;
+  padding: 0.5rem 0;
   opacity: 0;
   visibility: hidden;
   transform: translateY(14px);
   pointer-events: none;
   transition: opacity 0.65s ease, transform 0.65s ease, visibility 0.65s ease;
 }
-
 body[data-stage="ready"] .ticket-selection-area {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
   pointer-events: auto;
 }
-
 .mini-ticket-row {
   width: 100%;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.15rem;
+  gap: 1.5rem;
+  align-items: center;
 }
-
 .mini-ticket {
   position: relative;
   display: grid;
@@ -257,26 +146,41 @@ body[data-stage="ready"] .ticket-selection-area {
   text-align: left;
   cursor: pointer;
   overflow: hidden;
-  box-shadow: 0 6px 0 #70bee3, 0 12px 24px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 7px 0 #70bee3, 0 16px 30px rgba(0, 0, 0, 0.65);
 }
-
+/* 少し斜めに傾いて浮かぶ配置 */
+.mini-ticket--left {
+  transform: rotate(-4.5deg) translateY(6px);
+  animation: ticketFloatLeft 4.4s ease-in-out infinite alternate;
+}
 .mini-ticket--center {
   border-color: #ffad95;
-  box-shadow: 0 6px 0 #de8870, 0 12px 24px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 7px 0 #de8870, 0 16px 30px rgba(0, 0, 0, 0.65);
+  transform: rotate(2.8deg) translateY(-8px);
+  animation: ticketFloatCenter 4.8s ease-in-out infinite alternate;
 }
-
 .mini-ticket--right {
   border-color: #7cd6be;
-  box-shadow: 0 6px 0 #54b299, 0 12px 24px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 7px 0 #54b299, 0 16px 30px rgba(0, 0, 0, 0.65);
+  transform: rotate(-3.2deg) translateY(4px);
+  animation: ticketFloatRight 4.6s ease-in-out infinite alternate;
 }
-
-/* ホバー・フォーカスでの拡大や文字出現演出は行わない */
-.mini-ticket:hover,
+@keyframes ticketFloatLeft {
+  0% { transform: rotate(-4.5deg) translateY(6px); }
+  100% { transform: rotate(-3.2deg) translateY(-4px); }
+}
+@keyframes ticketFloatCenter {
+  0% { transform: rotate(2.8deg) translateY(-8px); }
+  100% { transform: rotate(4deg) translateY(2px); }
+}
+@keyframes ticketFloatRight {
+  0% { transform: rotate(-3.2deg) translateY(4px); }
+  100% { transform: rotate(-1.8deg) translateY(-6px); }
+}
 .mini-ticket:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.85);
-  outline-offset: 2px;
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
 }
-
 .mini-ticket__main {
   padding: 0.8rem 0.9rem;
   display: flex;
@@ -284,7 +188,6 @@ body[data-stage="ready"] .ticket-selection-area {
   justify-content: space-between;
   gap: 0.42rem;
 }
-
 .mini-ticket__kicker {
   font-family: var(--font-rounded);
   font-size: 0.68rem;
@@ -292,7 +195,6 @@ body[data-stage="ready"] .ticket-selection-area {
   color: var(--water-deep);
   letter-spacing: 0.08em;
 }
-
 .mini-ticket__art {
   display: flex;
   align-items: center;
@@ -302,19 +204,16 @@ body[data-stage="ready"] .ticket-selection-area {
   border: 1.5px dashed rgba(83, 184, 232, 0.45);
   background: #f4fbff;
 }
-
 .mini-ticket__art svg {
   width: 56px;
   height: 34px;
   flex-shrink: 0;
 }
-
 .mini-ticket__art-label {
   font-family: var(--font-rounded);
   font-size: 0.68rem;
   color: var(--ink-soft);
 }
-
 .mini-ticket__dest {
   display: block;
   font-family: var(--font-rounded);
@@ -323,7 +222,6 @@ body[data-stage="ready"] .ticket-selection-area {
   line-height: 1.38;
   color: var(--ink-main);
 }
-
 .mini-ticket__stub {
   display: flex;
   align-items: center;
@@ -336,21 +234,59 @@ body[data-stage="ready"] .ticket-selection-area {
   writing-mode: vertical-rl;
   color: var(--water-deep);
 }
-
 .mini-ticket--center .mini-ticket__stub {
   border-left-color: #ffad95;
   background: #fff2ed;
   color: #c25b3e;
 }
-
 .mini-ticket--right .mini-ticket__stub {
   border-left-color: #7cd6be;
   background: #eafbf6;
   color: #2c886f;
 }
-
 /* ==========================================================================
-   拡大チケットモーダル＆横長もぎりギミック
+   3. 画面下の水色の角丸の大きなダイアログボックス（白い太めの枠線つき）
+   ========================================================================== */
+.gate-dialogue-dock {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+body[data-stage="dialogue"] .gate-dialogue-dock,
+body[data-stage="ready"] .gate-dialogue-dock {
+  opacity: 1;
+  transform: translateY(0);
+}
+.gate-dialogue-box {
+  width: min(100%, 880px);
+  min-height: 118px;
+  padding: 1.5rem 2rem;
+  border-radius: 34px;
+  background: linear-gradient(180deg, #98e0ff 0%, #63c6f2 100%);
+  border: 6px solid #ffffff;
+  box-shadow:
+    0 10px 0 #2d8fbb,
+    0 18px 36px rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.gate-dialogue-box__text {
+  margin: 0;
+  min-height: 1.8em;
+  font-family: var(--font-rounded);
+  font-size: clamp(1.06rem, 2.4vw, 1.32rem);
+  font-weight: 700;
+  color: #133146;
+  line-height: 1.85;
+  letter-spacing: 0.04em;
+}
+/* ==========================================================================
+   4. 拡大チケットモーダル＆横長もぎりギミック
    ========================================================================== */
 .ticket-modal {
   position: fixed;
@@ -360,26 +296,23 @@ body[data-stage="ready"] .ticket-selection-area {
   align-items: center;
   justify-content: center;
   padding: 1.2rem;
-  background: rgba(7, 11, 18, 0.86);
+  background: rgba(5, 7, 12, 0.86);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.25s ease, visibility 0.25s ease;
 }
-
 .ticket-modal.is-open {
   opacity: 1;
   visibility: visible;
 }
-
 .ticket-modal__stage {
   width: min(100%, 740px);
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
-
 .ticket-modal__topbar {
   display: flex;
   flex-wrap: wrap;
@@ -387,7 +320,6 @@ body[data-stage="ready"] .ticket-selection-area {
   justify-content: space-between;
   gap: 0.75rem;
 }
-
 .ticket-modal__hint {
   margin: 0;
   font-family: var(--font-rounded);
@@ -395,14 +327,12 @@ body[data-stage="ready"] .ticket-selection-area {
   font-weight: 700;
   color: #eaf6ff;
 }
-
 .zoomed-ticket {
   display: grid;
   grid-template-columns: 1fr 220px;
   color: var(--ink-main);
   filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.55));
 }
-
 .zoomed-ticket__main {
   padding: 1.5rem 1.6rem;
   border-radius: 30px 0 0 30px;
@@ -413,14 +343,12 @@ body[data-stage="ready"] .ticket-selection-area {
   flex-direction: column;
   gap: 0.65rem;
 }
-
 .zoomed-ticket__eyebrow {
   font-family: var(--font-rounded);
   font-size: 0.78rem;
   font-weight: 700;
   color: var(--water-deep);
 }
-
 .zoomed-ticket__visual {
   height: 144px;
   border-radius: 22px;
@@ -432,31 +360,26 @@ body[data-stage="ready"] .ticket-selection-area {
   justify-content: center;
   gap: 0.4rem;
 }
-
 .zoomed-ticket__visual svg {
   width: 96px;
   height: 74px;
 }
-
 .zoomed-ticket__title {
   margin: 0;
   font-family: var(--font-rounded);
   font-size: clamp(1.22rem, 2.5vw, 1.62rem);
   font-weight: 700;
 }
-
 .zoomed-ticket__desc {
   margin: 0;
   font-size: 0.88rem;
   color: var(--ink-soft);
   line-height: 1.65;
 }
-
 .zoomed-ticket__stub-wrap {
   display: flex;
   align-items: stretch;
 }
-
 .perforation-line {
   position: relative;
   width: 22px;
@@ -467,8 +390,6 @@ body[data-stage="ready"] .ticket-selection-area {
   align-items: center;
   justify-content: center;
 }
-
-.perforation-line::before,
 .perforation-line::after {
   content: "";
   position: absolute;
@@ -477,18 +398,15 @@ body[data-stage="ready"] .ticket-selection-area {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #070b12;
+  background: #05070c;
   border: 3px solid #9bdaf7;
 }
-
 .perforation-line::before {
   top: -12px;
 }
-
 .perforation-line::after {
   bottom: -12px;
 }
-
 .perforation-dots {
   width: 3px;
   height: calc(100% - 26px);
@@ -499,7 +417,6 @@ body[data-stage="ready"] .ticket-selection-area {
   );
   position: relative;
 }
-
 .perforation-progress {
   position: absolute;
   top: 0;
@@ -510,7 +427,6 @@ body[data-stage="ready"] .ticket-selection-area {
   background: var(--btn-coral);
   transition: height 0.06s linear;
 }
-
 .zoomed-ticket__stub {
   flex: 1;
   padding: 1.4rem 1.15rem;
@@ -534,18 +450,15 @@ body[data-stage="ready"] .ticket-selection-area {
   transform-origin: top left;
   transition: transform 0.25s ease, opacity 0.25s ease;
 }
-
 .zoomed-ticket__stub.is-dragging {
   cursor: grabbing;
   transition: none;
 }
-
 .zoomed-ticket__stub.is-torn {
   transform: translate(90px, 75px) rotate(24deg) !important;
   opacity: 0;
   pointer-events: none;
 }
-
 .stub-grip {
   display: flex;
   flex-direction: column;
@@ -556,26 +469,22 @@ body[data-stage="ready"] .ticket-selection-area {
   font-weight: 700;
   color: var(--water-deep);
 }
-
 .stub-grip__bars {
   display: flex;
   gap: 4px;
 }
-
 .stub-grip__bars span {
   width: 3px;
   height: 18px;
   border-radius: 999px;
   background: #53b8e8;
 }
-
 .stub-meter {
   width: 100%;
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
 }
-
 .stub-meter__track {
   width: 100%;
   height: 8px;
@@ -583,21 +492,18 @@ body[data-stage="ready"] .ticket-selection-area {
   background: rgba(83, 184, 232, 0.22);
   overflow: hidden;
 }
-
 .stub-meter__fill {
   width: 0%;
   height: 100%;
   background: var(--btn-coral);
   transition: width 0.06s linear;
 }
-
 .stub-meter__text {
   font-family: var(--font-rounded);
   font-size: 0.72rem;
   font-weight: 700;
   color: var(--ink-soft);
 }
-
 .ticket-modal__status {
   min-height: 1.5rem;
   margin: 0;
@@ -607,9 +513,8 @@ body[data-stage="ready"] .ticket-selection-area {
   color: #eaf6ff;
   text-align: center;
 }
-
 /* ==========================================================================
-   チケットもぎり後：右から大きな魚の大群が左へ流れ去る場面転換
+   4. チケットもぎり後：右から大きな魚の大群が左へ流れ去る場面転換
    ========================================================================== */
 .fish-school-transition {
   position: fixed;
@@ -620,12 +525,10 @@ body[data-stage="ready"] .ticket-selection-area {
   opacity: 0;
   visibility: hidden;
 }
-
 .fish-school-transition.is-active {
   opacity: 1;
   visibility: visible;
 }
-
 .fish-school-curtain {
   position: absolute;
   top: 0;
@@ -641,58 +544,53 @@ body[data-stage="ready"] .ticket-selection-area {
   );
   animation: fishSchoolCurtainSweep 1.65s cubic-bezier(0.32, 0.04, 0.22, 1) forwards;
 }
-
 .transition-big-fish {
   position: absolute;
   left: 102vw;
   filter: drop-shadow(0 8px 18px rgba(17, 68, 99, 0.28));
   animation: bigFishSwimLeft var(--dur, 1.45s) cubic-bezier(0.28, 0.06, 0.24, 1) var(--delay, 0s) forwards;
 }
-
 @keyframes fishSchoolCurtainSweep {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-155vw, 0, 0);
-  }
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-155vw, 0, 0); }
 }
-
 @keyframes bigFishSwimLeft {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(-85vw, var(--wave-y, -12px), 0);
-  }
-  100% {
-    transform: translate3d(-185vw, 0, 0);
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-85vw, var(--wave-y, -12px), 0); }
+  100% { transform: translate3d(-185vw, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mini-ticket--left,
+  .mini-ticket--center,
+  .mini-ticket--right {
+    animation: none !important;
   }
 }
-
 @media (max-width: 860px) {
   .mini-ticket-row {
     grid-template-columns: 1fr;
     max-width: 380px;
   }
+  .mini-ticket--left,
+  .mini-ticket--center,
+  .mini-ticket--right {
+    transform: none;
+    animation: none;
+  }
 }
-
 @media (max-width: 700px) {
   .zoomed-ticket {
     grid-template-columns: 1fr;
   }
-
   .zoomed-ticket__main {
     border-radius: 26px 26px 0 0;
     border-right: 3px solid #9bdaf7;
     border-bottom: none;
     padding: 1.3rem 1.2rem;
   }
-
   .zoomed-ticket__stub-wrap {
     flex-direction: column;
   }
-
   .perforation-line {
     width: 100%;
     height: 22px;
@@ -701,13 +599,11 @@ body[data-stage="ready"] .ticket-selection-area {
     border-left: 3px solid #9bdaf7;
     border-right: 3px solid #9bdaf7;
   }
-
   .perforation-line::before {
     top: 50%;
     left: -12px;
     transform: translateY(-50%);
   }
-
   .perforation-line::after {
     top: 50%;
     bottom: auto;
@@ -715,7 +611,6 @@ body[data-stage="ready"] .ticket-selection-area {
     right: -12px;
     transform: translateY(-50%);
   }
-
   .perforation-dots {
     width: calc(100% - 26px);
     height: 3px;
@@ -725,7 +620,6 @@ body[data-stage="ready"] .ticket-selection-area {
       transparent 6px 13px
     );
   }
-
   .perforation-progress {
     top: -2px;
     left: 0;
@@ -733,7 +627,6 @@ body[data-stage="ready"] .ticket-selection-area {
     height: 7px;
     transition: width 0.06s linear;
   }
-
   .zoomed-ticket__stub {
     border-radius: 0 0 26px 26px;
     border-left: 3px solid #9bdaf7;
