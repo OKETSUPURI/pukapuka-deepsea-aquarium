@@ -1,956 +1,877 @@
 /* ==========================================================================
-   ayanoreo.html（あやのれお公式ウェブサイト）専用スタイル
-   - イラスト・3D: 美術館のように額縁／展示台が横に並び、縦スクロール連動で左から右へ横移動
-   - 漫画: 本屋さんのように木の棚に本の表紙が並び、タップすると本が開く
-   - 曲・映像: 映画館のようにNetflix風にサムネが並び、カチンコ演出後に再生エリアが開く
+   ayanoreo.html（1階 美術館）専用スタイル — 絵コンテ準拠
+   1. 入るとまず案内人のダイアログが出る
+   2. 古い地図のようなベージュの紙に描かれた間取り図マップ（古地図風ボード）
+   3. ジャンルを選ぶと下に「展示室」の背景が描かれた世界が開く（イラスト／3D／漫画／曲・映像）
+   4. 仮の素材・作品をすべてプレースホルダーで表現（作品カード・3D台座・本・映画館シアター）
+   5. 漫画用：本が開いてサンプルページが読めるモーダル
+   6. 曲・映像用：下から出てくるカチンコ（クラッパーボード）演出レイヤー
    ========================================================================== */
-
-/* 入口の質問ダイアログ */
-.origin-dialog {
-  padding: 2.1rem clamp(1.1rem, 3vw, 2.3rem) 2.4rem;
-  border-radius: 44px 40px 46px 38px;
-  background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.96), rgba(225, 246, 255, 0.9) 75%);
-  border: 4px solid #ffffff;
-  box-shadow: 0 11px 0 rgba(128, 206, 242, 0.6), 0 20px 40px rgba(37, 126, 168, 0.18);
-  text-align: center;
-  margin-bottom: 2.4rem;
+.museum-guide-section {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 0.85rem;
+  align-items: flex-start;
+  padding: 0.7rem 0 1.5rem;
 }
-
-.origin-dialog__question {
-  margin: 0 0 0.55rem;
-  font-family: var(--font-rounded);
-  font-size: clamp(1.22rem, 2.6vw, 1.72rem);
-  font-weight: 700;
-  color: var(--ink-main);
-}
-
-.origin-dialog__hint {
-  margin: 0 auto 1.8rem;
-  max-width: 600px;
-  font-size: 0.9rem;
-  color: var(--ink-soft);
-}
-
-/* 4つのジャンルボタン */
-.genre-choices {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 1.4rem 1.6rem;
-}
-
-.genre-object-btn {
-  border: 4px solid #ffffff;
-  font-family: var(--font-rounded);
-  color: var(--ink-main);
-  cursor: pointer;
+.museum-guide-avatar {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
-  text-align: center;
-  transition: transform 0.14s ease, box-shadow 0.14s ease;
-  user-select: none;
+  gap: 0.2rem;
 }
-
-.genre-object-btn svg {
-  width: 54px;
-  height: 46px;
-}
-
-.genre-object-btn__label {
-  font-size: 1.06rem;
-  font-weight: 700;
-}
-
-.genre-object-btn__sub {
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 0.12rem 0.62rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.85);
-  color: var(--ink-soft);
-}
-
-.genre-object-btn--illust {
-  width: 174px;
-  height: 174px;
+.museum-guide-avatar__circle {
+  width: 76px;
+  height: 76px;
   border-radius: 50%;
-  background: linear-gradient(160deg, #effaff 0%, #c8eeff 100%);
-  box-shadow: 0 8px 0 #7ec4e6, 0 14px 26px rgba(37, 126, 168, 0.2);
-}
-
-.genre-object-btn--3d {
-  width: 184px;
-  min-height: 166px;
-  padding: 1rem;
-  border-radius: 34px 14px 34px 14px;
-  background: linear-gradient(160deg, #f3f6ff 0%, #dce6ff 100%);
-  box-shadow: 0 8px 0 #95ace6, 0 14px 26px rgba(74, 102, 178, 0.2);
-}
-
-.genre-object-btn--manga {
-  width: 184px;
-  min-height: 166px;
-  padding: 1rem;
-  border-radius: 22px 30px 20px 28px;
-  background: linear-gradient(160deg, #fffaf4 0%, #ffe6dc 100%);
-  box-shadow: 0 8px 0 #d98d7b, 0 14px 26px rgba(212, 107, 77, 0.18);
-}
-
-.genre-object-btn--media {
-  width: 178px;
-  height: 174px;
-  border-radius: 32px;
-  background: linear-gradient(160deg, #eefcf8 0%, #c4f2e5 100%);
-  box-shadow: 0 8px 0 #72c4ae, 0 14px 26px rgba(55, 157, 129, 0.2);
-}
-
-.genre-object-btn:hover {
-  transform: translateY(-2px);
-}
-
-.genre-object-btn:active,
-.genre-object-btn.is-selected {
-  transform: translateY(5px);
-  outline: 3px solid var(--water-deep);
-}
-
-/* サマリーバー */
-.works-stage {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
-
-.works-stage.is-hidden {
-  display: none;
-}
-
-.works-summary {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1.15rem 1.6rem;
-  border-radius: 999px;
-  background: var(--glass-pure);
+  background: linear-gradient(180deg, #dff6ff 0%, #a5dcf6 100%);
   border: 3px solid #ffffff;
-  box-shadow: 0 8px 0 rgba(128, 206, 242, 0.55), 0 14px 28px rgba(37, 126, 168, 0.14);
-}
-
-.works-summary__title {
-  margin: 0;
-  font-family: var(--font-rounded);
-  font-size: 1.24rem;
-  font-weight: 700;
-}
-
-.works-summary__meta {
-  margin: 0.15rem 0 0;
-  font-size: 0.84rem;
-  color: var(--ink-soft);
-}
-
-/* ==========================================================================
-   1 & 2. 美術館ギャラリー（イラスト／3D）：縦スクロール連動で左から右へ横移動
-   ========================================================================== */
-.museum-scroll-runway {
-  position: relative;
-  width: 100%;
-  /* JSでトラック幅に応じて高さを設定 */
-  min-height: 220vh;
-}
-
-.museum-sticky-hall {
-  position: sticky;
-  top: 0;
-  height: 100vh;
+  box-shadow: 0 7px 0 #70bee3, 0 12px 26px rgba(0, 0, 0, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  background:
-    radial-gradient(ellipse 70% 35% at 50% 0%, rgba(255, 255, 255, 0.92), transparent 72%),
-    linear-gradient(180deg, #f5fbff 0%, #e1f4ff 78%, #d2c1a6 78.5%, #bfa682 100%);
-  border-top: 4px solid #ffffff;
-  border-bottom: 4px solid #ffffff;
 }
-
-.museum-hall-hud {
-  position: absolute;
-  top: 1.25rem;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(100% - 2rem, 1080px);
-  display: flex;
-  flex-wrap: wrap;
+.museum-guide-avatar__circle svg {
+  width: 64px;
+  height: 64px;
+}
+.museum-speaker-tag {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem;
-  z-index: 4;
-  padding: 0.55rem 1.2rem;
+  gap: 0.35rem;
+  padding: 0.28rem 0.65rem;
+  margin-bottom: 0.4rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.88);
-  border: 2px solid #ffffff;
-  box-shadow: 0 6px 16px rgba(37, 126, 168, 0.14);
-}
-
-.museum-hall-hud__badge {
+  background: var(--btn-deepsea);
+  color: #ffffff;
   font-family: var(--font-rounded);
-  font-size: 0.82rem;
   font-weight: 700;
-  color: var(--water-deep);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
 }
-
-.museum-hall-hud__guide {
-  font-size: 0.8rem;
-  color: var(--ink-soft);
+.museum-speaker-tag::before {
+  content: "●";
+  font-size: 0.6rem;
+  color: #ff8e72;
 }
-
-.museum-track {
-  display: flex;
-  align-items: center;
-  gap: clamp(2rem, 4vw, 3.6rem);
-  padding: 2.5rem 12vw 3.5rem;
-  width: max-content;
-  will-change: transform;
-}
-
-/* セクション区切り柱（ワーク → 二次創作） */
-.museum-wing-divider {
+.museum-guide-bubble-wrap {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
-  min-width: 190px;
-  padding: 1.6rem 1.2rem;
-  border-radius: 95px 95px 18px 18px;
-  background: rgba(255, 255, 255, 0.92);
-  border: 3px solid #ffffff;
-  box-shadow: 0 10px 0 #8ccce9, 0 18px 30px rgba(37, 126, 168, 0.16);
-  text-align: center;
+  align-items: flex-start;
 }
-
-.museum-wing-divider__step {
-  font-family: var(--font-rounded);
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--water-deep);
-  letter-spacing: 0.08em;
-}
-
-.museum-wing-divider__name {
-  margin: 0;
-  font-family: var(--font-rounded);
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--ink-main);
-}
-
-/* 美術館の額縁（イラスト用） */
-.museum-frame-unit {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  width: clamp(270px, 30vw, 350px);
-  flex-shrink: 0;
-}
-
-.museum-frame-outer {
+.museum-guide-bubble {
   width: 100%;
-  padding: 16px;
-  border-radius: 14px;
-  background: linear-gradient(145deg, #f3d7b3 0%, #c8965e 52%, #9e6c3a 100%);
-  border: 3px solid #fff6e5;
-  box-shadow:
-    0 18px 34px rgba(33, 65, 89, 0.24),
-    inset 0 2px 4px rgba(255, 255, 255, 0.65);
-}
-
-.museum-frame-outer--3d {
-  border-radius: 26px;
-  background: linear-gradient(145deg, #dce6ff 0%, #8fa7e6 55%, #5b74b8 100%);
-  border-color: #ffffff;
-}
-
-.museum-frame-mat {
-  padding: 16px;
-  border-radius: 6px;
-  background: #fffdf9;
-  box-shadow: inset 0 3px 10px rgba(33, 65, 89, 0.16);
-}
-
-.museum-frame-outer--3d .museum-frame-mat {
-  border-radius: 16px;
-  background: radial-gradient(circle at 50% 35%, #ffffff 0%, #eef3ff 100%);
-}
-
-.museum-canvas-placeholder {
-  aspect-ratio: 4 / 3;
-  border-radius: 4px;
-  border: 2px dashed rgba(83, 184, 232, 0.45);
-  background: linear-gradient(180deg, #effaff 0%, #d8f1ff 100%);
+  min-height: 88px;
+  padding: 1.25rem 1.45rem;
+  border-radius: 16px 22px 22px 22px;
+  background: linear-gradient(180deg, #ffffff 0%, #e8f6ff 100%);
+  border: 3px solid #9bdaf7;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  padding: 0.8rem;
+  position: relative;
 }
-
-.museum-frame-outer--3d .museum-canvas-placeholder {
-  border-color: rgba(73, 102, 178, 0.45);
-  background: linear-gradient(180deg, #f5f7ff 0%, #e1e8ff 100%);
+.museum-guide-bubble::after {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 22px;
+  width: 20px;
+  height: 20px;
+  background: #ffffff;
+  border-left: 3px solid #9bdaf7;
+  border-bottom: 3px solid #9bdaf7;
+  transform: rotate(45deg);
 }
-
-.museum-canvas-placeholder svg {
-  width: 112px;
-  height: 82px;
+.museum-guide-bubble__text {
+  margin: 0;
+  min-height: 2.4em;
+  font-family: var(--font-rounded);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #214159;
+  line-height: 1.85;
 }
-
-.museum-placard {
-  width: 88%;
-  padding: 0.72rem 1rem;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.94);
-  border: 2px solid #ffffff;
-  box-shadow: 0 6px 14px rgba(33, 65, 89, 0.14);
-  text-align: left;
+.antique-map-board {
+  position: relative;
+  margin: 0.4rem 0 2rem;
+  padding: 1.3rem 1.4rem 1.5rem;
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 30%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, #efe0c2 0%, #e2cda3 58%, #d6ba8d 100%);
+  border: 2px solid #8b6943;
+  box-shadow:
+    inset 0 0 40px rgba(111, 80, 48, 0.28),
+    0 12px 0 #6f5030,
+    0 20px 32px rgba(0, 0, 0, 0.22);
 }
-
-.museum-placard__tag {
-  display: inline-block;
+.antique-map-board::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(111, 80, 48, 0.14) 1px, transparent 1px);
+  background-size: 13px 13px;
+  opacity: 0.6;
+}
+.antique-map-board__head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.7rem;
+}
+.antique-map-board__kicker {
+  display: block;
   font-family: var(--font-rounded);
   font-size: 0.68rem;
   font-weight: 700;
-  color: var(--water-deep);
-  margin-bottom: 0.15rem;
+  color: #7a5a34;
+  letter-spacing: 0.14em;
 }
-
-.museum-placard__title {
+.antique-map-board__title {
   margin: 0;
   font-family: var(--font-rounded);
-  font-size: 0.98rem;
-  font-weight: 700;
-  color: var(--ink-main);
+  font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+  color: #4b3a23;
 }
-
-.museum-placard__desc {
-  margin: 0.2rem 0 0;
-  font-size: 0.78rem;
-  color: var(--ink-soft);
-  line-height: 1.5;
-}
-
-/* ==========================================================================
-   3. 本屋さんギャラリー（漫画）：書棚に表紙が並び、タップで本が開く
-   ========================================================================== */
-.bookstore-world {
-  display: flex;
-  flex-direction: column;
-  gap: 2.6rem;
-  padding-bottom: 2rem;
-}
-
-.bookshelf-unit {
-  padding: 1.6rem clamp(1rem, 3vw, 2rem) 0;
-  border-radius: 28px 28px 18px 18px;
-  background: linear-gradient(180deg, #fff9f0 0%, #f5e5ce 100%);
-  border: 4px solid #ffffff;
-  box-shadow: 0 12px 0 #b8844c, 0 20px 36px rgba(133, 87, 43, 0.2);
-}
-
-.bookshelf-unit__header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem;
-  margin-bottom: 1.3rem;
-}
-
-.bookshelf-unit__pop {
+.antique-map-board__compass {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #f9efd9;
+  border: 2px solid #8b6943;
+  color: #6f5030;
   font-family: var(--font-rounded);
-  font-size: 0.78rem;
   font-weight: 700;
-  padding: 0.28rem 0.85rem;
-  border-radius: 999px;
-  background: #ff9a7b;
-  color: #ffffff;
-  box-shadow: 0 3px 0 #d46b4d;
-}
-
-.bookshelf-row {
+  font-size: 0.92rem;
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  align-items: flex-end;
-  gap: 1.8rem 2.2rem;
-  padding: 0.5rem 0.5rem 1.35rem;
+  box-shadow: 0 4px 0 rgba(111, 80, 48, 0.6);
 }
-
-.book-cover-btn {
+.antique-floorplan-wrap {
   position: relative;
-  width: 196px;
-  padding: 0;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  text-align: left;
-  transition: transform 0.2s ease;
+  z-index: 1;
+  overflow-x: auto;
+  scrollbar-width: thin;
 }
-
-.book-cover-btn:hover,
-.book-cover-btn:focus-visible {
-  transform: translateY(-8px) rotate(-1.5deg);
+.antique-floorplan-svg {
+  display: block;
+  width: 100%;
+  min-width: 640px;
+  height: auto;
+}
+.map-room__name {
+  font-family: var(--font-rounded);
+  font-size: 15px;
+  font-weight: 700;
+  fill: #4b3a23;
+}
+.map-room__name--lg {
+  font-size: 17px;
+}
+.map-room__sub {
+  font-family: var(--font-rounded);
+  font-size: 11.5px;
+  fill: #7a5a34;
+}
+.map-room__cta {
+  font-family: var(--font-rounded);
+  font-size: 11.5px;
+  font-weight: 700;
+  fill: #257ea8;
+}
+.map-room--interactive {
+  cursor: pointer;
+}
+.map-room--interactive:focus-visible {
   outline: none;
 }
-
-.book-cover-card {
-  position: relative;
-  aspect-ratio: 1 / 1.414;
-  border-radius: 4px 12px 12px 4px;
-  padding: 0.9rem 0.85rem 0.85rem 1.15rem;
-  background: linear-gradient(165deg, #ffffff 0%, #fff4ec 100%);
-  border: 2.5px solid #e09c84;
-  box-shadow:
-    -6px 0 0 #d46b4d,
-    5px 6px 0 rgba(255, 255, 255, 0.95),
-    8px 10px 18px rgba(133, 87, 43, 0.26);
+.map-room--interactive:focus-visible rect {
+  stroke: #ff8e72;
+  stroke-width: 4.5;
+}
+.map-room--interactive:hover rect:first-child,
+.map-room--interactive:focus-visible rect:first-child {
+  fill: #fffdf8;
+}
+.map-room--interactive:hover .map-room__cta,
+.map-room--interactive:focus-visible .map-room__cta {
+  fill: #d46b4d;
+}
+.works-stage {
+  margin-top: 0.3rem;
+}
+.works-stage.is-hidden {
+  display: none;
+}
+.room-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px dashed rgba(37, 126, 168, 0.35);
+}
+.room-nav-bar__kicker {
+  display: block;
+  font-family: var(--font-rounded);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--water-deep);
+  letter-spacing: 0.14em;
+}
+.room-nav-bar__title {
+  margin: 0;
+  font-family: var(--font-rounded);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.room-nav-bar__actions {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+.genre-world-root {
+  min-height: 320px;
+  padding-bottom: 2.4rem;
+}
+.genre-world {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  gap: 1.1rem;
+  position: relative;
+  min-height: 560px;
 }
-
-/* 本の背表紙の溝 */
-.book-cover-card::before {
+.genre-world__title {
+  margin: 0;
+  font-family: var(--font-rounded);
+  font-size: 1.28rem;
+  font-weight: 700;
+}
+.genre-world__intro {
+  margin: 0;
+  max-width: 60ch;
+  font-size: 0.94rem;
+  line-height: 1.85;
+  color: var(--ink-soft);
+}
+/* イラストの部屋：スポットライト回廊（暗い壁×天井の円錐スポット） */
+.illust-world {
+  background: #131d33;
+  color: #f4fbff;
+  padding: 1.6rem 1.4rem;
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+.illust-world::before {
   content: "";
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 8px;
-  width: 2px;
-  background: rgba(212, 107, 77, 0.28);
+  left: 50%;
+  width: 110%;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 246, 195, 0.18) 0%,
+    rgba(255, 246, 195, 0.04) 60%,
+    rgba(255, 246, 195, 0) 100%
+  );
+  pointer-events: none;
 }
-
-.book-cover-card__obi {
-  display: inline-block;
-  align-self: flex-start;
-  font-family: var(--font-rounded);
-  font-size: 0.68rem;
-  font-weight: 700;
-  padding: 0.14rem 0.55rem;
-  border-radius: 6px;
-  background: #ff9a7b;
-  color: #ffffff;
+.illust-world .genre-world__intro {
+  color: rgba(244, 251, 255, 0.78);
+  position: relative;
+  z-index: 1;
 }
-
-.book-cover-card__art {
-  flex: 1;
-  margin: 0.55rem 0;
-  border-radius: 8px;
-  border: 1.5px dashed rgba(212, 107, 77, 0.45);
-  background: #fffaf6;
+.spotlight-rail {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  position: relative;
+  z-index: 1;
+}
+.spotlight-rail__piece {
+  background: #202c49;
+  border: 1px solid #3a4b6d;
+  border-radius: 18px;
+  padding: 0.8rem;
   display: flex;
   flex-direction: column;
+  gap: 0.55rem;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+}
+.spotlight-rail__art {
+  height: 104px;
+  border-radius: 12px;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.3rem;
+  overflow: hidden;
 }
-
-.book-cover-card__art svg {
-  width: 84px;
-  height: 64px;
+.spotlight-rail__art svg {
+  width: 80px;
+  height: 60px;
 }
-
-.book-cover-card__title {
+.spotlight-rail__name {
   margin: 0;
   font-family: var(--font-rounded);
-  font-size: 0.94rem;
   font-weight: 700;
-  line-height: 1.35;
+  font-size: 0.96rem;
+}
+.spotlight-rail__desc {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: rgba(244, 251, 255, 0.68);
+}
+/* 3Dの部屋：立体展示台座 */
+.model-world {
+  background: #f4fbfb;
+  padding: 1.6rem 1.4rem;
+  border-radius: 24px;
+  border: 2px solid #d7eef5;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+.model-pedestal-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+.model-pedestal {
+  background: #ffffff;
+  border: 2px solid #bfeaff;
+  border-radius: 18px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.model-pedestal__art {
+  height: 140px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #eefaff 0%, #d9f1fc 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.model-pedestal__art svg {
+  width: 100px;
+  height: 76px;
+}
+.model-pedestal__name {
+  margin: 0;
+  font-family: var(--font-rounded);
+  font-weight: 700;
+}
+.model-pedestal__desc {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+.model-pedestal__hint {
+  margin: 0;
+  font-family: var(--font-rounded);
+  font-weight: 700;
+  font-size: 0.76rem;
+  color: var(--water-deep);
+}
+.model-viewer-frame {
+  width: 100%;
+  min-height: 500px;
+  padding: 1.1rem 1.1rem 1.3rem;
+  border-radius: 22px;
+  border: 2px solid #bfeaff;
+  background: linear-gradient(180deg, #f2fbff 0%, #ddefec 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.model-viewer-frame__canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #eaf6ff 0%, #cfeeff 100%);
+  border: 2px dashed #9bdaf7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.model-viewer-frame__canvas-wrap canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  border-radius: 14px;
+}
+.model-viewer-frame__caption {
+  margin: 0;
+  font-family: var(--font-rounded);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--water-deep);
+  text-align: center;
+}
+.model-viewer-frame__label {
+  margin: 0;
+  font-family: var(--font-rounded);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: center;
+}
+.model-viewer-frame__hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  text-align: center;
+}
+/* 漫画の部屋：本屋さんの書棚 */
+.manga-world {
+  background: #f9efe0;
+  border: 2px solid #d9b78d;
+  border-radius: 24px;
+  padding: 1.6rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+.manga-shelf {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+.manga-shelf__book {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  position: relative;
+}
+.manga-shelf__book:focus-visible {
+  outline: 3px solid var(--btn-coral);
+  outline-offset: 3px;
+  border-radius: 16px;
+}
+.manga-shelf__cover {
+  min-height: 216px;
+  padding: 1.05rem 0.9rem;
+  border-radius: 12px 18px 18px 12px;
+  border-left: 12px solid var(--book-spine, #d46b4d);
+  background: linear-gradient(135deg, var(--book-cover, #ff9a7b) 0%, #fffdf8 130%);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
   color: var(--ink-main);
 }
-
-.book-cover-card__tap {
-  margin-top: 0.35rem;
+.manga-shelf__category {
   font-family: var(--font-rounded);
   font-size: 0.72rem;
   font-weight: 700;
-  color: #c25b3e;
+  color: #6a5138;
 }
-
-/* 木の棚板 */
-.bookshelf-ledge {
-  height: 22px;
-  margin: 0 -1.2rem;
-  border-radius: 10px;
-  background: linear-gradient(180deg, #deb07a 0%, #b57e46 100%);
-  border-top: 2px solid #f7dfc0;
-  box-shadow: 0 6px 12px rgba(92, 57, 24, 0.25);
+.manga-shelf__cover-title {
+  margin: 0;
+  font-family: var(--font-rounded);
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.5;
 }
-
-/* 漫画リーダーモーダル */
-.world-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 140;
+.manga-shelf__cover-art {
+  flex: 1;
+  border-radius: 8px;
+  border: 2px dashed rgba(255, 255, 255, 0.6);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1rem;
-  background: rgba(12, 22, 36, 0.78);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  font-family: var(--font-rounded);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: center;
+}
+.manga-shelf__meta {
+  margin: 0.55rem 0 0;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+.manga-shelf__meta strong {
+  display: block;
+  font-family: var(--font-rounded);
+  font-size: 0.86rem;
+  color: var(--ink-main);
+}
+/* 漫画の本を開くモーダル */
+.world-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(28, 22, 12, 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem;
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.25s ease, visibility 0.25s ease;
 }
-
 .world-modal.is-open {
   opacity: 1;
   visibility: visible;
 }
-
 .manga-reader-sheet {
-  width: min(100%, 880px);
-  padding: 1.4rem 1.5rem;
-  border-radius: 30px;
+  width: min(100%, 940px);
+  max-height: 88vh;
+  overflow-y: auto;
   background: #fffdf8;
-  border: 4px solid #ffffff;
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+  border-radius: 22px;
+  padding: 1.4rem;
   display: flex;
   flex-direction: column;
   gap: 1.1rem;
 }
-
 .manga-reader-sheet__top {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 1rem;
 }
-
 .manga-reader-sheet__badge {
   display: inline-block;
-  font-family: var(--font-rounded);
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 0.14rem 0.65rem;
+  margin-bottom: 0.4rem;
+  padding: 0.28rem 0.7rem;
   border-radius: 999px;
-  background: #ffe6dc;
-  color: #c25b3e;
-}
-
-.manga-reader-sheet__title {
-  margin: 0.2rem 0 0;
+  background: #ffe1d8;
+  color: #8a4a3a;
   font-family: var(--font-rounded);
-  font-size: 1.22rem;
   font-weight: 700;
+  font-size: 0.78rem;
 }
-
+.manga-reader-sheet__title {
+  margin: 0;
+  font-family: var(--font-rounded);
+  font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+  line-height: 1.5;
+}
 .manga-spread {
   display: grid;
-  grid-template-columns: 1fr 12px 1fr;
-  background: #f3eadc;
-  padding: 0.85rem;
+  grid-template-columns: 1fr 18px 1fr;
+  gap: 0;
   border-radius: 18px;
-  border: 2px solid #e2ceb2;
-  animation: bookOpenPop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  background: #f9efe0;
+  border: 2px solid #d9b78d;
+  overflow: hidden;
 }
-
-@keyframes bookOpenPop {
-  0% {
-    transform: scale(0.92);
-    opacity: 0.4;
-  }
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-
-.manga-spine {
-  background: linear-gradient(90deg, rgba(133, 87, 43, 0.18), rgba(133, 87, 43, 0.42), rgba(133, 87, 43, 0.18));
-}
-
 .manga-page {
   background: #ffffff;
-  padding: 1rem;
-  min-height: 290px;
+  padding: 1.1rem;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 0.65rem;
+  gap: 0.7rem;
+  position: relative;
 }
-
-.manga-page--left {
-  border-radius: 10px 0 0 10px;
-  box-shadow: inset -8px 0 16px rgba(33, 65, 89, 0.06);
-}
-
-.manga-page--right {
-  border-radius: 0 10px 10px 0;
-  box-shadow: inset 8px 0 16px rgba(33, 65, 89, 0.06);
-}
-
 .manga-page__art {
   flex: 1;
-  border-radius: 8px;
-  border: 2px dashed #cbd8e3;
-  background: #fafcff;
+  min-height: 220px;
+  border-radius: 12px;
+  border: 2px dashed #bfeaff;
+  background: linear-gradient(180deg, #f2fbff 0%, #e6f6ff 100%);
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 0.6rem;
 }
-
+.manga-page__art svg {
+  width: 88px;
+  height: 66px;
+}
 .manga-page__caption {
   margin: 0;
-  font-size: 0.84rem;
-  color: var(--ink-main);
-  line-height: 1.6;
+  min-height: 2.6em;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
 }
-
 .manga-page__num {
-  align-self: flex-end;
+  position: absolute;
+  right: 1rem;
+  bottom: 0.6rem;
   font-family: var(--font-rounded);
   font-size: 0.72rem;
-  color: var(--ink-muted);
+  color: #8a7a63;
 }
-
+.manga-spine {
+  background: linear-gradient(90deg, #d9b78d 0%, #fffdf8 50%, #d9b78d 100%);
+}
 .manga-reader-sheet__controls {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.8rem;
 }
-
 .manga-spread-indicator {
   font-family: var(--font-rounded);
-  font-size: 0.86rem;
   font-weight: 700;
+  font-size: 0.86rem;
   color: var(--ink-soft);
 }
-
-/* ==========================================================================
-   4. 映画館シアター（曲・映像）：Netflix風サムネ一覧 → カチンコ → 再生エリア
-   ========================================================================== */
-.cinema-world {
-  padding: 1.8rem clamp(1rem, 3vw, 2rem) 2.2rem;
-  border-radius: 34px;
-  background: linear-gradient(180deg, #101928 0%, #0a101a 100%);
-  color: #f2f8fc;
-  border: 4px solid #ffffff;
-  box-shadow: 0 14px 0 #486684, 0 24px 44px rgba(15, 28, 46, 0.34);
+/* 曲・映像の部屋：映画館シアター（席からスクリーンを見上げる座席ビュー） */
+.media-world {
+  background: #1c2738;
+  border-radius: 24px;
+  padding: 1.6rem 1.4rem;
   display: flex;
   flex-direction: column;
-  gap: 2.2rem;
+  gap: 1.15rem;
+  color: #f4fbff;
 }
-
-.cinema-row {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
+.media-world .genre-world__title {
+  color: #f4fbff;
 }
-
-.cinema-row__title {
-  margin: 0;
-  font-family: var(--font-rounded);
-  font-size: 1.12rem;
-  font-weight: 700;
-  color: #ffffff;
+.media-world .genre-world__intro {
+  color: rgba(244, 251, 255, 0.75);
+}
+.theater-screen {
+  position: relative;
+  height: 208px;
+  border-radius: 18px 18px 6px 6px;
+  background: linear-gradient(180deg, #d9f1fc 0%, #9bdaf7 100%);
+  border: 6px solid #ffffff;
   display: flex;
   align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.theater-screen__light {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 45% at 50% 38%, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 70%);
+}
+.theater-screen__title {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: var(--font-rounded);
+  font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+  color: #214159;
+  text-align: center;
+}
+.theater-seats {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.7rem;
+  padding: 0.2rem 0.4rem;
+}
+.theater-seat {
+  height: 34px;
+  border-radius: 8px 8px 4px 4px;
+  background: #8f1d1d;
+  box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.25), 0 4px 0 rgba(0, 0, 0, 0.4);
+}
+.theater-seat--aisle {
+  background: transparent;
+  box-shadow: none;
+}
+.media-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  position: relative;
+  z-index: 1;
+}
+.media-card {
+  background: #28364d;
+  border: 1px solid #3a4b6d;
+  border-radius: 18px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
   gap: 0.55rem;
 }
-
-.cinema-row__title::before {
-  content: "";
-  width: 6px;
-  height: 1.1em;
-  border-radius: 999px;
-  background: #62d1b2;
-}
-
-/* Netflix風にサムネイルだけが横に並ぶ行 */
-.netflix-thumb-row {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.netflix-thumb-btn {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  padding: 0;
+.media-card__thumb {
+  height: 108px;
   border-radius: 12px;
-  border: 2px solid rgba(255, 255, 255, 0.22);
-  background: #182538;
+  background: linear-gradient(180deg, #53b8e8 0%, #257ea8 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
   overflow: hidden;
-  cursor: pointer;
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
-
-.netflix-thumb-btn:hover,
-.netflix-thumb-btn:focus-visible {
-  transform: scale(1.04);
-  border-color: #62d1b2;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
-  outline: none;
-  z-index: 2;
+.media-card__thumb svg {
+  width: 72px;
+  height: 54px;
 }
-
-.netflix-thumb-btn svg {
-  width: 100%;
-  height: 100%;
-  display: block;
+.media-card__play {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(5, 7, 12, 0.62);
+  color: #ffffff;
+  font-family: var(--font-rounded);
+  font-size: 0.68rem;
+  font-weight: 700;
 }
-
-/* カチンコ（クラッパーボード）演出 */
+.media-card__title {
+  margin: 0;
+  font-family: var(--font-rounded);
+  font-weight: 700;
+}
+.media-card__meta {
+  margin: 0;
+  font-size: 0.8rem;
+  color: rgba(244, 251, 255, 0.65);
+  line-height: 1.6;
+}
+.media-card .tactile-btn {
+  align-self: flex-start;
+}
+/* 映画館の上映前：下から出てくるカチンコ（クラッパーボード）演出レイヤー */
 .clapper-overlay {
   position: fixed;
   inset: 0;
-  z-index: 160;
-  background: rgba(7, 11, 18, 0.72);
+  z-index: 130;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding-bottom: 12vh;
+  pointer-events: none;
   opacity: 0;
   visibility: hidden;
-  pointer-events: none;
-  transition: opacity 0.2s ease, visibility 0.2s ease;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
 }
-
-.clapper-overlay.is-active {
+.clapper-overlay.is-open {
   opacity: 1;
   visibility: visible;
 }
-
 .clapperboard {
   position: relative;
-  width: min(90vw, 420px);
-  transform: translateY(120%);
-  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  width: min(100%, 560px);
+  margin-bottom: 6vh;
+  background: #1c2738;
+  border: 4px solid #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.45);
+  transform: translateY(110%);
+  transition: transform 0.45s cubic-bezier(0.28, 0.06, 0.24, 1);
 }
-
-.clapper-overlay.is-active .clapperboard {
+.clapper-overlay.is-open .clapperboard {
   transform: translateY(0);
 }
-
 .clapperboard__stick {
-  height: 38px;
-  border-radius: 10px 10px 0 0;
-  background: #17202e;
-  border: 3px solid #ffffff;
-  overflow: hidden;
-  transform-origin: bottom left;
-  transform: rotate(-22deg);
-  transition: transform 0.14s cubic-bezier(0.55, 0.05, 0.68, 0.19);
+  transform-origin: left center;
+  transition: transform 0.16s ease-in;
 }
-
 .clapperboard.is-clapped .clapperboard__stick {
-  transform: rotate(0deg);
+  transform: rotate(-28deg);
 }
-
 .clapper-stripes {
-  width: 100%;
-  height: 100%;
+  height: 34px;
+  border-radius: 14px 14px 0 0;
   background: repeating-linear-gradient(
-    -55deg,
+    -45deg,
     #ffffff 0 18px,
-    #17202e 18px 36px
+    #1c2738 18px 36px
   );
 }
-
 .clapper-stripes--fixed {
-  height: 30px;
-  border-bottom: 3px solid #ffffff;
+  border-radius: 0;
 }
-
 .clapperboard__body {
-  border-radius: 0 0 16px 16px;
-  background: #17202e;
-  border: 3px solid #ffffff;
-  border-top: none;
-  overflow: hidden;
-  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.65);
-}
-
-.clapperboard__meta {
-  padding: 1.15rem 1.3rem 1.35rem;
+  padding: 1.1rem 1.3rem 1.3rem;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  color: #ffffff;
+  gap: 0.7rem;
 }
-
+.clapperboard__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
 .clapperboard__label {
   font-family: var(--font-rounded);
   font-size: 0.72rem;
+  font-weight: 700;
+  color: #9bdaf7;
   letter-spacing: 0.1em;
-  color: #8fd8f7;
 }
-
 .clapperboard__title {
   font-family: var(--font-rounded);
-  font-size: 1.22rem;
-  font-weight: 700;
+  font-size: 1.2rem;
+  color: #ffffff;
 }
-
 .clapper-bang-badge {
   position: absolute;
-  top: -34px;
-  right: -12px;
-  padding: 0.35rem 0.95rem;
+  right: 1rem;
+  top: -14px;
+  padding: 0.3rem 0.8rem;
   border-radius: 999px;
-  background: #ff9a7b;
+  background: var(--btn-coral);
   color: #ffffff;
-  border: 3px solid #ffffff;
   font-family: var(--font-rounded);
-  font-size: 1.15rem;
   font-weight: 700;
-  transform: scale(0.4) rotate(8deg);
+  font-size: 0.86rem;
+  transform: rotate(6deg);
   opacity: 0;
-  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+  transition: opacity 0.12s ease;
 }
-
-.clapperboard.is-clapped .clapper-bang-badge {
-  transform: scale(1.08) rotate(8deg);
+.clapper-bang-badge.is-visible {
   opacity: 1;
 }
-
-/* シアター再生エリア */
-.cinema-player-box {
-  width: min(100%, 840px);
-  padding: 1.4rem 1.5rem;
-  border-radius: 28px;
-  background: #121c2c;
-  color: #f2f8fc;
-  border: 3px solid #62d1b2;
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.7);
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.cinema-player-box__top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.cinema-player-tag {
-  display: inline-block;
-  font-family: var(--font-rounded);
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 0.14rem 0.65rem;
-  border-radius: 999px;
-  background: rgba(98, 209, 178, 0.22);
-  color: #8de3ca;
-}
-
-.cinema-player-title {
-  margin: 0.2rem 0 0;
-  font-family: var(--font-rounded);
-  font-size: 1.24rem;
-  font-weight: 700;
-}
-
-.cinema-screen {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  border-radius: 18px;
-  overflow: hidden;
-  border: 2px solid rgba(255, 255, 255, 0.2);
-  background: radial-gradient(circle at 50% 35%, #203754 0%, #0b121e 85%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.cinema-screen__visual {
-  width: 78%;
-  max-width: 460px;
-}
-
-.cinema-equalizer {
-  position: absolute;
-  bottom: 16px;
-  display: flex;
-  align-items: flex-end;
-  gap: 6px;
-  height: 30px;
-}
-
-.cinema-equalizer span {
-  width: 6px;
-  height: 8px;
-  border-radius: 999px;
-  background: #62d1b2;
-  animation: cinemaBarBounce 0.65s ease-in-out infinite alternate;
-}
-
-.cinema-equalizer.is-paused span {
-  animation-play-state: paused;
-  height: 6px;
-}
-
-.cinema-equalizer span:nth-child(2n) { animation-delay: 0.14s; }
-.cinema-equalizer span:nth-child(3n) { animation-delay: 0.28s; }
-.cinema-equalizer span:nth-child(4n) { animation-delay: 0.42s; }
-
-@keyframes cinemaBarBounce {
-  0% { height: 6px; }
-  100% { height: 28px; }
-}
-
-.cinema-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem;
-}
-
-.cinema-player-desc {
-  margin: 0;
-  font-size: 0.88rem;
-  color: #cfe4f2;
-}
-
-@media (max-width: 760px) {
-  .works-summary {
-    border-radius: 26px;
+@media (prefers-reduced-motion: reduce) {
+  .clapperboard {
+    transition: none;
   }
-
-  .manga-spread {
+}
+@media (max-width: 860px) {
+  .spotlight-rail {
     grid-template-columns: 1fr;
-    gap: 0.6rem;
   }
-
-  .manga-spine {
-    display: none;
-  }
-
-  .manga-page--left,
-  .manga-page--right {
-    border-radius: 10px;
-  }
-
-  .netflix-thumb-row {
+  .model-pedestal-row {
     grid-template-columns: 1fr;
+  }
+  .manga-shelf {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .media-row {
+    grid-template-columns: 1fr;
+  }
+  .theater-seats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .room-nav-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .museum-guide-section {
+    grid-template-columns: 64px 1fr;
+  }
+  .museum-guide-avatar__circle {
+    width: 60px;
+    height: 60px;
+  }
+  .museum-guide-avatar__circle svg {
+    width: 50px;
+    height: 50px;
   }
 }
