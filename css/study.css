@@ -1,0 +1,279 @@
+/* ============================================================
+   勉強の部屋：幾何学石膏デッサン練習ツール
+   アトリエ風の薄いグレー背景に、石膏モチーフの3D表示と
+   形・光・タイマーの操作パネルを配置する。
+   ============================================================ */
+
+/* 勉強の部屋では深海の装飾レイヤーを隠し、アトリエ背景にする */
+body.study-atelier-body {
+  background: #dcdde0;
+  color: #2b2f36;
+}
+
+body.study-atelier-body .caustics-curtain,
+body.study-atelier-body .ambient-deco-layer {
+  display: none;
+}
+
+/* ---------- ワークスペース全体 ---------- */
+.atelier-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  padding: 8px 0 40px;
+}
+
+/* ---------- 3Dキャンバス ---------- */
+.plaster-canvas-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  min-height: 380px;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid #c3c8cf;
+  background: #dcdde0;
+  box-shadow: 0 10px 28px rgba(43, 47, 54, 0.16);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.plaster-canvas-wrap:active {
+  cursor: grabbing;
+}
+
+.plaster-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.plaster-status {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  pointer-events: none;
+}
+
+.plaster-status span {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  color: #2b2f36;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  box-shadow: 0 2px 8px rgba(43, 47, 54, 0.12);
+}
+
+#current-shape-name,
+#current-light-name {
+  background: rgba(43, 47, 54, 0.82);
+  color: #fff;
+}
+
+/* ---------- 操作パネル ---------- */
+.atelier-controls-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px;
+  border-radius: 22px;
+  border: 1px solid #c3c8cf;
+  background: #ffffff;
+  box-shadow: 0 10px 28px rgba(43, 47, 54, 0.12);
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.control-group__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.control-group__title {
+  margin: 0;
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #2b2f36;
+}
+
+.control-group__sub {
+  font-size: 12px;
+  font-weight: 500;
+  color: #6f7c8f;
+}
+
+/* ---------- 選択ピル ---------- */
+.choice-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.choice-pill {
+  appearance: none;
+  border: 1.5px solid #c3c8cf;
+  border-radius: 999px;
+  background: #f3f5f8;
+  color: #2b2f36;
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.choice-pill:hover {
+  border-color: #53b8e8;
+  background: #eaf7ff;
+  transform: translateY(-1px);
+}
+
+.choice-pill:focus-visible {
+  outline: 3px solid #53b8e8;
+  outline-offset: 2px;
+}
+
+.choice-pill.is-selected {
+  border-color: #257ea8;
+  background: #257ea8;
+  color: #fff;
+}
+
+.choice-pill__label {
+  display: inline-block;
+}
+
+/* ---------- タイマー操作 ---------- */
+.timer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-top: 6px;
+  border-top: 1px dashed #c3c8cf;
+}
+
+.timer-readout {
+  margin-left: auto;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: #f3f5f8;
+}
+
+.timer-readout__label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #6f7c8f;
+}
+
+.timer-readout__value {
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #2b2f36;
+  letter-spacing: 0.04em;
+}
+
+.timer-readout__value.is-urgent {
+  color: #c0392b;
+}
+
+/* ---------- 観察の手がかり ---------- */
+.atelier-note-box {
+  grid-column: 1 / -1;
+  padding: 18px 20px;
+  border-radius: 22px;
+  border: 1px solid #c3c8cf;
+  background: #fffbe8;
+  box-shadow: 0 6px 18px rgba(43, 47, 54, 0.08);
+}
+
+.atelier-note-box__title {
+  margin: 0 0 8px;
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #2b2f36;
+}
+
+.atelier-note-box__list {
+  margin: 0;
+  padding-left: 1.2em;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 24px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #3a4048;
+}
+
+.atelier-note-box__list li::marker {
+  color: #257ea8;
+}
+
+/* ---------- 練習の流れ ---------- */
+.atelier-tips {
+  grid-column: 1 / -1;
+  padding: 18px 20px;
+  border-radius: 22px;
+  border: 1px solid #c3c8cf;
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(43, 47, 54, 0.08);
+}
+
+.atelier-tips h2 {
+  margin: 0 0 8px;
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #2b2f36;
+}
+
+.atelier-tips p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #3a4048;
+}
+
+/* ---------- レスポンシブ ---------- */
+@media (max-width: 860px) {
+  .atelier-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .plaster-canvas-wrap {
+    min-height: 320px;
+  }
+
+  .atelier-note-box__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .timer-readout {
+    margin-left: 0;
+  }
+}
