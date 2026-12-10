@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>勉強の部屋｜幾何学石膏デッサン練習ツール｜ぷかぷか深海水族館</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/common.css" />
+    <link rel="stylesheet" href="css/study.css" />
+  </head>
+  <body class="study-atelier-body">
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="container">
+          <div class="floating-topbar">
+            <a href="index.html" class="site-brand">
+              <svg class="site-brand__mark" viewBox="0 0 36 36" aria-hidden="true">
+                <circle cx="18" cy="18" r="16" fill="#dff6ff" stroke="#53b8e8" stroke-width="2" />
+                <path d="M9 19 A9 9 0 0 1 27 19 Z" fill="#8fd8f7" stroke="#257ea8" stroke-width="1.5" />
+                <circle cx="14" cy="24" r="1.8" fill="#257ea8" />
+                <circle cx="21" cy="26" r="1.4" fill="#257ea8" />
+              </svg>
+              <span>ぷかぷか深海水族館</span>
+            </a>
+            <nav class="site-nav" aria-label="サイト案内">
+              <a href="index.html" class="tactile-btn tactile-btn--cream tactile-btn--sm">入口に戻る</a>
+              <a href="ayanoreo.html" class="tactile-btn tactile-btn--cream tactile-btn--sm">1階 美術館</a>
+              <a href="ayano-utau.html" class="tactile-btn tactile-btn--cream tactile-btn--sm">UTAU音源・絢乃</a>
+              <a href="study.html" class="tactile-btn tactile-btn--sm is-current-page">勉強の部屋</a>
+              <a href="aquarium.html" class="tactile-btn tactile-btn--cream tactile-btn--sm">本館へ入る</a>
+            </nav>
+          </div>
+        </div>
+      </header>
+      <main>
+        <section class="page-banner">
+          <div class="container">
+            <span class="page-banner__pill">ぷかぷか深海水族館 勉強の部屋</span>
+            <h1 class="page-banner__title">幾何学石膏デッサン練習ツール</h1>
+            <p class="page-banner__lead">
+              幾何学石膏デッサンの練習ツールです。基本形体・相貫体と光の当たり方を選び、タイマーに合わせて明暗と形を観察できます。
+            </p>
+          </div>
+        </section>
+        <div class="container">
+          <section class="atelier-workspace" aria-label="石膏デッサン練習スタジオ">
+            <div class="plaster-canvas-wrap" id="plaster-canvas-wrap">
+              <canvas id="plaster-canvas" aria-label="幾何学石膏の3D表示"></canvas>
+              <div class="plaster-status">
+                <span id="phase-label">停止中（「スタート」で自動回転＆タイマー開始）</span>
+                <span id="current-shape-name">立方体</span>
+                <span id="current-light-name">光：上から</span>
+              </div>
+            </div>
+            <section class="atelier-controls-panel" aria-label="幾何学石膏と光の設定">
+              <div class="control-group">
+                <div class="control-group__head">
+                  <h2 class="control-group__title">1. 幾何学石膏を選ぶ（全12種）</h2>
+                  <span class="control-group__sub">基本形体・多面体・組み合わせ</span>
+                </div>
+                <div class="choice-pills" role="radiogroup" aria-label="幾何学石膏の形">
+                  <button type="button" class="choice-pill is-selected" data-shape="cube" aria-checked="true">
+                    <span class="choice-pill__label">立方体</span>
+                  </button>
+                  <button type="button" class="choice-pill" data-shape="cuboid" aria-checked="false">
+                    <span class="choice-pill__label">直方体</span>
+                  </button>
+                  <button type="button" class="choice-pill" data-shape="sphere" aria-checked="false">
+                    <span class="choice-pill__label">球</span>
+                  </button>
+                  <button type="button" class="choice-pill" data-shape="hemisphere" aria-checked="false">
+                    <span class="choice-pill__label">半球</span>
+                  </button>
+                  <button type="button" class="choice-pill" data-shape="cylinder" aria-checked="false">
+                    <span class="choice-pill__label">円柱</span>
+                  </button>
+                  <button type="button" class="choice-pill" data-shape="cone" aria-checked="false">
+                    <span class="choice-pill__label">円錐</span>
+                  </button>
+                  <button type="button" class="choice-pill" data-shape="pyramid" aria-checked="false">
+                    <span class="choice-pill__label">四角錐</span>
+                  </button>
+                  <button type="button" class="choice-pill" data-shape="prism" aria-checked="false">
+                    <span class="choice-pill__label">六角柱</span>
+                  </button>
+                  <button type="button" class="choice-pill" data-shape="tetrahedron" aria-checked="false">
+                    <span class="choice-pill__label">正四面体</span>
+                  </button>
+                  <button type="button" class="choice-pill" data-shape="octahedron" aria-checked="false">
+                    <span class="choice-pill__label">正八面体</span>
+                  </button>
+                  <button type="button" class="choice-pill" data-shape="cross" aria-checked="false">
+                    <span class="choice-pill__label">十字型</span>
+                  </button>
+                  <button type="button" class="choice-pill" data-shape="stairs" aria-checked="false">
+                    <span class="choice-pill__label">階段型</span>
+                  </button>
+                </div>
+              </div>
+              <div class="control-group">
+                <div class="control-group__head">
+                  <h2 class="control-group__title">2. 光の当たり方</h2>
+                  <span class="control-group__sub">光源の位置と動き</span>
+                </div>
+                <div class="choice-pills" role="radiogroup" aria-label="光の当たり方">
+                  <button type="button" class="choice-pill is-selected" data-light="top" aria-checked="true">
+                    <span class="choice-pill__label">上から</span>
+                  </button>
+                  <button type="button" class="choice-pill" data-light="side" aria-checked="false">
+                    <span class="choice-pill__label">横から</span>
+                  </button>
+                  <button type="button" class="choice-pill" data-light="bottom" aria-checked="false">
+                    <span class="choice-pill__label">下から</span>
+                  </button>
+                  <button type="button" class="choice-pill" data-light="backlight" aria-checked="false">
+                    <span class="choice-pill__label">逆光</span>
+                  </button>
+                  <button type="button" class="choice-pill" data-light="orbit" aria-checked="false">
+                    <span class="choice-pill__label">光がゆっくり回る</span>
+                  </button>
+                  <button type="button" class="choice-pill" data-light="random-stop" aria-checked="false">
+                    <span class="choice-pill__label">止まるたびに光が変わる</span>
+                  </button>
+                </div>
+              </div>
+              <div class="control-group">
+                <div class="control-group__head">
+                  <h2 class="control-group__title">3. 止まる時間（デッサン時間）</h2>
+                  <span class="control-group__sub">1つの角度を観察する時間</span>
+                </div>
+                <div class="choice-pills" role="radiogroup" aria-label="止まる時間">
+                  <button type="button" class="choice-pill" data-duration="30" aria-checked="false">
+                    <span class="choice-pill__label">30秒</span>
+                  </button>
+                  <button type="button" class="choice-pill is-selected" data-duration="60" aria-checked="true">
+                    <span class="choice-pill__label">60秒</span>
+                  </button>
+                  <button type="button" class="choice-pill" data-duration="120" aria-checked="false">
+                    <span class="choice-pill__label">120秒</span>
+                  </button>
+                </div>
+              </div>
+              <div class="timer-controls">
+                <button type="button" id="toggle-auto-btn" class="tactile-btn">スタート</button>
+                <button type="button" id="toggle-guide-btn" class="tactile-btn" aria-pressed="false">補助線：OFF</button>
+                <div class="timer-readout">
+                  <span class="timer-readout__label">残り時間</span>
+                  <strong id="timer-remaining" class="timer-readout__value">01:00</strong>
+                </div>
+              </div>
+            </section>
+            <aside class="atelier-note-box">
+              <h2 class="atelier-note-box__title">観察の5つの手がかり</h2>
+              <ul class="atelier-note-box__list">
+                <li>光側：光が当たって一番明るい面</li>
+                <li>影側：光が届かず暗くなる面</li>
+                <li>反射光：台座や周囲から返ってくる弱い光</li>
+                <li>落ち影：石膏が台座に落とす影の形</li>
+                <li>稜線：面と面の境目の線の見え方</li>
+              </ul>
+            </aside>
+            <section class="atelier-tips" aria-label="練習の流れ">
+              <h2>練習の流れ</h2>
+              <p>
+                「スタート」を押すと石膏がゆっくり回転し、ランダムな角度でピタッと止まります。表示された残り時間のあいだ観察して描き、時間になると次の角度へ回ります。ドラッグで自由に回転させたり、ホイールで近づいたりできます。
+              </p>
+            </section>
+          </section>
+        </div>
+      </main>
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-pill">
+            <span>© ぷかぷか深海水族館｜勉強の部屋（幾何学石膏デッサン練習ツール）</span>
+            <div class="footer-links">
+              <a href="index.html" class="tactile-btn tactile-btn--cream tactile-btn--sm">入口に戻る</a>
+              <a href="ayanoreo.html" class="tactile-btn tactile-btn--cream tactile-btn--sm">1階 美術館</a>
+              <a href="aquarium.html" class="tactile-btn tactile-btn--cream tactile-btn--sm">本館へ</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/study.js"></script>
+  </body>
+</html>
