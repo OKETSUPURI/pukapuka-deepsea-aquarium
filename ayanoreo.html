@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>あやのれお公式ウェブサイト｜ぷかぷか深海水族館</title>
+    <title>1階 あやのれお美術館｜ぷかぷか深海水族館</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -27,107 +27,172 @@
               </svg>
               <span>ぷかぷか深海水族館</span>
             </a>
-
             <nav class="site-nav" aria-label="サイト案内">
               <a href="index.html" class="tactile-btn tactile-btn--cream tactile-btn--sm">入口に戻る</a>
-              <a href="ayanoreo.html" class="tactile-btn tactile-btn--sm is-current-page">あやのれお公式</a>
+              <a href="ayanoreo.html" class="tactile-btn tactile-btn--sm is-current-page">1階 美術館</a>
               <a href="ayano-utau.html" class="tactile-btn tactile-btn--cream tactile-btn--sm">UTAU音源・絢乃</a>
               <a href="aquarium.html" class="tactile-btn tactile-btn--cream tactile-btn--sm">本館へ入る</a>
             </nav>
           </div>
         </div>
       </header>
-
       <main>
         <section class="page-banner">
           <div class="container">
-            <span class="page-banner__pill">あやのれお公式ウェブサイト</span>
-            <h1 class="page-banner__title">あやのれおの作品展示室</h1>
+            <span class="page-banner__pill">ぷかぷか深海水族館 1階 美術館</span>
+            <h1 class="page-banner__title">あやのれお美術館</h1>
             <p class="page-banner__lead">
-              美術館の回廊、書店の本棚、映画館のスクリーン——ジャンルごとに異なる空間で、ワーク（お仕事）と二次創作を巡れます。
+              館内の古地図マップから、イラスト・3D・漫画・曲と映像の展示室へ自由にお進みください。
             </p>
           </div>
         </section>
-
         <div class="container">
-          <!-- ジャンル選択ダイアログ -->
-          <section
-            id="origin-dialog"
-            class="origin-dialog"
-            aria-labelledby="origin-question"
-          >
-            <h2 id="origin-question" class="origin-dialog__question">
-              あなたはどこからあやのれおを知りましたか？
-            </h2>
-            <p class="origin-dialog__hint">
-              ジャンルを選ぶと、その世界観に合わせた展示室が開きます（すべて「ワーク（お仕事）」→「二次創作」の順で並びます）。
-            </p>
-
-            <div class="genre-choices" role="radiogroup" aria-label="ジャンル選択">
-              <button type="button" class="genre-object-btn genre-object-btn--illust" data-genre="illust">
-                <svg viewBox="0 0 64 56" aria-hidden="true">
-                  <rect x="12" y="10" width="40" height="36" rx="4" fill="#ffffff" stroke="#257ea8" stroke-width="2.2" />
-                  <rect x="17" y="15" width="30" height="26" fill="#eaf8ff" stroke="#53b8e8" stroke-width="1.4" />
-                  <path d="M19 37 A13 10 0 0 1 45 37 Z" fill="#8fd8f7" />
-                  <circle cx="38" cy="23" r="3.5" fill="#ff9a7b" />
+          <!-- 1. 入るとまず案内人のダイアログが出る -->
+          <section class="museum-guide-section" aria-label="美術館案内人のメッセージ">
+            <div class="museum-guide-avatar">
+              <div class="museum-guide-avatar__circle" aria-hidden="true">
+                <svg viewBox="0 0 100 100" width="76" height="76">
+                  <circle cx="50" cy="36" r="17" fill="#ffffff" stroke="#53b8e8" stroke-width="2.5" />
+                  <polygon points="50,53 24,90 76,90" fill="#8fd8f7" stroke="#257ea8" stroke-width="2.2" />
                 </svg>
-                <span class="genre-object-btn__label">イラスト</span>
-                <span class="genre-object-btn__sub">美術館ギャラリー</span>
-              </button>
-
-              <button type="button" class="genre-object-btn genre-object-btn--3d" data-genre="3d">
-                <svg viewBox="0 0 64 56" aria-hidden="true">
-                  <polygon points="32,8 52,19 52,39 32,50 12,39 12,19" fill="#ffffff" stroke="#4966b2" stroke-width="2" />
-                  <line x1="32" y1="8" x2="32" y2="29" stroke="#4966b2" stroke-width="1.6" />
-                  <line x1="52" y1="19" x2="32" y2="29" stroke="#4966b2" stroke-width="1.6" />
-                  <line x1="12" y1="19" x2="32" y2="29" stroke="#4966b2" stroke-width="1.6" />
-                  <line x1="32" y1="29" x2="32" y2="50" stroke="#4966b2" stroke-width="1.6" />
-                </svg>
-                <span class="genre-object-btn__label">3D</span>
-                <span class="genre-object-btn__sub">立体展示回廊</span>
-              </button>
-
-              <button type="button" class="genre-object-btn genre-object-btn--manga" data-genre="manga">
-                <svg viewBox="0 0 64 56" aria-hidden="true">
-                  <rect x="14" y="10" width="36" height="36" rx="5" fill="#ffffff" stroke="#d46b4d" stroke-width="2" />
-                  <line x1="32" y1="10" x2="32" y2="46" stroke="#d46b4d" stroke-width="1.6" />
-                  <circle cx="23" cy="22" r="4" fill="#ffb9a3" />
-                  <path d="M37 35 Q42 25 46 35" fill="none" stroke="#d46b4d" stroke-width="1.8" />
-                </svg>
-                <span class="genre-object-btn__label">漫画</span>
-                <span class="genre-object-btn__sub">本屋さんの書棚</span>
-              </button>
-
-              <button type="button" class="genre-object-btn genre-object-btn--media" data-genre="media">
-                <svg viewBox="0 0 64 56" aria-hidden="true">
-                  <rect x="10" y="14" width="44" height="30" rx="5" fill="#182232" stroke="#2f967c" stroke-width="2" />
-                  <polygon points="27,22 41,29 27,36" fill="#62d1b2" />
-                </svg>
-                <span class="genre-object-btn__label">曲・映像</span>
-                <span class="genre-object-btn__sub">映画館シアター</span>
-              </button>
+              </div>
+              <span class="placeholder-tag">案内人（仮図形）</span>
+            </div>
+            <div class="museum-guide-bubble-wrap">
+              <div class="museum-speaker-tag">
+                <span>1階 美術館 案内人</span>
+              </div>
+              <div class="museum-guide-bubble" aria-live="polite">
+                <p id="museum-guide-text" class="museum-guide-bubble__text"></p>
+              </div>
+            </div>
+          </section>
+          <!-- 2. 古い地図のようなベージュの紙に描かれた間取り図マップ -->
+          <section id="museum-floor-map" class="antique-map-board" aria-labelledby="floor-map-heading">
+            <div class="antique-map-board__head">
+              <div>
+                <span class="antique-map-board__kicker">FLOOR 01 / MUSEUM GUIDE MAP</span>
+                <h2 id="floor-map-heading" class="antique-map-board__title">1階 美術館 館内間取り図</h2>
+              </div>
+              <span class="antique-map-board__compass" aria-hidden="true">N ↑</span>
+            </div>
+            <!-- 部屋配置：
+                 左下「現在地」、その上（北）「イラスト」、右隣「3D」、さらに右隣に縦長「漫画」、漫画の下（南）「曲・映像」 -->
+            <div class="antique-floorplan-wrap">
+              <svg
+                class="antique-floorplan-svg"
+                viewBox="0 0 880 510"
+                role="group"
+                aria-label="1階美術館の間取り図。部屋を選ぶと展示室へ移動します。"
+              >
+                <!-- 羊皮紙の装飾枠 -->
+                <rect x="10" y="10" width="860" height="490" rx="18" fill="none" stroke="#8b6943" stroke-width="2" stroke-dasharray="6 4" />
+                <!-- 通路と扉（部屋同士を接続） -->
+                <!-- 現在地（左下） ↔ イラスト（左上・北）の通路 -->
+                <rect x="135" y="295" width="38" height="48" fill="#e8d3ae" stroke="#6f5030" stroke-width="2.5" />
+                <line x1="135" y1="319" x2="173" y2="319" stroke="#6f5030" stroke-width="2" stroke-dasharray="4 3" />
+                <!-- イラスト ↔ 3D の通路 -->
+                <rect x="330" y="160" width="46" height="36" fill="#e8d3ae" stroke="#6f5030" stroke-width="2.5" />
+                <line x1="353" y1="160" x2="353" y2="196" stroke="#6f5030" stroke-width="2" stroke-dasharray="4 3" />
+                <!-- 3D ↔ 漫画 の通路 -->
+                <rect x="576" y="160" width="48" height="36" fill="#e8d3ae" stroke="#6f5030" stroke-width="2.5" />
+                <line x1="600" y1="160" x2="600" y2="196" stroke="#6f5030" stroke-width="2" stroke-dasharray="4 3" />
+                <!-- 漫画（右上・縦長） ↔ 曲・映像（右下・南）の通路 -->
+                <rect x="712" y="268" width="38" height="44" fill="#e8d3ae" stroke="#6f5030" stroke-width="2.5" />
+                <line x1="712" y1="290" x2="750" y2="290" stroke="#6f5030" stroke-width="2" stroke-dasharray="4 3" />
+                <!-- 部屋1：左下「現在地」（入口の部屋） -->
+                <g class="map-room map-room--current">
+                  <rect x="52" y="343" width="204" height="122" rx="10" fill="#efe0c2" stroke="#6f5030" stroke-width="3" />
+                  <circle cx="154" cy="384" r="11" fill="#d46b4d" stroke="#ffffff" stroke-width="2.5" />
+                  <text x="154" y="418" text-anchor="middle" class="map-room__name">現在地</text>
+                  <text x="154" y="440" text-anchor="middle" class="map-room__sub">（入口の部屋）</text>
+                </g>
+                <!-- 部屋2：現在地の上（北）に大きな「イラスト」の部屋 -->
+                <g
+                  class="map-room map-room--interactive"
+                  data-room-target="illust"
+                  role="button"
+                  tabindex="0"
+                  aria-label="イラストの部屋へ進む"
+                >
+                  <rect x="44" y="44" width="286" height="251" rx="12" fill="#f9efd9" stroke="#5a3e22" stroke-width="3.2" />
+                  <rect x="54" y="54" width="266" height="231" rx="8" fill="none" stroke="#9e7a52" stroke-width="1.3" />
+                  <rect x="157" y="96" width="60" height="44" rx="4" fill="#ffffff" stroke="#5a3e22" stroke-width="2" />
+                  <circle cx="177" cy="116" r="6" fill="#8fd8f7" />
+                  <polygon points="184,132 197,112 210,132" fill="#ff9a7b" />
+                  <text x="187" y="174" text-anchor="middle" class="map-room__name map-room__name--lg">イラストの部屋</text>
+                  <text x="187" y="198" text-anchor="middle" class="map-room__sub">スポットライト回廊</text>
+                  <text x="187" y="226" text-anchor="middle" class="map-room__cta">クリックして入る →</text>
+                </g>
+                <!-- 部屋3：イラストの右隣に「3D」の部屋 -->
+                <g
+                  class="map-room map-room--interactive"
+                  data-room-target="3d"
+                  role="button"
+                  tabindex="0"
+                  aria-label="3Dの部屋へ進む"
+                >
+                  <rect x="376" y="68" width="200" height="202" rx="12" fill="#f9efd9" stroke="#5a3e22" stroke-width="3.2" />
+                  <rect x="385" y="77" width="182" height="184" rx="8" fill="none" stroke="#9e7a52" stroke-width="1.3" />
+                  <polygon points="476,104 498,116 498,138 476,150 454,138 454,116" fill="#ffffff" stroke="#5a3e22" stroke-width="2" />
+                  <text x="476" y="182" text-anchor="middle" class="map-room__name">3Dの部屋</text>
+                  <text x="476" y="204" text-anchor="middle" class="map-room__sub">立体展示台座</text>
+                  <text x="476" y="232" text-anchor="middle" class="map-room__cta">クリックして入る →</text>
+                </g>
+                <!-- 部屋4：3Dの右隣に縦長の「漫画」の部屋 -->
+                <g
+                  class="map-room map-room--interactive"
+                  data-room-target="manga"
+                  role="button"
+                  tabindex="0"
+                  aria-label="漫画の部屋へ進む"
+                >
+                  <rect x="624" y="44" width="212" height="224" rx="12" fill="#f9efd9" stroke="#5a3e22" stroke-width="3.2" />
+                  <rect x="633" y="53" width="194" height="206" rx="8" fill="none" stroke="#9e7a52" stroke-width="1.3" />
+                  <rect x="706" y="84" width="48" height="38" rx="4" fill="#ffffff" stroke="#5a3e22" stroke-width="2" />
+                  <line x1="730" y1="84" x2="730" y2="122" stroke="#5a3e22" stroke-width="1.8" />
+                  <text x="730" y="156" text-anchor="middle" class="map-room__name">漫画の部屋</text>
+                  <text x="730" y="178" text-anchor="middle" class="map-room__sub">本屋さんの書棚</text>
+                  <text x="730" y="206" text-anchor="middle" class="map-room__cta">クリックして入る →</text>
+                </g>
+                <!-- 部屋5：漫画の下（南）に「曲・映像」の部屋 -->
+                <g
+                  class="map-room map-room--interactive"
+                  data-room-target="media"
+                  role="button"
+                  tabindex="0"
+                  aria-label="曲・映像の部屋へ進む"
+                >
+                  <rect x="614" y="312" width="222" height="154" rx="12" fill="#f9efd9" stroke="#5a3e22" stroke-width="3.2" />
+                  <rect x="623" y="321" width="204" height="136" rx="8" fill="none" stroke="#9e7a52" stroke-width="1.3" />
+                  <rect x="700" y="340" width="50" height="30" rx="4" fill="#1c2738" stroke="#5a3e22" stroke-width="2" />
+                  <polygon points="720,348 733,355 720,362" fill="#ffffff" />
+                  <text x="725" y="396" text-anchor="middle" class="map-room__name">曲・映像の部屋</text>
+                  <text x="725" y="417" text-anchor="middle" class="map-room__sub">映画館シアター</text>
+                  <text x="725" y="441" text-anchor="middle" class="map-room__cta">クリックして入る →</text>
+                </g>
+              </svg>
             </div>
           </section>
         </div>
-
-        <!-- 選択ジャンルの展示ステージ -->
+        <!-- 選択された展示室のステージ -->
         <div id="works-stage" class="works-stage is-hidden" aria-live="polite">
           <div class="container">
-            <div class="works-summary">
+            <div class="room-nav-bar">
               <div>
-                <h2 id="works-summary-title" class="works-summary__title">えらんだジャンル</h2>
-                <p id="works-summary-meta" class="works-summary__meta"></p>
+                <span id="room-nav-kicker" class="room-nav-bar__kicker">1階 美術館</span>
+                <h2 id="works-summary-title" class="room-nav-bar__title">展示室</h2>
               </div>
-              <a href="index.html" class="tactile-btn tactile-btn--cream tactile-btn--sm">入口を考え直す</a>
+              <div class="room-nav-bar__actions">
+                <a href="#museum-floor-map" class="tactile-btn tactile-btn--cream tactile-btn--sm">間取り図へ戻る</a>
+                <a href="index.html" class="tactile-btn tactile-btn--cream tactile-btn--sm">入口へ戻る</a>
+              </div>
             </div>
           </div>
-
-          <!-- ジャンル別の動的展示領域 -->
           <div id="genre-world-root" class="genre-world-root"></div>
         </div>
       </main>
-
-      <!-- 漫画用：本が開いてサンプルページが読めるモーダル -->
+      <!-- 5. 漫画用：本が開いてサンプルページが読めるモーダル -->
       <div
         id="manga-book-modal"
         class="world-modal"
@@ -146,7 +211,6 @@
               本を閉じて棚へ戻す
             </button>
           </div>
-
           <div class="manga-spread" id="manga-spread">
             <div class="manga-page manga-page--left">
               <div id="manga-page-left-art" class="manga-page__art"></div>
@@ -160,7 +224,6 @@
               <span id="manga-page-right-num" class="manga-page__num">P.2</span>
             </div>
           </div>
-
           <div class="manga-reader-sheet__controls">
             <button type="button" id="manga-prev-page" class="tactile-btn tactile-btn--cream tactile-btn--sm">
               ← 前の見開き
@@ -172,8 +235,7 @@
           </div>
         </div>
       </div>
-
-      <!-- 曲・映像用：下から出てくるカチンコ（クラッパーボード）演出レイヤー -->
+      <!-- 6. 曲・映像用：下から出てくるカチンコ（クラッパーボード）演出レイヤー -->
       <div id="clapper-overlay" class="clapper-overlay" aria-hidden="true">
         <div id="clapperboard" class="clapperboard">
           <div id="clapper-stick" class="clapperboard__stick">
@@ -189,47 +251,10 @@
           <div id="clapper-bang-badge" class="clapper-bang-badge">カン！</div>
         </div>
       </div>
-
-      <!-- 曲・映像用：カチンコ演出後に開く再生エリアモーダル -->
-      <div
-        id="cinema-player-modal"
-        class="world-modal world-modal--cinema"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="cinema-player-title"
-        aria-hidden="true"
-      >
-        <div class="cinema-player-box">
-          <div class="cinema-player-box__top">
-            <div>
-              <span id="cinema-player-tag" class="cinema-player-tag">NOW PLAYING</span>
-              <h2 id="cinema-player-title" class="cinema-player-title">作品タイトル</h2>
-            </div>
-            <button type="button" id="close-cinema-modal" class="tactile-btn tactile-btn--cream tactile-btn--sm">
-              シアターを閉じる
-            </button>
-          </div>
-
-          <div id="cinema-screen" class="cinema-screen">
-            <div id="cinema-screen-visual" class="cinema-screen__visual"></div>
-            <div class="cinema-equalizer" id="cinema-equalizer" aria-hidden="true">
-              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-            </div>
-          </div>
-
-          <div class="cinema-controls">
-            <button type="button" id="cinema-toggle-play" class="tactile-btn tactile-btn--mint tactile-btn--sm">
-              一時停止
-            </button>
-            <p id="cinema-player-desc" class="cinema-player-desc"></p>
-          </div>
-        </div>
-      </div>
-
       <footer class="site-footer">
         <div class="container">
           <div class="footer-pill">
-            <span>© ぷかぷか深海水族館｜あやのれお公式ウェブサイト（仮）</span>
+            <span>© ぷかぷか深海水族館｜1階 あやのれお美術館（仮）</span>
             <div class="footer-links">
               <a href="index.html" class="tactile-btn tactile-btn--cream tactile-btn--sm">入口に戻る</a>
               <a href="ayano-utau.html" class="tactile-btn tactile-btn--cream tactile-btn--sm">UTAU音源・絢乃</a>
@@ -239,7 +264,6 @@
         </div>
       </footer>
     </div>
-
     <script src="js/common.js"></script>
     <script src="js/ayanoreo.js"></script>
   </body>
