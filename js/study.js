@@ -4,6 +4,7 @@
    形・光の当たり方・止まる時間（タイマー）を選び、
    石膏がゆっくり回転してランダムな角度で止まる。
    ドラッグで自由に回転、ホイールでズームできる。
+   台座の表示ON/OFFと角度のリセットもできる。
    ============================================================ */
 (function () {
   "use strict";
@@ -19,6 +20,8 @@
   var timerRemainingEl = document.getElementById("timer-remaining");
   var toggleAutoBtn = document.getElementById("toggle-auto-btn");
   var toggleGuideBtn = document.getElementById("toggle-guide-btn");
+  var togglePedestalBtn = document.getElementById("toggle-pedestal-btn");
+  var resetAngleBtn = document.getElementById("reset-angle-btn");
   var shapeButtons = document.querySelectorAll("[data-shape]");
   var lightButtons = document.querySelectorAll("[data-light]");
   var durationButtons = document.querySelectorAll("[data-duration]");
@@ -52,6 +55,7 @@
   if (!canvasWrap || !plasterCanvas) {
     return;
   }
+
   if (typeof THREE === "undefined") {
     if (phaseLabel) {
       phaseLabel.textContent = "3D表示の読み込みに失敗しました。";
@@ -433,11 +437,34 @@
   }
 
   // ------------------------------------------------------------
+  // 6b. 台座（土台）の表示切り替え
+  //      OFFにすると台座が消え、石膏だけが浮いた状態で表示される。
+  // ------------------------------------------------------------
+  var pedestalVisible = true;
+
+  function setPedestalVisible(visible) {
+    pedestalVisible = visible;
+    pedestalBase.visible = visible;
+    pedestalTop.visible = visible;
+    if (togglePedestalBtn) {
+      togglePedestalBtn.setAttribute("aria-pressed", String(visible));
+      togglePedestalBtn.textContent = visible
+        ? "台座の表示：ON"
+        : "台座の表示：OFF（浮遊中）";
+    }
+  }
+
+  if (togglePedestalBtn) {
+    togglePedestalBtn.addEventListener("click", function () {
+      setPedestalVisible(!pedestalVisible);
+    });
+  }
+
+  // ------------------------------------------------------------
   // 7. 減衰（ダンピング）付きポインター＆ズーム操作
   // ------------------------------------------------------------
   var targetSpherical = new THREE.Spherical(6.4, 1.12, 0.7);
   var currentSpherical = targetSpherical.clone();
-
   var isPointerDown = false;
   var lastPointerX = 0;
   var lastPointerY = 0;
@@ -451,7 +478,6 @@
         canvasWrap.setPointerCapture(event.pointerId);
       }
     });
-
     canvasWrap.addEventListener("pointermove", function (event) {
       if (!isPointerDown) {
         return;
@@ -464,14 +490,12 @@
       targetSpherical.phi -= dy * 0.005;
       targetSpherical.phi = Math.max(0.15, Math.min(1.45, targetSpherical.phi));
     });
-
     var endPointer = function () {
       isPointerDown = false;
     };
     canvasWrap.addEventListener("pointerup", endPointer);
     canvasWrap.addEventListener("pointercancel", endPointer);
     canvasWrap.addEventListener("pointerleave", endPointer);
-
     canvasWrap.addEventListener(
       "wheel",
       function (event) {
@@ -481,6 +505,24 @@
       },
       { passive: false }
     );
+  }
+
+  // ------------------------------------------------------------
+  // 7b. 角度のリセット
+  //      ドラッグで変えた視点（カメラの角度・距離）と石膏の向きを
+  //      初期位置へ戻す。
+  // ------------------------------------------------------------
+  var INITIAL_CAMERA = { radius: 6.4, phi: 1.12, theta: 0.7 };
+
+  if (resetAngleBtn) {
+    resetAngleBtn.addEventListener("click", function () {
+      targetSpherical.set(
+        INITIAL_CAMERA.radius,
+        INITIAL_CAMERA.phi,
+        INITIAL_CAMERA.theta
+      );
+      plasterGroup.rotation.y = 0;
+    });
   }
 
   // ------------------------------------------------------------
@@ -562,17 +604,14 @@
   function animate() {
     requestAnimationFrame(animate);
     var dt = Math.min(clock.getDelta(), 0.05);
-
     updateAutoCycle(dt);
     applyLightPosition(dt);
-
     var damping = 1 - Math.exp(-8 * dt);
     currentSpherical.radius += (targetSpherical.radius - currentSpherical.radius) * damping;
     currentSpherical.phi += (targetSpherical.phi - currentSpherical.phi) * damping;
     var dTheta = targetSpherical.theta - currentSpherical.theta;
     dTheta = Math.atan2(Math.sin(dTheta), Math.cos(dTheta));
     currentSpherical.theta += dTheta * damping;
-
     camera.position.setFromSpherical(currentSpherical).add(cameraTarget);
     camera.lookAt(cameraTarget);
     renderer.render(scene, camera);
