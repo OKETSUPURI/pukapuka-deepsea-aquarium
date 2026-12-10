@@ -1,0 +1,304 @@
+/* ============================================================
+   漫画の部屋（manga.html）
+   本屋さんの棚に表紙が見える形で本が並ぶ。タップすると
+   モーダルが開き、サンプルページ（見開き）が読める。
+   ============================================================ */
+
+.manga-room-page {
+  background: #fdf8ef;
+  color: #3a2f28;
+}
+
+/* ---- 美術館マップへ戻るボタン（各部屋共通） ---- */
+.back-map-btn {
+  display: inline-block;
+  margin: 1.2rem 0 0.6rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1f6f5c;
+  border: 2px solid #1f6f5c;
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 2px 0 rgba(31, 111, 92, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.back-map-btn:hover,
+.back-map-btn:focus-visible {
+  transform: translateY(-2px);
+  background: #eafff8;
+  box-shadow: 0 4px 0 rgba(31, 111, 92, 0.25);
+}
+.back-map-btn--large {
+  font-size: 1.05rem;
+  padding: 0.8rem 1.6rem;
+}
+
+.room-back-large {
+  text-align: center;
+  margin: 2.5rem 0 1rem;
+}
+
+/* ---- 部屋バナー ---- */
+.room-banner {
+  text-align: center;
+  padding: 1rem 0 0.5rem;
+}
+.room-banner__kicker {
+  margin: 0 0 0.6rem;
+}
+.room-pill {
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  background: #3a2f28;
+  color: #ffe9c9;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+.room-banner__title {
+  margin: 0 0 0.6rem;
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-size: 2.1rem;
+  font-weight: 900;
+  color: #3a2f28;
+}
+.room-banner__lead {
+  max-width: 640px;
+  margin: 0 auto;
+  line-height: 1.8;
+  color: #5c4a3d;
+}
+.room-scroll-hint {
+  margin: 1rem 0 0;
+  font-weight: 700;
+  color: #8b6943;
+}
+
+/* ---- 本屋さんの棚 ---- */
+.manga-shelf-section {
+  margin: 1.6rem 0 0;
+  padding: 2rem 1.2rem 1.6rem;
+  background: linear-gradient(180deg, #8b5e3c 0%, #7a4f31 100%);
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 6px #6d4527, 0 10px 24px rgba(58, 47, 40, 0.25);
+}
+.manga-shelf {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 1.4rem;
+  padding: 0.4rem 0.4rem 1.4rem;
+  border-bottom: 14px solid #5c3a20;
+  border-radius: 6px;
+}
+.manga-book {
+  width: 178px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: center;
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  transition: transform 0.18s ease;
+}
+.manga-book:hover,
+.manga-book:focus-visible {
+  transform: translateY(-8px);
+}
+.manga-book:focus-visible {
+  outline: 3px solid #ffe9c9;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.manga-book__cover {
+  display: block;
+  border-radius: 4px 8px 8px 4px;
+  overflow: hidden;
+  box-shadow: 4px 6px 0 rgba(0, 0, 0, 0.25), 0 10px 22px rgba(0, 0, 0, 0.35);
+}
+.manga-book__cover svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.manga-book__title {
+  display: block;
+  margin-top: 0.6rem;
+  font-weight: 700;
+  color: #fff8ec;
+}
+.manga-book__meta {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.82rem;
+  color: #f3ddba;
+}
+.manga-shelf__note {
+  margin: 1rem 0 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #f3ddba;
+}
+
+/* ---- 漫画モーダル ---- */
+.world-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.world-modal[hidden] {
+  display: none !important;
+}
+.world-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 14, 10, 0.72);
+}
+.world-modal__panel {
+  position: relative;
+  width: min(880px, 100%);
+  max-height: 92vh;
+  overflow: auto;
+  background: #fffdf5;
+  color: #3a2f28;
+  border-radius: 16px;
+  padding: 1.6rem 1.6rem 1.2rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.world-modal__close {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  border: 2px solid #3a2f28;
+  background: #ffffff;
+  color: #3a2f28;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+.world-modal__close:hover,
+.world-modal__close:focus-visible {
+  background: #ffe9c9;
+}
+.manga-modal__title {
+  margin: 0;
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-size: 1.4rem;
+  font-weight: 900;
+  text-align: center;
+}
+.manga-modal__meta {
+  margin: 0.3rem 0 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #8b6943;
+}
+.manga-spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.manga-spread__page {
+  min-height: 280px;
+  padding: 1rem;
+  background: #ffffff;
+  border: 2px solid #3a2f28;
+  border-radius: 6px;
+}
+.manga-spread__page-title {
+  margin: 0 0 0.8rem;
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  border-bottom: 2px solid #e8d3ae;
+  padding-bottom: 0.4rem;
+}
+.manga-panel {
+  margin: 0 0 0.7rem;
+  padding: 0.7rem 0.8rem;
+  border: 2px solid #c9b18a;
+  border-radius: 6px;
+  background: #fdf8ef;
+  line-height: 1.7;
+  font-size: 0.92rem;
+}
+.manga-panel:last-child {
+  margin-bottom: 0;
+}
+.manga-panel__caption {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.82rem;
+  color: #8b6943;
+}
+.manga-modal__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.1rem;
+}
+.manga-modal__nav {
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: 2px solid #3a2f28;
+  background: #ffffff;
+  color: #3a2f28;
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+}
+.manga-modal__nav:hover:not(:disabled),
+.manga-modal__nav:focus-visible:not(:disabled) {
+  background: #ffe9c9;
+}
+.manga-modal__nav:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.manga-modal__indicator {
+  margin: 0;
+  font-weight: 700;
+  color: #5c4a3d;
+}
+
+/* ---- レスポンシブ ---- */
+@media (max-width: 860px) {
+  .room-banner__title {
+    font-size: 1.7rem;
+  }
+  .manga-shelf-section {
+    padding: 1.4rem 0.8rem 1.2rem;
+  }
+  .manga-shelf {
+    gap: 1rem;
+  }
+  .manga-book {
+    width: 150px;
+  }
+  .manga-spread {
+    grid-template-columns: 1fr;
+  }
+  .manga-spread__page {
+    min-height: 0;
+  }
+  .world-modal__panel {
+    padding: 1.2rem 1rem 1rem;
+  }
+  .manga-modal__controls {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
