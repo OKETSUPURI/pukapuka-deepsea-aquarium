@@ -1,878 +1,606 @@
 /* ==========================================================================
-   ayanoreo.html（あやのれお公式ウェブサイト）専用スクリプト
-   - すべて「ワーク（お仕事）」→「二次創作」の順で展示
-   - イラスト: 美術館のように額縁が横に並び、縦スクロール連動で左から右へ横移動
-   - 3D: イラストと同じ縦スクロール連動の横移動展示
-   - 漫画: 本屋さんのように書棚に表紙が並び、タップすると本が開いてサンプルページが読める
-   - 曲・映像: 映画館のようにNetflix風にサムネが並び、押すとカチンコが「カン！」と鳴り再生エリアが開く
+   ayanoreo.html（1階 美術館）専用スクリプト — 絵コンテ準拠
+   1. 入るとまず案内人のダイアログが出る（タイプライターで案内文が1文字ずつ表示される）
+   2. 古い地図のようなベージュの紙に描かれた間取り図マップ（古地図風ボード）
+   3. ジャンルを選ぶと下に「展示室」の背景が描かれた世界が開く（イラスト／3D／漫画／曲・映像）
+   4. 仮の素材・作品をすべてプレースホルダーで表現（作品カード・3D台座・本・映画館シアター）
+   5. 漫画用：本が開いてサンプルページが読めるモーダル
+   6. 曲・映像用：下から出てくるカチンコ（クラッパーボード）演出レイヤー
    ========================================================================== */
 (function () {
   "use strict";
-
-  const GENRE_DATA = {
+  const GUIDE_LINE =
+    "あやのれお美術館へようこそ。館内の古地図マップから、イラスト・3D・漫画・曲と映像の展示室へ自由にお進みください。";
+  const prefersReducedMotion =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const WORKS = {
     illust: {
-      name: "イラスト",
-      mode: "museum",
-      is3D: false,
-      summary: "美術館ギャラリー（縦スクロールに合わせて額縁が左から右へ流れます：ワーク → 二次創作）",
-      workLabel: "ワーク（お仕事絵）",
-      fanartLabel: "二次創作",
-      works: [
+      nav: "イラスト",
+      title: "イラストの部屋",
+      intro:
+        "スポットライトが回廊に並ぶ、イラストの部屋。展示作品はプレースホルダーです。",
+      theme: "illust",
+      renderIntro:
+        "壁に並んだイラストは、キャラクター・風景・スケッチのプレースホルダーです。ライトに照らされた展示回廊で作品をご覧ください。",
+      cards: [
         {
-          tag: "お仕事絵 01",
-          title: "楽曲ジャケットイラスト（仮）",
-          desc: "透明感のある水面の光をモチーフにしたジャケット描き下ろし枠。",
-          svg: `
-            <svg viewBox="0 0 120 88" aria-hidden="true">
-              <circle cx="60" cy="42" r="24" fill="#8fd8f7" stroke="#257ea8" stroke-width="2" />
-              <path d="M28 66 Q60 44 92 66" fill="none" stroke="#53b8e8" stroke-width="2.5" />
-              <circle cx="42" cy="28" r="5" fill="#ff9a7b" />
-            </svg>
-          `,
+          title: "展示作品 A",
+          tag: "キャラクター（仮）",
+          desc: "スポットライトの下で、キャラクターイラストが額縁に収まる展示です。",
+          colors: ["#ff9a7b", "#d46b4d"],
         },
         {
-          tag: "お仕事絵 02",
-          title: "キャラクター立ち絵制作（仮）",
-          desc: "配信・動画活動向けの全身立ち絵デザイン枠。",
-          svg: `
-            <svg viewBox="0 0 120 88" aria-hidden="true">
-              <circle cx="60" cy="28" r="13" fill="#ffe7dc" stroke="#d46b4d" stroke-width="2" />
-              <path d="M40 72 A20 26 0 0 1 80 72 Z" fill="#8fd8f7" stroke="#257ea8" stroke-width="2" />
-            </svg>
-          `,
+          title: "展示作品 B",
+          tag: "風景（仮）",
+          desc: "深海の青を背景に、浮かぶ街灯りの風景を展示します。",
+          colors: ["#8fd8f7", "#257ea8"],
         },
         {
-          tag: "お仕事絵 03",
-          title: "書籍カバー・装画（仮）",
-          desc: "小説・解説書の表紙イラスト実績プレースホルダー。",
-          svg: `
-            <svg viewBox="0 0 120 88" aria-hidden="true">
-              <rect x="30" y="16" width="60" height="56" rx="8" fill="#ffffff" stroke="#257ea8" stroke-width="2" />
-              <circle cx="60" cy="44" r="14" fill="#9fe6d4" />
-            </svg>
-          `,
-        },
-      ],
-      fanarts: [
-        {
-          tag: "二次創作 01",
-          title: "夏の透明水槽（仮）",
-          desc: "光と泡を描き込んだ自主制作イラスト枠。",
-          svg: `
-            <svg viewBox="0 0 120 88" aria-hidden="true">
-              <path d="M36 48 A24 20 0 0 1 84 48 Z" fill="#ffffff" stroke="#53b8e8" stroke-width="2" />
-              <path d="M48 48 Q45 64 49 74 M60 48 Q63 66 59 76 M72 48 Q69 64 73 74" fill="none" stroke="#53b8e8" stroke-width="2" stroke-linecap="round" />
-            </svg>
-          `,
-        },
-        {
-          tag: "二次創作 02",
-          title: "記念日ファンアート（仮）",
-          desc: "お祝いに描いた一枚絵のプレースホルダー。",
-          svg: `
-            <svg viewBox="0 0 120 88" aria-hidden="true">
-              <polygon points="60,16 72,38 96,41 78,57 83,80 60,68 37,80 42,57 24,41 48,38" fill="#ffd9ce" stroke="#d46b4d" stroke-width="2" />
-            </svg>
-          `,
-        },
-        {
-          tag: "二次創作 03",
-          title: "深海スケッチ（仮）",
-          desc: "色彩と構図の習作イラストを並べる枠。",
-          svg: `
-            <svg viewBox="0 0 120 88" aria-hidden="true">
-              <ellipse cx="60" cy="44" rx="28" ry="18" fill="#bfeaff" stroke="#257ea8" stroke-width="2" />
-              <polygon points="86,44 102,32 98,44 102,56" fill="#8fd8f7" stroke="#257ea8" stroke-width="2" />
-            </svg>
-          `,
+          title: "展示作品 C",
+          tag: "スケッチ（仮）",
+          desc: "鉛筆の線が残るスケッチを、回廊のスポットライトで展示します。",
+          colors: ["#e8d3ae", "#8b6943"],
         },
       ],
     },
-
     "3d": {
-      name: "3D",
-      mode: "museum",
-      is3D: true,
-      summary: "立体展示回廊（イラストと同じ横移動の仕組みで左から右へ流れます：ワーク → 二次創作）",
-      workLabel: "ワーク（お仕事3D）",
-      fanartLabel: "二次創作",
-      works: [
+      nav: "3D",
+      title: "3Dの部屋",
+      intro:
+        "立体展示台座に並んだ3D作品の部屋。360度ぐるりと眺めるプレースホルダー展示です。",
+      theme: "model",
+      renderIntro:
+        "台座の上に置かれた3Dモデルを、ドラッグで回転させながらご覧ください。Three.jsのプレースホルダー展示です。",
+      cards: [
         {
-          tag: "お仕事3D 01",
-          title: "3Dアバター・小物セット（仮）",
-          desc: "ご依頼制作の3Dモデル・アクセサリー展示枠。",
-          svg: `
-            <svg viewBox="0 0 120 88" aria-hidden="true">
-              <polygon points="60,12 92,28 92,60 60,76 28,60 28,28" fill="#ffffff" stroke="#4966b2" stroke-width="2.2" />
-              <line x1="60" y1="12" x2="60" y2="44" stroke="#4966b2" stroke-width="1.8" />
-              <line x1="92" y1="28" x2="60" y2="44" stroke="#4966b2" stroke-width="1.8" />
-              <line x1="28" y1="28" x2="60" y2="44" stroke="#4966b2" stroke-width="1.8" />
-              <line x1="60" y1="44" x2="60" y2="76" stroke="#4966b2" stroke-width="1.8" />
-            </svg>
-          `,
+          title: "3D展示 A",
+          tag: "立体モデル（仮）",
+          desc: "台座に置かれた球体と多面体の3Dモデルを360度回転させて眺めます。",
+          colors: ["#9fe6d4", "#2f967c"],
         },
         {
-          tag: "お仕事3D 02",
-          title: "MV用3Dステージ空間（仮）",
-          desc: "映像演出向けに構築した背景モデリング枠。",
-          svg: `
-            <svg viewBox="0 0 120 88" aria-hidden="true">
-              <rect x="26" y="20" width="68" height="48" rx="8" fill="#dce6ff" stroke="#4966b2" stroke-width="2" />
-              <circle cx="60" cy="44" r="14" fill="#ffffff" stroke="#4966b2" stroke-width="2" />
-            </svg>
-          `,
+          title: "3D展示 B",
+          tag: "立体モデル（仮）",
+          desc: "円柱と立方体が組み合わさった3Dモデルを台座で展示します。",
+          colors: ["#bfeaff", "#257ea8"],
         },
         {
-          tag: "お仕事3D 03",
-          title: "ガラス・水面シェーダー（仮）",
-          desc: "透過表現とライティング調整の制作実績枠。",
-          svg: `
-            <svg viewBox="0 0 120 88" aria-hidden="true">
-              <circle cx="52" cy="44" r="20" fill="#bfeaff" fill-opacity="0.8" stroke="#4966b2" stroke-width="2" />
-              <circle cx="70" cy="44" r="20" fill="#c8f5e9" fill-opacity="0.75" stroke="#4966b2" stroke-width="2" />
-            </svg>
-          `,
-        },
-      ],
-      fanarts: [
-        {
-          tag: "二次創作3D 01",
-          title: "ガラスの回廊ジオラマ（仮）",
-          desc: "自主制作の建築・空間3Dモデル枠。",
-          svg: `
-            <svg viewBox="0 0 120 88" aria-hidden="true">
-              <path d="M32 68 L32 38 A28 24 0 0 1 88 38 L88 68 Z" fill="#ffffff" stroke="#4966b2" stroke-width="2" />
-            </svg>
-          `,
-        },
-        {
-          tag: "二次創作3D 02",
-          title: "ミニフィギュア風造形（仮）",
-          desc: "デフォルメキャラクターの3Dスカルプト枠。",
-          svg: `
-            <svg viewBox="0 0 120 88" aria-hidden="true">
-              <circle cx="60" cy="34" r="16" fill="#ffd9ce" stroke="#4966b2" stroke-width="2" />
-              <rect x="44" y="52" width="32" height="22" rx="10" fill="#8fd8f7" stroke="#4966b2" stroke-width="2" />
-            </svg>
-          `,
-        },
-        {
-          tag: "二次創作3D 03",
-          title: "水中光のライティング習作（仮）",
-          desc: "コースティクス表現を試した3D作品枠。",
-          svg: `
-            <svg viewBox="0 0 120 88" aria-hidden="true">
-              <polygon points="60,14 94,68 26,68" fill="#e1e8ff" stroke="#4966b2" stroke-width="2" />
-            </svg>
-          `,
+          title: "3D展示 C",
+          tag: "立体モデル（仮）",
+          desc: "ゆるやかに回転するトーラスと円錐の3Dモデルを展示します。",
+          colors: ["#ffd9ce", "#d46b4d"],
         },
       ],
     },
-
     manga: {
-      name: "漫画",
-      mode: "bookstore",
-      summary: "本屋さんの書棚（気になる表紙をタップすると本が開いてサンプルページが読めます：ワーク → 二次創作）",
-      workLabel: "ワーク（お仕事漫画）",
-      fanartLabel: "二次創作",
-      works: [
+      nav: "漫画",
+      title: "漫画の部屋",
+      intro:
+        "本屋さんの書棚が並ぶ、漫画の部屋。背表紙の色とタイトルで選ぶプレースホルダー書棚です。",
+      theme: "manga",
+      renderIntro:
+        "書棚の本をクリックすると、本が開いてサンプルページが読めます。ここではお仕事漫画のサンプルをご覧ください。",
+      cards: [
         {
-          category: "お仕事漫画",
-          obi: "お仕事連載",
-          title: "やさしい深海案内コミック（仮）",
-          coverSvg: `
-            <svg viewBox="0 0 100 76" aria-hidden="true">
-              <circle cx="38" cy="34" r="14" fill="#ffb9a3" stroke="#d46b4d" stroke-width="2" />
-              <path d="M56 54 A16 14 0 0 1 84 54 Z" fill="#8fd8f7" stroke="#257ea8" stroke-width="2" />
-            </svg>
-          `,
-          spreads: [
-            {
-              leftTitle: "第1話・扉絵（サンプル仮）",
-              leftText: "1ページ目：水族館の入口に立つキャラクターの導入コマ（プレースホルダー）。",
-              rightTitle: "第1話・2ページ目（サンプル仮）",
-              rightText: "2ページ目：チケットを受け取って館内へ進む会話シーンのサンプル枠です。",
-            },
-            {
-              leftTitle: "第1話・3ページ目（サンプル仮）",
-              leftText: "3ページ目：大きな水槽を見上げる見開き構成の左側ページ枠。",
-              rightTitle: "第1話・4ページ目（サンプル仮）",
-              rightText: "4ページ目：お仕事漫画のサンプル末尾ページです。本を閉じて棚へ戻れます。",
-            },
-          ],
+          title: "お仕事漫画（仮）",
+          tag: "お仕事漫画",
+          desc: "海の街で働く案内人の1日を描いたお仕事漫画。書棚から本を取り出して読めます。",
+          colors: ["#ff9a7b", "#d46b4d"],
         },
         {
-          category: "お仕事漫画",
-          obi: "PR・解説漫画",
-          title: "はじめてのデジタル作画ガイド（仮）",
-          coverSvg: `
-            <svg viewBox="0 0 100 76" aria-hidden="true">
-              <rect x="24" y="14" width="52" height="48" rx="6" fill="#ffffff" stroke="#d46b4d" stroke-width="2" />
-              <line x1="34" y1="28" x2="66" y2="28" stroke="#ff9a7b" stroke-width="2.5" />
-              <line x1="34" y1="40" x2="58" y2="40" stroke="#53b8e8" stroke-width="2.5" />
-            </svg>
-          `,
-          spreads: [
-            {
-              leftTitle: "解説パート1（サンプル仮）",
-              leftText: "1ページ目：キャラクターが道具の使い方を分かりやすく説明するコマ枠。",
-              rightTitle: "解説パート2（サンプル仮）",
-              rightText: "2ページ目：図解イラストと吹き出しを組み合わせた解説サンプル枠。",
-            },
-          ],
+          title: "深海デイリー（仮）",
+          tag: "日常漫画",
+          desc: "深海の生き物たちとの、ゆるやかな日常を描いた4コマ漫画。",
+          colors: ["#8fd8f7", "#257ea8"],
         },
         {
-          category: "お仕事漫画",
-          obi: "アンソロジー寄稿",
-          title: "水辺の短編集（仮）",
-          coverSvg: `
-            <svg viewBox="0 0 100 76" aria-hidden="true">
-              <path d="M24 44 A26 22 0 0 1 76 44 Z" fill="#9fe6d4" stroke="#2f967c" stroke-width="2" />
-              <circle cx="50" cy="28" r="7" fill="#ffd9ce" />
-            </svg>
-          `,
-          spreads: [
-            {
-              leftTitle: "寄稿作品・1P（サンプル仮）",
-              leftText: "1ページ目：静かな午後の水槽前を描いたショートコミックの冒頭枠。",
-              rightTitle: "寄稿作品・2P（サンプル仮）",
-              rightText: "2ページ目：余韻を残して締めくくるサンプルページの枠です。",
-            },
-          ],
-        },
-      ],
-      fanarts: [
-        {
-          category: "二次創作",
-          obi: "4コマ漫画",
-          title: "くらげ日和の4コマ帳（仮）",
-          coverSvg: `
-            <svg viewBox="0 0 100 76" aria-hidden="true">
-              <rect x="28" y="10" width="44" height="56" rx="4" fill="#fffaf4" stroke="#d46b4d" stroke-width="2" />
-              <line x1="28" y1="24" x2="72" y2="24" stroke="#d46b4d" stroke-width="1.5" />
-              <line x1="28" y1="38" x2="72" y2="38" stroke="#d46b4d" stroke-width="1.5" />
-              <line x1="28" y1="52" x2="72" y2="52" stroke="#d46b4d" stroke-width="1.5" />
-            </svg>
-          `,
-          spreads: [
-            {
-              leftTitle: "その1・くらげ観察（仮）",
-              leftText: "起・承・転・結の4コマ漫画サンプル（左ページプレースホルダー）。",
-              rightTitle: "その2・マンボウのお昼寝（仮）",
-              rightText: "ほのぼの日常4コマ漫画サンプル（右ページプレースホルダー）。",
-            },
-          ],
+          title: "くらげの観察記録（仮）",
+          tag: "記録漫画",
+          desc: "くらげの生態を観察して描いた記録漫画。スケッチと図解で紹介します。",
+          colors: ["#9fe6d4", "#2f967c"],
         },
         {
-          category: "二次創作",
-          obi: "短編読み切り",
-          title: "夜更かし水族館の帰り道（仮）",
-          coverSvg: `
-            <svg viewBox="0 0 100 76" aria-hidden="true">
-              <circle cx="50" cy="38" r="22" fill="#bfeaff" stroke="#257ea8" stroke-width="2" />
-              <circle cx="58" cy="30" r="6" fill="#ffffff" />
-            </svg>
-          `,
-          spreads: [
-            {
-              leftTitle: "読み切り・P.1（サンプル仮）",
-              leftText: "閉館後の静かな館内を歩くショートストーリー冒頭ページ枠。",
-              rightTitle: "読み切り・P.2（サンプル仮）",
-              rightText: "次の見開きボタンでさらにページをめくれるサンプル構成です。",
-            },
-            {
-              leftTitle: "読み切り・P.3（サンプル仮）",
-              leftText: "3ページ目：キャラクターの表情アップを中心とした見開き左ページ。",
-              rightTitle: "読み切り・P.4（サンプル仮）",
-              rightText: "4ページ目：読み切りサンプルの最終ページプレースホルダー。",
-            },
-          ],
-        },
-        {
-          category: "二次創作",
-          obi: "イラスト＆漫画本",
-          title: "ぷかぷかスケッチブック（仮）",
-          coverSvg: `
-            <svg viewBox="0 0 100 76" aria-hidden="true">
-              <polygon points="50,14 78,60 22,60" fill="#ffd9ce" stroke="#d46b4d" stroke-width="2" />
-            </svg>
-          `,
-          spreads: [
-            {
-              leftTitle: "ラフ漫画ページ（サンプル仮）",
-              leftText: "設定メモとミニ漫画をまとめた冊子サンプルの左ページ枠。",
-              rightTitle: "あとがきページ（サンプル仮）",
-              rightText: "制作コメントとミニキャラカットを載せる右ページ枠。",
-            },
-          ],
+          title: "絵日記ノート（仮）",
+          tag: "絵日記",
+          desc: "館内の出来事を絵と短い文章で綴った絵日記ノート。",
+          colors: ["#e8d3ae", "#8b6943"],
         },
       ],
     },
-
     media: {
-      name: "曲・映像",
-      mode: "cinema",
-      summary: "映画館シアター（サムネを押すとカチンコが「カン！」と鳴り、再生エリアが開きます：ワーク → 二次創作）",
-      workLabel: "ワーク（お仕事曲・映像）",
-      fanartLabel: "二次創作",
-      works: [
+      nav: "曲・映像",
+      title: "曲・映像の部屋",
+      intro:
+        "映画館の座席に座って、曲と映像の作品を眺める部屋。プレースホルダーの上映スケジュールです。",
+      theme: "media",
+      renderIntro:
+        "スクリーンに映る曲と映像の作品は、プレースホルダーです。座席から上映スケジュールをご覧ください。",
+      cards: [
         {
-          tag: "WORK / ORIGINAL MV",
-          title: "提供楽曲・オリジナルMV（仮）",
-          desc: "作詞・作編曲および映像ディレクションを担当したお仕事作品の再生プレースホルダー。",
-          thumbSvg: `
-            <svg viewBox="0 0 320 180" aria-hidden="true">
-              <defs>
-                <linearGradient id="mvGrad1" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#1c3b57" />
-                  <stop offset="100%" stop-color="#3a8eb8" />
-                </linearGradient>
-              </defs>
-              <rect width="320" height="180" fill="url(#mvGrad1)" />
-              <circle cx="160" cy="90" r="44" fill="none" stroke="#8fd8f7" stroke-width="3" />
-              <path d="M90 120 Q160 60 230 120" fill="none" stroke="#ffffff" stroke-width="3" />
-            </svg>
-          `,
+          title: "お仕事紹介動画（仮）",
+          tag: "映像 2:15",
+          desc: "美術館の裏側と、案内人のお仕事を紹介する映像です。",
+          colors: ["#53b8e8", "#257ea8"],
         },
         {
-          tag: "WORK / VOCALOID",
-          title: "企画ボカロ曲・調声担当（仮）",
-          desc: "公式コンピレーション参加楽曲・MVサムネイル枠。",
-          thumbSvg: `
-            <svg viewBox="0 0 320 180" aria-hidden="true">
-              <rect width="320" height="180" fill="#183634" />
-              <circle cx="160" cy="90" r="48" fill="#62d1b2" fill-opacity="0.25" stroke="#62d1b2" stroke-width="3" />
-              <circle cx="160" cy="90" r="18" fill="#9fe6d4" />
-            </svg>
-          `,
-        },
-        {
-          tag: "WORK / MOVIE",
-          title: "ティザー映像・リリックモーション（仮）",
-          desc: "タイポグラフィと図形アニメーションで構成した映像制作実績枠。",
-          thumbSvg: `
-            <svg viewBox="0 0 320 180" aria-hidden="true">
-              <rect width="320" height="180" fill="#2c2440" />
-              <polygon points="160,36 220,136 100,136" fill="none" stroke="#ffb9a3" stroke-width="3" />
-            </svg>
-          `,
-        },
-      ],
-      fanarts: [
-        {
-          tag: "FANWORK / COVER",
-          title: "水底のハミング（オリジナル／自主MV仮）",
-          desc: "自主制作のボカロ曲・アニメーションMV再生プレースホルダー。",
-          thumbSvg: `
-            <svg viewBox="0 0 320 180" aria-hidden="true">
-              <rect width="320" height="180" fill="#13293d" />
-              <path d="M116 96 A44 36 0 0 1 204 96 Z" fill="#8fd8f7" stroke="#ffffff" stroke-width="2.5" />
-              <path d="M136 96 Q130 124 138 142 M160 96 Q166 128 158 146 M184 96 Q178 124 186 142" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
-            </svg>
-          `,
-        },
-        {
-          tag: "FANWORK / UTAU",
-          title: "絢乃カバー・リリックビデオ（仮）",
-          desc: "UTAU音源「絢乃」を使用したカバー楽曲と映像のプレースホルダー。",
-          thumbSvg: `
-            <svg viewBox="0 0 320 180" aria-hidden="true">
-              <rect width="320" height="180" fill="#2d1f2b" />
-              <circle cx="160" cy="84" r="32" fill="#ffd9ce" stroke="#ff9a7b" stroke-width="3" />
-              <path d="M96 138 Q160 112 224 138" fill="none" stroke="#ff9a7b" stroke-width="3" />
-            </svg>
-          `,
-        },
-        {
-          tag: "FANWORK / REMIX",
-          title: "深海アンビエントアレンジ（仮）",
-          desc: "既存曲のアレンジ＆ループ映像のシアター再生枠。",
-          thumbSvg: `
-            <svg viewBox="0 0 320 180" aria-hidden="true">
-              <rect width="320" height="180" fill="#102233" />
-              <circle cx="120" cy="90" r="28" fill="none" stroke="#8fd8f7" stroke-width="2.5" />
-              <circle cx="160" cy="90" r="28" fill="none" stroke="#62d1b2" stroke-width="2.5" />
-              <circle cx="200" cy="90" r="28" fill="none" stroke="#ffb9a3" stroke-width="2.5" />
-            </svg>
-          `,
+          title: "深海BGMセレクション（仮）",
+          tag: "音楽 3:40",
+          desc: "深海の静けさを感じるBGMを、スクリーンとともにどうぞ。",
+          colors: ["#9fe6d4", "#2f967c"],
         },
       ],
     },
   };
-
-  // カチンコの「カン！」という鋭いクラップ音をWeb Audio APIで鳴らす
-  function playClapperSound() {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-    try {
-      const ctx = new AudioCtx();
-      const now = ctx.currentTime;
-
-      // 木片が叩き合わさる短いノイズバースト
-      const bufferSize = Math.floor(ctx.sampleRate * 0.09);
-      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-      const data = buffer.getChannelData(0);
-      for (let i = 0; i < bufferSize; i += 1) {
-        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.016));
-      }
-
-      const noise = ctx.createBufferSource();
-      noise.buffer = buffer;
-
-      const filter = ctx.createBiquadFilter();
-      filter.type = "bandpass";
-      filter.frequency.setValueAtTime(1450, now);
-      filter.Q.setValueAtTime(2.4, now);
-
-      const gain = ctx.createGain();
-      gain.gain.setValueAtTime(0.95, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
-
-      noise.connect(filter);
-      filter.connect(gain);
-      gain.connect(ctx.destination);
-      noise.start(now);
-
-      // 木の胴鳴りトーン
-      const osc = ctx.createOscillator();
-      const oscGain = ctx.createGain();
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(520, now);
-      osc.frequency.exponentialRampToValueAtTime(160, now + 0.06);
-      oscGain.gain.setValueAtTime(0.45, now);
-      oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
-      osc.connect(oscGain);
-      oscGain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.07);
-    } catch (_err) {
-      // 音声ブロック環境では視覚演出のみ継続
-    }
+  const MANGA_BOOK = {
+    title: "お仕事漫画（仮）",
+    category: "お仕事漫画",
+    spreads: [
+      {
+        left: {
+          art: `
+            <svg viewBox="0 0 100 80" aria-hidden="true">
+              <rect x="10" y="10" width="80" height="60" rx="6" fill="#f9efe0" stroke="#d9b78d" stroke-width="2" />
+              <circle cx="34" cy="34" r="11" fill="#8fd8f7" />
+              <polygon points="34,45 14,68 54,68" fill="#ff9a7b" />
+              <line x1="66" y1="30" x2="86" y2="30" stroke="#257ea8" stroke-width="2" stroke-linecap="round" />
+              <line x1="66" y1="40" x2="82" y2="40" stroke="#257ea8" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          `,
+          text: "朝の水族館。案内人の絢乃が、チケット売り場の準備を始めます。",
+        },
+        right: {
+          art: `
+            <svg viewBox="0 0 100 80" aria-hidden="true">
+              <rect x="10" y="10" width="80" height="60" rx="6" fill="#eefaff" stroke="#9bdaf7" stroke-width="2" />
+              <path d="M24 58 A16 14 0 0 1 76 58 Z" fill="#9fe6d4" stroke="#2f967c" stroke-width="2" />
+              <circle cx="50" cy="34" r="9" fill="#ffffff" stroke="#257ea8" stroke-width="1.8" />
+            </svg>
+          `,
+          text: "開館前、水槽の前で深海の生き物たちの様子を確かめます。",
+        },
+      },
+      {
+        left: {
+          art: `
+            <svg viewBox="0 0 100 80" aria-hidden="true">
+              <rect x="10" y="10" width="80" height="60" rx="6" fill="#fff2ed" stroke="#ffad95" stroke-width="2" />
+              <circle cx="36" cy="32" r="10" fill="#ffd9ce" stroke="#d46b4d" stroke-width="1.8" />
+              <path d="M22 62 A14 12 0 0 1 50 62 Z" fill="#8fd8f7" stroke="#257ea8" stroke-width="1.6" />
+              <path d="M58 30 Q66 22 74 30 T86 30" fill="none" stroke="#ff8e72" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          `,
+          text: "お客さまをご案内しながら、展示の見どころをやさしく説明します。",
+        },
+        right: {
+          art: `
+            <svg viewBox="0 0 100 80" aria-hidden="true">
+              <rect x="10" y="10" width="80" height="60" rx="6" fill="#f9efe0" stroke="#d9b78d" stroke-width="2" />
+              <circle cx="50" cy="40" r="16" fill="#bfeaff" stroke="#257ea8" stroke-width="1.8" />
+              <path d="M38 52 A12 10 0 0 1 62 52 Z" fill="#ffffff" />
+              <circle cx="70" cy="24" r="4" fill="#ff9a7b" />
+            </svg>
+          `,
+          text: "閉館後、今日の出来事を絵日記に描いて、明日への準備をします。",
+        },
+      },
+    ],
+  };
+  function createCardArtwork(card) {
+    const svg = `
+      <svg viewBox="0 0 100 80" aria-hidden="true">
+        <rect x="8" y="8" width="84" height="64" rx="6" fill="${card.colors[0]}" stroke="${card.colors[1]}" stroke-width="2" />
+        <circle cx="38" cy="32" r="12" fill="#ffffff" stroke="${card.colors[1]}" stroke-width="1.8" />
+        <polygon points="38,44 20,64 56,64" fill="${card.colors[1]}" />
+        <line x1="64" y1="28" x2="84" y2="28" stroke="${card.colors[1]}" stroke-width="2" stroke-linecap="round" />
+        <line x1="64" y1="38" x2="80" y2="38" stroke="${card.colors[1]}" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    `;
+    return svg;
   }
-
+  function createMediaThumb(card) {
+    const svg = `
+      <svg viewBox="0 0 100 80" aria-hidden="true">
+        <rect x="8" y="8" width="84" height="64" rx="6" fill="#1c2738" stroke="#53b8e8" stroke-width="2" />
+        <circle cx="50" cy="40" r="16" fill="#ffffff" fill-opacity="0.9" />
+        <polygon points="46,32 60,40 46,48" fill="#257ea8" />
+      </svg>
+    `;
+    return svg;
+  }
+  function createMediaArtwork(card) {
+    return createMediaThumb(card);
+  }
   document.addEventListener("DOMContentLoaded", () => {
-    const genreButtons = document.querySelectorAll("[data-genre]");
-    const worksStage = document.getElementById("works-stage");
-    const summaryTitle = document.getElementById("works-summary-title");
-    const summaryMeta = document.getElementById("works-summary-meta");
-    const worldRoot = document.getElementById("genre-world-root");
-
-    // 漫画モーダル関連
+    const guideTextEl = document.getElementById("museum-guide-text");
+    const guideWriter =
+      window.PukapukaCommon && guideTextEl
+        ? window.PukapukaCommon.createTypewriter(guideTextEl, 40)
+        : null;
+    if (guideWriter) {
+      guideWriter.play(GUIDE_LINE);
+    } else if (guideTextEl) {
+      guideTextEl.textContent = GUIDE_LINE;
+    }
+    const stage = document.getElementById("works-stage");
+    const titleEl = document.getElementById("works-summary-title");
+    const navKickerEl = document.getElementById("room-nav-kicker");
+    const rootEl = document.getElementById("genre-world-root");
+    const rooms = document.querySelectorAll("[data-room-target]");
+    let activeRoomKey = null;
+    let currentSpreadIndex = 0;
+    let activeMedia = null;
+    const clapperOverlay = document.getElementById("clapper-overlay");
+    const clapperboard = document.getElementById("clapperboard");
+    const clapperStick = document.getElementById("clapper-stick");
+    const clapperSceneTitle = document.getElementById("clapper-scene-title");
+    const bangBadge = document.getElementById("clapper-bang-badge");
     const mangaModal = document.getElementById("manga-book-modal");
-    const closeMangaBtn = document.getElementById("close-manga-modal");
     const mangaCategoryEl = document.getElementById("manga-modal-category");
     const mangaTitleEl = document.getElementById("manga-modal-title");
-    const mangaSpreadEl = document.getElementById("manga-spread");
-    const leftArtEl = document.getElementById("manga-page-left-art");
-    const leftTextEl = document.getElementById("manga-page-left-text");
-    const leftNumEl = document.getElementById("manga-page-left-num");
-    const rightArtEl = document.getElementById("manga-page-right-art");
-    const rightTextEl = document.getElementById("manga-page-right-text");
-    const rightNumEl = document.getElementById("manga-page-right-num");
-    const prevPageBtn = document.getElementById("manga-prev-page");
-    const nextPageBtn = document.getElementById("manga-next-page");
-    const spreadIndicatorEl = document.getElementById("manga-spread-indicator");
-
-    // 曲・映像（カチンコ＆シアター再生）関連
-    const clapperOverlay = document.getElementById("clapper-overlay");
-    const clapperBoard = document.getElementById("clapperboard");
-    const clapperSceneTitle = document.getElementById("clapper-scene-title");
-    const cinemaModal = document.getElementById("cinema-player-modal");
-    const closeCinemaBtn = document.getElementById("close-cinema-modal");
-    const cinemaTagEl = document.getElementById("cinema-player-tag");
-    const cinemaTitleEl = document.getElementById("cinema-player-title");
-    const cinemaVisualEl = document.getElementById("cinema-screen-visual");
-    const cinemaEqualizerEl = document.getElementById("cinema-equalizer");
-    const cinemaToggleBtn = document.getElementById("cinema-toggle-play");
-    const cinemaDescEl = document.getElementById("cinema-player-desc");
-
-    let activeScrollCleanup = null;
-    let activeManga = null;
-    let currentSpreadIndex = 0;
-    let isCinemaPlaying = true;
-
-    // ======================================================================
-    // 1 & 2. イラスト／3D：縦スクロール連動で左から右へ横移動する美術館
-    // ======================================================================
-    function renderMuseumWorld(data) {
-      const outerClass = data.is3D ? "museum-frame-outer museum-frame-outer--3d" : "museum-frame-outer";
-      const placeholderWord = data.is3D ? "3D展示プレースホルダー" : "イラスト額装プレースホルダー";
-
-      const buildItemMarkup = (item) => `
-        <article class="museum-frame-unit">
-          <div class="${outerClass}">
-            <div class="museum-frame-mat">
-              <div class="museum-canvas-placeholder">
-                ${item.svg}
-                <span class="placeholder-tag">${placeholderWord}</span>
-              </div>
-            </div>
-          </div>
-          <div class="museum-placard">
-            <span class="museum-placard__tag">${item.tag}</span>
-            <h3 class="museum-placard__title">${item.title}</h3>
-            <p class="museum-placard__desc">${item.desc}</p>
-          </div>
-        </article>
-      `;
-
-      // 「絵が左から右へ流れてくる」よう、末尾側（二次創作）を左、先頭側（ワーク）を右に配置し、
-      // 縦スクロールが進むにつれてトラックを左から右方向（translateX が増加する向き）へ移動させる
-      const workItemsHtml = data.works.map(buildItemMarkup).join("");
-      const fanartItemsHtml = data.fanarts.map(buildItemMarkup).join("");
-
-      worldRoot.innerHTML = `
-        <section id="museum-runway" class="museum-scroll-runway" aria-label="${data.name}展示ギャラリー">
-          <div class="museum-sticky-hall">
-            <div class="museum-hall-hud">
-              <span class="museum-hall-hud__badge">${data.name}ギャラリー｜ワーク → 二次創作</span>
-              <span class="museum-hall-hud__guide">下へスクロールすると、作品が左から右へ流れてきます</span>
-            </div>
-            <div id="museum-track" class="museum-track">
-              ${fanartItemsHtml}
-              <div class="museum-wing-divider">
-                <span class="museum-wing-divider__step">SECTION 02</span>
-                <h3 class="museum-wing-divider__name">${data.fanartLabel}</h3>
-              </div>
-              ${workItemsHtml}
-              <div class="museum-wing-divider">
-                <span class="museum-wing-divider__step">SECTION 01</span>
-                <h3 class="museum-wing-divider__name">${data.workLabel}</h3>
-              </div>
-            </div>
-          </div>
-        </section>
-      `;
-
-      const runway = document.getElementById("museum-runway");
-      const track = document.getElementById("museum-track");
-      if (!runway || !track) return;
-
-      function syncRunwayMetrics() {
-        const trackWidth = track.scrollWidth;
-        const viewportWidth = window.innerWidth;
-        const maxShift = Math.max(0, trackWidth - viewportWidth);
-        runway.style.height = `${Math.max(window.innerHeight * 2.2, maxShift + window.innerHeight * 1.25)}px`;
-        updateTrackPosition();
-      }
-
-      function updateTrackPosition() {
-        const rect = runway.getBoundingClientRect();
-        const scrollable = runway.offsetHeight - window.innerHeight;
-        const trackWidth = track.scrollWidth;
-        const viewportWidth = window.innerWidth;
-        const maxShift = Math.max(0, trackWidth - viewportWidth);
-
-        if (scrollable <= 0 || maxShift <= 0) {
-          track.style.transform = "translate3d(0px, 0, 0)";
-          return;
-        }
-
-        const scrolled = Math.min(Math.max(-rect.top, 0), scrollable);
-        const progress = scrolled / scrollable;
-        // 初期状態（progress=0）は右端（ワーク側）が見えており、スクロールで左の絵が右へ流れてくる
-        const translateX = -maxShift * (1 - progress);
-        track.style.transform = `translate3d(${translateX}px, 0, 0)`;
-      }
-
-      syncRunwayMetrics();
-      window.addEventListener("scroll", updateTrackPosition, { passive: true });
-      window.addEventListener("resize", syncRunwayMetrics);
-
-      activeScrollCleanup = () => {
-        window.removeEventListener("scroll", updateTrackPosition);
-        window.removeEventListener("resize", syncRunwayMetrics);
-      };
-    }
-
-    // ======================================================================
-    // 3. 漫画：本屋さんの書棚に表紙が並び、タップすると本が開いて読める
-    // ======================================================================
-    function updateMangaSpreadView() {
-      if (!activeManga) return;
-      const spread = activeManga.spreads[currentSpreadIndex];
+    const mangaLeftArtEl = document.getElementById("manga-page-left-art");
+    const mangaLeftTextEl = document.getElementById("manga-page-left-text");
+    const mangaLeftNumEl = document.getElementById("manga-page-left-num");
+    const mangaRightArtEl = document.getElementById("manga-page-right-art");
+    const mangaRightTextEl = document.getElementById("manga-page-right-text");
+    const mangaRightNumEl = document.getElementById("manga-page-right-num");
+    const mangaSpreadIndicator = document.getElementById("manga-spread-indicator");
+    function renderMangaSpread(index) {
+      const spread = MANGA_BOOK.spreads[index];
       if (!spread) return;
-
-      const leftPageNum = currentSpreadIndex * 2 + 1;
-      const rightPageNum = currentSpreadIndex * 2 + 2;
-
-      if (leftArtEl) {
-        leftArtEl.innerHTML = `
-          ${activeManga.coverSvg}
-          <span class="placeholder-tag">${spread.leftTitle}</span>
-        `;
-      }
-      if (leftTextEl) leftTextEl.textContent = spread.leftText;
-      if (leftNumEl) leftNumEl.textContent = `P.${leftPageNum}`;
-
-      if (rightArtEl) {
-        rightArtEl.innerHTML = `
-          ${activeManga.coverSvg}
-          <span class="placeholder-tag">${spread.rightTitle}</span>
-        `;
-      }
-      if (rightTextEl) rightTextEl.textContent = spread.rightText;
-      if (rightNumEl) rightNumEl.textContent = `P.${rightPageNum}`;
-
-      if (spreadIndicatorEl) {
-        spreadIndicatorEl.textContent = `${currentSpreadIndex + 1} / ${activeManga.spreads.length} 見開き`;
-      }
-      if (prevPageBtn) prevPageBtn.disabled = currentSpreadIndex === 0;
-      if (nextPageBtn) nextPageBtn.disabled = currentSpreadIndex >= activeManga.spreads.length - 1;
-
-      if (mangaSpreadEl) {
-        mangaSpreadEl.style.animation = "none";
-        void mangaSpreadEl.offsetWidth;
-        mangaSpreadEl.style.animation = "";
+      currentSpreadIndex = index;
+      const pageBase = index * 2 + 1;
+      if (mangaLeftArtEl) mangaLeftArtEl.innerHTML = spread.left.art;
+      if (mangaLeftTextEl) mangaLeftTextEl.textContent = spread.left.text;
+      if (mangaLeftNumEl) mangaLeftNumEl.textContent = `P.${pageBase}`;
+      if (mangaRightArtEl) mangaRightArtEl.innerHTML = spread.right.art;
+      if (mangaRightTextEl) mangaRightTextEl.textContent = spread.right.text;
+      if (mangaRightNumEl) mangaRightNumEl.textContent = `P.${pageBase + 1}`;
+      if (mangaSpreadIndicator) {
+        mangaSpreadIndicator.textContent = `${index + 1} / ${MANGA_BOOK.spreads.length} 見開き`;
       }
     }
-
-    function openMangaBook(bookItem) {
+    function openMangaModal(book) {
       if (!mangaModal) return;
-      activeManga = bookItem;
-      currentSpreadIndex = 0;
-
-      if (mangaCategoryEl) mangaCategoryEl.textContent = bookItem.category;
-      if (mangaTitleEl) mangaTitleEl.textContent = bookItem.title;
-      updateMangaSpreadView();
-
+      if (mangaCategoryEl) mangaCategoryEl.textContent = book.tag || MANGA_BOOK.category;
+      if (mangaTitleEl) mangaTitleEl.textContent = book.title;
+      renderMangaSpread(0);
       mangaModal.classList.add("is-open");
       mangaModal.setAttribute("aria-hidden", "false");
     }
-
-    function closeMangaBook() {
+    function closeMangaModal() {
       if (!mangaModal) return;
       mangaModal.classList.remove("is-open");
       mangaModal.setAttribute("aria-hidden", "true");
     }
-
-    function renderBookstoreWorld(data) {
-      const renderShelf = (heading, popText, books, groupKey) => `
-        <section class="bookshelf-unit" aria-label="${heading}">
-          <div class="bookshelf-unit__header">
-            <h3 class="shell-heading" style="margin-bottom: 0;">${heading}</h3>
-            <span class="bookshelf-unit__pop">${popText}</span>
-          </div>
-          <div class="bookshelf-row">
-            ${books
-              .map(
-                (book, idx) => `
-              <button type="button" class="book-cover-btn" data-book-group="${groupKey}" data-book-index="${idx}">
-                <div class="book-cover-card">
-                  <span class="book-cover-card__obi">${book.obi}</span>
-                  <div class="book-cover-card__art">
-                    ${book.coverSvg}
-                    <span class="placeholder-tag">表紙（仮）</span>
-                  </div>
-                  <div>
-                    <h4 class="book-cover-card__title">${book.title}</h4>
-                    <div class="book-cover-card__tap">タップして試し読み</div>
-                  </div>
-                </div>
-              </button>
-            `
-              )
-              .join("")}
-          </div>
-          <div class="bookshelf-ledge" aria-hidden="true"></div>
-        </section>
-      `;
-
-      worldRoot.innerHTML = `
-        <div class="container bookstore-world">
-          ${renderShelf(data.workLabel, "おすすめ平積み棚", data.works, "works")}
-          ${renderShelf(data.fanartLabel, "オリジナル・同人棚", data.fanarts, "fanarts")}
-        </div>
-      `;
-
-      worldRoot.querySelectorAll("[data-book-group]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const group = btn.dataset.bookGroup;
-          const idx = Number(btn.dataset.bookIndex);
-          const targetList = group === "works" ? data.works : data.fanarts;
-          if (targetList[idx]) {
-            openMangaBook(targetList[idx]);
-          }
-        });
-      });
+    const closeMangaBtn = document.getElementById("close-manga-modal");
+    if (closeMangaBtn) {
+      closeMangaBtn.addEventListener("click", closeMangaModal);
     }
-
-    // ======================================================================
-    // 4. 曲・映像：Netflix風サムネ並び → カチンコ「カン！」 → 再生エリア
-    // ======================================================================
-    function launchCinemaWithClapper(mediaItem) {
-      if (!clapperOverlay || !clapperBoard || !cinemaModal) return;
-
-      if (clapperSceneTitle) clapperSceneTitle.textContent = mediaItem.title;
-      clapperBoard.classList.remove("is-clapped");
-      clapperOverlay.classList.add("is-active");
-      clapperOverlay.setAttribute("aria-hidden", "false");
-
-      // 下からカチンコが出てきたあと上木が閉じて「カン！」と鳴る
-      window.setTimeout(() => {
-        clapperBoard.classList.add("is-clapped");
-        playClapperSound();
-      }, 380);
-
-      // カチンコ演出のあとに再生エリアを開く
-      window.setTimeout(() => {
-        clapperOverlay.classList.remove("is-active");
-        clapperOverlay.setAttribute("aria-hidden", "true");
-        clapperBoard.classList.remove("is-clapped");
-
-        if (cinemaTagEl) cinemaTagEl.textContent = mediaItem.tag;
-        if (cinemaTitleEl) cinemaTitleEl.textContent = mediaItem.title;
-        if (cinemaVisualEl) cinemaVisualEl.innerHTML = mediaItem.thumbSvg;
-        if (cinemaDescEl) cinemaDescEl.textContent = mediaItem.desc;
-
-        isCinemaPlaying = true;
-        if (cinemaEqualizerEl) cinemaEqualizerEl.classList.remove("is-paused");
-        if (cinemaToggleBtn) cinemaToggleBtn.textContent = "一時停止";
-
-        cinemaModal.classList.add("is-open");
-        cinemaModal.setAttribute("aria-hidden", "false");
-      }, 980);
-    }
-
-    function closeCinemaModal() {
-      if (!cinemaModal) return;
-      cinemaModal.classList.remove("is-open");
-      cinemaModal.setAttribute("aria-hidden", "true");
-    }
-
-    function renderCinemaWorld(data) {
-      const renderRow = (rowTitle, items, groupKey) => `
-        <section class="cinema-row" aria-label="${rowTitle}">
-          <h3 class="cinema-row__title">${rowTitle}</h3>
-          <div class="netflix-thumb-row">
-            ${items
-              .map(
-                (item, idx) => `
-              <button
-                type="button"
-                class="netflix-thumb-btn"
-                data-media-group="${groupKey}"
-                data-media-index="${idx}"
-                aria-label="${item.title}を再生"
-              >
-                ${item.thumbSvg}
-              </button>
-            `
-              )
-              .join("")}
-          </div>
-        </section>
-      `;
-
-      worldRoot.innerHTML = `
-        <div class="container">
-          <div class="cinema-world">
-            ${renderRow(data.workLabel, data.works, "works")}
-            ${renderRow(data.fanartLabel, data.fanarts, "fanarts")}
-          </div>
-        </div>
-      `;
-
-      worldRoot.querySelectorAll("[data-media-group]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const group = btn.dataset.mediaGroup;
-          const idx = Number(btn.dataset.mediaIndex);
-          const list = group === "works" ? data.works : data.fanarts;
-          if (list[idx]) {
-            launchCinemaWithClapper(list[idx]);
-          }
-        });
-      });
-    }
-
-    // ======================================================================
-    // ジャンル切り替え制御
-    // ======================================================================
-    function selectGenre(genreKey, shouldScroll) {
-      const data = GENRE_DATA[genreKey];
-      if (!data || !worksStage || !worldRoot) return;
-
-      if (activeScrollCleanup) {
-        activeScrollCleanup();
-        activeScrollCleanup = null;
-      }
-
-      genreButtons.forEach((btn) => {
-        const selected = btn.dataset.genre === genreKey;
-        btn.classList.toggle("is-selected", selected);
-        btn.setAttribute("aria-pressed", String(selected));
-      });
-
-      if (summaryTitle) summaryTitle.textContent = `${data.name}の展示室`;
-      if (summaryMeta) summaryMeta.textContent = data.summary;
-
-      worldRoot.innerHTML = "";
-      if (data.mode === "museum") {
-        renderMuseumWorld(data);
-      } else if (data.mode === "bookstore") {
-        renderBookstoreWorld(data);
-      } else if (data.mode === "cinema") {
-        renderCinemaWorld(data);
-      }
-
-      worksStage.classList.remove("is-hidden");
-      if (shouldScroll) {
-        worksStage.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    }
-
-    genreButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        selectGenre(btn.dataset.genre, true);
-      });
-    });
-
-    // 漫画リーダー操作
-    if (closeMangaBtn) closeMangaBtn.addEventListener("click", closeMangaBook);
-    if (mangaModal) {
-      mangaModal.addEventListener("click", (e) => {
-        if (e.target === mangaModal) closeMangaBook();
-      });
-    }
+    const prevPageBtn = document.getElementById("manga-prev-page");
     if (prevPageBtn) {
       prevPageBtn.addEventListener("click", () => {
-        if (currentSpreadIndex > 0) {
-          currentSpreadIndex -= 1;
-          updateMangaSpreadView();
-        }
+        renderMangaSpread(Math.max(0, currentSpreadIndex - 1));
       });
     }
+    const nextPageBtn = document.getElementById("manga-next-page");
     if (nextPageBtn) {
       nextPageBtn.addEventListener("click", () => {
-        if (activeManga && currentSpreadIndex < activeManga.spreads.length - 1) {
-          currentSpreadIndex += 1;
-          updateMangaSpreadView();
-        }
+        renderMangaSpread(
+          Math.min(MANGA_BOOK.spreads.length - 1, currentSpreadIndex + 1)
+        );
       });
     }
-
-    // シアター再生モーダル操作
-    if (closeCinemaBtn) closeCinemaBtn.addEventListener("click", closeCinemaModal);
-    if (cinemaModal) {
-      cinemaModal.addEventListener("click", (e) => {
-        if (e.target === cinemaModal) closeCinemaModal();
+    if (mangaModal) {
+      mangaModal.addEventListener("click", (event) => {
+        if (event.target === mangaModal) closeMangaModal();
       });
     }
-    if (cinemaToggleBtn) {
-      cinemaToggleBtn.addEventListener("click", () => {
-        isCinemaPlaying = !isCinemaPlaying;
-        if (cinemaEqualizerEl) {
-          cinemaEqualizerEl.classList.toggle("is-paused", !isCinemaPlaying);
-        }
-        cinemaToggleBtn.textContent = isCinemaPlaying ? "一時停止" : "再生する";
-      });
-    }
-
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        closeMangaBook();
-        closeCinemaModal();
+      if (event.key === "Escape" && mangaModal && mangaModal.classList.contains("is-open")) {
+        closeMangaModal();
       }
+    });
+    function renderWorks(roomKey) {
+      const data = WORKS[roomKey];
+      if (!data || !rootEl) return;
+      activeRoomKey = roomKey;
+      const world = document.createElement("section");
+      world.className = `genre-world ${data.theme}-world`;
+      world.setAttribute("aria-label", data.title);
+      const heading = document.createElement("h3");
+      heading.className = "genre-world__title";
+      heading.textContent = data.title;
+      const intro = document.createElement("p");
+      intro.className = "genre-world__intro";
+      intro.textContent = data.renderIntro;
+      world.appendChild(heading);
+      world.appendChild(intro);
+      if (roomKey === "illust") {
+        const rail = document.createElement("div");
+        rail.className = "spotlight-rail";
+        data.cards.forEach((card) => {
+          const piece = document.createElement("article");
+          piece.className = "spotlight-rail__piece";
+          const art = document.createElement("div");
+          art.className = "spotlight-rail__art";
+          art.innerHTML = createCardArtwork(card);
+          const name = document.createElement("h4");
+          name.className = "spotlight-rail__name";
+          name.textContent = card.title;
+          const desc = document.createElement("p");
+          desc.className = "spotlight-rail__desc";
+          desc.textContent = card.desc;
+          piece.appendChild(art);
+          piece.appendChild(name);
+          piece.appendChild(desc);
+          rail.appendChild(piece);
+        });
+        world.appendChild(rail);
+      } else if (roomKey === "3d") {
+        const row = document.createElement("div");
+        row.className = "model-pedestal-row";
+        data.cards.forEach((card) => {
+          const piece = document.createElement("article");
+          piece.className = "model-pedestal";
+          const art = document.createElement("div");
+          art.className = "model-pedestal__art";
+          art.innerHTML = createCardArtwork(card);
+          const name = document.createElement("h4");
+          name.className = "model-pedestal__name";
+          name.textContent = card.title;
+          const desc = document.createElement("p");
+          desc.className = "model-pedestal__desc";
+          desc.textContent = card.desc;
+          const hint = document.createElement("p");
+          hint.className = "model-pedestal__hint";
+          hint.textContent = "ドラッグで回転（プレースホルダー）";
+          piece.appendChild(art);
+          piece.appendChild(name);
+          piece.appendChild(desc);
+          piece.appendChild(hint);
+          row.appendChild(piece);
+        });
+        world.appendChild(row);
+        const viewerFrame = document.createElement("div");
+        viewerFrame.className = "model-viewer-frame";
+        const canvasWrap = document.createElement("div");
+        canvasWrap.className = "model-viewer-frame__canvas-wrap";
+        canvasWrap.id = "model-viewer-canvas-wrap";
+        const label = document.createElement("p");
+        label.className = "model-viewer-frame__label";
+        label.textContent = "3Dモデルビューア（プレースホルダー）";
+        const caption = document.createElement("p");
+        caption.className = "model-viewer-frame__caption";
+        caption.textContent = "Three.jsで3Dモデルを360度回転させながら眺める展示です。";
+        const hint = document.createElement("p");
+        hint.className = "model-viewer-frame__hint";
+        hint.textContent = "※ Three.jsの読み込みと3Dモデルの配置は、モデルが用意できたら差し替えてください。";
+        viewerFrame.appendChild(canvasWrap);
+        viewerFrame.appendChild(label);
+        viewerFrame.appendChild(caption);
+        viewerFrame.appendChild(hint);
+        world.appendChild(viewerFrame);
+        initThreeViewer(canvasWrap);
+      } else if (roomKey === "manga") {
+        const shelf = document.createElement("div");
+        shelf.className = "manga-shelf";
+        data.cards.forEach((card) => {
+          const book = document.createElement("button");
+          book.type = "button";
+          book.className = "manga-shelf__book";
+          book.style.setProperty("--book-cover", card.colors[0]);
+          book.style.setProperty("--book-spine", card.colors[1]);
+          const cover = document.createElement("div");
+          cover.className = "manga-shelf__cover";
+          const category = document.createElement("span");
+          category.className = "manga-shelf__category";
+          category.textContent = card.tag;
+          const coverTitle = document.createElement("h4");
+          coverTitle.className = "manga-shelf__cover-title";
+          coverTitle.textContent = card.title;
+          const coverArt = document.createElement("div");
+          coverArt.className = "manga-shelf__cover-art";
+          coverArt.textContent = "表紙（仮）";
+          const meta = document.createElement("p");
+          meta.className = "manga-shelf__meta";
+          meta.innerHTML = `<strong>${card.title}</strong>${card.desc}`;
+          cover.appendChild(category);
+          cover.appendChild(coverTitle);
+          cover.appendChild(coverArt);
+          book.appendChild(cover);
+          book.appendChild(meta);
+          book.addEventListener("click", () => {
+            openMangaModal(card);
+          });
+          shelf.appendChild(book);
+        });
+        world.appendChild(shelf);
+      } else if (roomKey === "media") {
+        const screen = document.createElement("div");
+        screen.className = "theater-screen";
+        const light = document.createElement("div");
+        light.className = "theater-screen__light";
+        const screenTitle = document.createElement("h3");
+        screenTitle.className = "theater-screen__title";
+        screenTitle.textContent = "上映中の作品：お仕事紹介動画（仮）";
+        screen.appendChild(light);
+        screen.appendChild(screenTitle);
+        world.appendChild(screen);
+        const seats = document.createElement("div");
+        seats.className = "theater-seats";
+        for (let i = 0; i < 18; i += 1) {
+          const seat = document.createElement("div");
+          seat.className = "theater-seat";
+          if (i % 6 === 2 || i % 6 === 3) {
+            seat.classList.add("theater-seat--aisle");
+          }
+          seats.appendChild(seat);
+        }
+        world.appendChild(seats);
+        const mediaRow = document.createElement("div");
+        mediaRow.className = "media-row";
+        data.cards.forEach((card) => {
+          const mediaCard = document.createElement("article");
+          mediaCard.className = "media-card";
+          const thumb = document.createElement("div");
+          thumb.className = "media-card__thumb";
+          thumb.innerHTML = createMediaArtwork(card);
+          const playBadge = document.createElement("span");
+          playBadge.className = "media-card__play";
+          playBadge.textContent = "▶ 再生（仮）";
+          thumb.appendChild(playBadge);
+          const title = document.createElement("h4");
+          title.className = "media-card__title";
+          title.textContent = card.title;
+          const meta = document.createElement("p");
+          meta.className = "media-card__meta";
+          meta.textContent = `${card.tag} / ${card.desc}`;
+          const playBtn = document.createElement("button");
+          playBtn.type = "button";
+          playBtn.className = "tactile-btn tactile-btn--coral tactile-btn--sm";
+          playBtn.textContent = "カチンコを鳴らして上映";
+          playBtn.addEventListener("click", () => {
+            playClapper(card.title);
+          });
+          mediaCard.appendChild(thumb);
+          mediaCard.appendChild(title);
+          mediaCard.appendChild(meta);
+          mediaCard.appendChild(playBtn);
+          mediaRow.appendChild(mediaCard);
+        });
+        world.appendChild(mediaRow);
+      }
+      rootEl.innerHTML = "";
+      rootEl.appendChild(world);
+      if (stage) {
+        stage.classList.remove("is-hidden");
+      }
+      if (titleEl) {
+        titleEl.textContent = data.title;
+      }
+      if (navKickerEl) {
+        navKickerEl.textContent = `1階 美術館 / ${data.nav}の部屋`;
+      }
+      const mapSection = document.getElementById("museum-floor-map");
+      if (mapSection) {
+        mapSection.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
+      }
+      if (stage) {
+        stage.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
+      }
+    }
+    function playClapper(mediaTitle) {
+      if (!clapperOverlay || !clapperboard) return;
+      activeMedia = mediaTitle;
+      if (clapperSceneTitle) {
+        clapperSceneTitle.textContent = mediaTitle;
+      }
+      clapperOverlay.classList.add("is-open");
+      clapperOverlay.setAttribute("aria-hidden", "false");
+      if (clapperboard) {
+        clapperboard.classList.remove("is-clapped");
+      }
+      if (bangBadge) {
+        bangBadge.classList.remove("is-visible");
+      }
+      window.setTimeout(() => {
+        if (clapperboard) {
+          clapperboard.classList.add("is-clapped");
+        }
+        if (bangBadge) {
+          bangBadge.classList.add("is-visible");
+        }
+      }, 460);
+      window.setTimeout(() => {
+        if (clapperOverlay) {
+          clapperOverlay.classList.remove("is-open");
+          clapperOverlay.setAttribute("aria-hidden", "true");
+        }
+      }, 1700);
+    }
+    function initThreeViewer(canvasWrap) {
+      if (!canvasWrap) return;
+      if (!window.THREE) {
+        const notice = document.createElement("p");
+        notice.className = "model-viewer-frame__hint";
+        notice.textContent = "Three.jsの読み込みに失敗しました。3Dモデルはプレースホルダー表示です。";
+        canvasWrap.appendChild(notice);
+        return;
+      }
+      try {
+        const scene = new window.THREE.Scene();
+        scene.background = new window.THREE.Color(0xeaf6ff);
+        const camera = new window.THREE.PerspectiveCamera(45, 1, 0.1, 100);
+        camera.position.set(0, 1.8, 5);
+        const renderer = new window.THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(canvasWrap.clientWidth, canvasWrap.clientHeight);
+        renderer.setPixelRatio(window.devicePixelRatio || 1);
+        canvasWrap.appendChild(renderer.domElement);
+        const light = new window.THREE.AmbientLight(0xffffff, 0.9);
+        scene.add(light);
+        const directional = new window.THREE.DirectionalLight(0xffffff, 1.1);
+        directional.position.set(4, 6, 4);
+        scene.add(directional);
+        const group = new window.THREE.Group();
+        const sphere = new window.THREE.Mesh(
+          new window.THREE.SphereGeometry(0.7, 32, 32),
+          new window.THREE.MeshStandardMaterial({ color: 0x8fd8f7, roughness: 0.4 })
+        );
+        sphere.position.set(-1.1, 0.2, 0);
+        const box = new window.THREE.Mesh(
+          new window.THREE.BoxGeometry(1.1, 1.1, 1.1),
+          new window.THREE.MeshStandardMaterial({ color: 0xff9a7b, roughness: 0.55 })
+        );
+        box.position.set(0.8, 0.1, 0.2);
+        const torus = new window.THREE.Mesh(
+          new window.THREE.TorusGeometry(0.5, 0.16, 16, 48),
+          new window.THREE.MeshStandardMaterial({ color: 0x9fe6d4, roughness: 0.45 })
+        );
+        torus.position.set(0, -0.7, -0.4);
+        torus.rotation.x = Math.PI / 2.6;
+        group.add(sphere);
+        group.add(box);
+        group.add(torus);
+        scene.add(group);
+        const ground = new window.THREE.Mesh(
+          new window.THREE.CircleGeometry(2.6, 48),
+          new window.THREE.MeshStandardMaterial({ color: 0xd9f1fc, roughness: 0.85 })
+        );
+        ground.rotation.x = -Math.PI / 2;
+        ground.position.y = -1.25;
+        scene.add(ground);
+        const resize = () => {
+          const width = canvasWrap.clientWidth || 1;
+          const height = canvasWrap.clientHeight || 1;
+          camera.aspect = width / height;
+          camera.updateProjectionMatrix();
+          renderer.setSize(width, height);
+        };
+        window.addEventListener("resize", resize);
+        const animate = () => {
+          group.rotation.y += 0.006;
+          renderer.render(scene, camera);
+          window.requestAnimationFrame(animate);
+        };
+        animate();
+      } catch (error) {
+        const notice = document.createElement("p");
+        notice.className = "model-viewer-frame__hint";
+        notice.textContent = "3Dモデルの描画に失敗しました。プレースホルダー表示です。";
+        canvasWrap.appendChild(notice);
+      }
+    }
+    rooms.forEach((room) => {
+      room.addEventListener("click", () => {
+        renderWorks(room.dataset.roomTarget);
+      });
+      room.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          renderWorks(room.dataset.roomTarget);
+        }
+      });
     });
   });
 })();
