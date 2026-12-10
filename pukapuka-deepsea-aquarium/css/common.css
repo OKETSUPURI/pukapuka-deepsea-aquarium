@@ -1,0 +1,538 @@
+/* ==========================================================================
+   ぷかぷか深海水族館 — 共通スタイルシート（普通の水族館テイスト）
+   世界観: 明るい水色・白・ガラス・水面の光・木のぬくもり
+   UI原則:
+     - 四角いカードの整列禁止（物の形: アーチ窓・丸窓・木の看板・貝殻・缶バッジ・ハンコ）
+     - 押せる物のボタン（厚み・影・押すとへこむ動き）
+     - フォント: 見出し/名前タグ Zen Maru Gothic、本文 Noto Sans JP
+     - 画像一切禁止（CSSとSVG図形のみ）
+   ========================================================================== */
+
+:root {
+  /* 普通の水族館パレット */
+  --sky-top: #e7f8ff;
+  --sky-mid: #c6ecff;
+  --water-light: #8fd8f7;
+  --water-mid: #53b8e8;
+  --water-deep: #257ea8;
+
+  --glass-white: rgba(255, 255, 255, 0.8);
+  --glass-pure: rgba(255, 255, 255, 0.93);
+
+  /* 木の看板 */
+  --wood-light: #f3d7b3;
+  --wood-mid: #e0b480;
+  --wood-border: #a87542;
+  --wood-lip: #85572b;
+
+  /* テキスト */
+  --ink-main: #214159;
+  --ink-soft: #486b84;
+  --ink-muted: #6788a0;
+
+  /* 発言者タグ色（本館の案内役ほか） */
+  --speaker-ayano: #ff8e72;
+  --speaker-ayano-ink: #ffffff;
+
+  /* 押せるボタン色 */
+  --btn-sky: #4dc4f0;
+  --btn-sky-lip: #2692bf;
+  --btn-cream: #fff7e8;
+  --btn-cream-lip: #d4bc93;
+  --btn-coral: #ff9a7b;
+  --btn-coral-lip: #d46b4d;
+  --btn-mint: #62d1b2;
+  --btn-mint-lip: #379d81;
+
+  --font-rounded: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif;
+  --font-body: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+  --max-width: 1080px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--ink-main);
+  background:
+    radial-gradient(ellipse 90% 45% at 50% 0%, rgba(255, 255, 255, 0.92), transparent 72%),
+    radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.65), transparent 42%),
+    radial-gradient(circle at 82% 16%, rgba(164, 232, 255, 0.72), transparent 46%),
+    linear-gradient(180deg, #e7f8ff 0%, #c6ecff 36%, #9ad9f8 74%, #78c6ef 100%);
+  background-attachment: fixed;
+  line-height: 1.82;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ==========================================================================
+   機能のない「不要な装飾」レイヤー（水面の光のゆらぎ・泡・小魚シルエット）
+   ========================================================================== */
+.caustics-curtain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.sun-ray {
+  position: absolute;
+  top: -12%;
+  width: 22vw;
+  height: 76vh;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(255, 255, 255, 0.16) 45%,
+    transparent 100%
+  );
+  transform-origin: top center;
+  filter: blur(8px);
+  animation: raySway 9s ease-in-out infinite alternate;
+}
+
+.sun-ray--1 {
+  left: 8%;
+  transform: rotate(-10deg);
+}
+
+.sun-ray--2 {
+  left: 38%;
+  width: 26vw;
+  animation-delay: -3s;
+  transform: rotate(4deg);
+}
+
+.sun-ray--3 {
+  right: 10%;
+  animation-delay: -5.5s;
+  transform: rotate(12deg);
+}
+
+@keyframes raySway {
+  0% {
+    opacity: 0.45;
+    transform: rotate(-8deg) scaleX(0.95);
+  }
+  100% {
+    opacity: 0.78;
+    transform: rotate(6deg) scaleX(1.08);
+  }
+}
+
+.ambient-deco-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.deco-bubble {
+  position: absolute;
+  bottom: -40px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.84);
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.18) 65%, transparent);
+  box-shadow: 0 4px 12px rgba(45, 134, 178, 0.12);
+  animation: bubbleFloatUp var(--dur, 14s) ease-in infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.deco-fish {
+  position: absolute;
+  opacity: 0.28;
+  animation: fishSwimAcross var(--dur, 26s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes bubbleFloatUp {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.78);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.82;
+  }
+  50% {
+    transform: translate3d(var(--sway, 20px), -55vh, 0) scale(1);
+  }
+  88% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(calc(var(--sway, 20px) * -0.7), -115vh, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes fishSwimAcross {
+  0% {
+    transform: translate3d(-16vw, 0, 0);
+  }
+  50% {
+    transform: translate3d(55vw, -18px, 0);
+  }
+  100% {
+    transform: translate3d(118vw, 6px, 0);
+  }
+}
+
+/* ==========================================================================
+   全体シェル・浮き輪型ナビゲーションヘッダー
+   ========================================================================== */
+.site-shell {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: min(100% - 2rem, var(--max-width));
+  margin-inline: auto;
+}
+
+main {
+  flex: 1;
+  padding-bottom: 4.5rem;
+}
+
+.site-header {
+  padding-top: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.floating-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  padding: 0.75rem 1.3rem;
+  border-radius: 999px;
+  background: var(--glass-pure);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 10px 26px rgba(37, 126, 168, 0.16), inset 0 -3px 0 rgba(143, 216, 247, 0.45);
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  font-family: var(--font-rounded);
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--ink-main);
+}
+
+.site-brand__mark {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+/* ==========================================================================
+   押せる物のボタン（厚み・影・押すとへこむ）
+   ========================================================================== */
+.tactile-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.66rem 1.28rem;
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  font-family: var(--font-rounded);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+  background: var(--btn-sky);
+  box-shadow: 0 5px 0 var(--btn-sky-lip), 0 9px 18px rgba(37, 126, 168, 0.22);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+  user-select: none;
+}
+
+.tactile-btn:hover {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 0 var(--btn-sky-lip), 0 12px 22px rgba(37, 126, 168, 0.26);
+}
+
+.tactile-btn:active,
+.tactile-btn.is-active-depress {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--btn-sky-lip), 0 3px 6px rgba(37, 126, 168, 0.18);
+}
+
+.tactile-btn--cream {
+  color: var(--ink-main);
+  background: var(--btn-cream);
+  box-shadow: 0 5px 0 var(--btn-cream-lip), 0 8px 16px rgba(110, 71, 34, 0.14);
+}
+
+.tactile-btn--cream:hover {
+  box-shadow: 0 6px 0 var(--btn-cream-lip), 0 11px 20px rgba(110, 71, 34, 0.18);
+}
+
+.tactile-btn--cream:active,
+.tactile-btn--cream.is-active-depress {
+  box-shadow: 0 1px 0 var(--btn-cream-lip), 0 2px 5px rgba(110, 71, 34, 0.14);
+}
+
+.tactile-btn--coral {
+  background: var(--btn-coral);
+  box-shadow: 0 5px 0 var(--btn-coral-lip), 0 9px 18px rgba(212, 107, 77, 0.24);
+}
+
+.tactile-btn--coral:hover {
+  box-shadow: 0 6px 0 var(--btn-coral-lip), 0 12px 22px rgba(212, 107, 77, 0.28);
+}
+
+.tactile-btn--coral:active {
+  box-shadow: 0 1px 0 var(--btn-coral-lip), 0 3px 6px rgba(212, 107, 77, 0.2);
+}
+
+.tactile-btn--mint {
+  background: var(--btn-mint);
+  box-shadow: 0 5px 0 var(--btn-mint-lip), 0 9px 18px rgba(55, 157, 129, 0.24);
+}
+
+.tactile-btn--mint:hover {
+  box-shadow: 0 6px 0 var(--btn-mint-lip), 0 12px 22px rgba(55, 157, 129, 0.28);
+}
+
+.tactile-btn--mint:active {
+  box-shadow: 0 1px 0 var(--btn-mint-lip), 0 3px 6px rgba(55, 157, 129, 0.2);
+}
+
+.tactile-btn--sm {
+  padding: 0.42rem 0.96rem;
+  font-size: 0.8rem;
+}
+
+.tactile-btn.is-current-page {
+  background: var(--btn-coral);
+  color: #ffffff;
+  box-shadow: 0 4px 0 var(--btn-coral-lip), 0 8px 16px rgba(212, 107, 77, 0.22);
+}
+
+/* ==========================================================================
+   共通の有機的見出し・貝殻タグ・プレースホルダーラベル
+   ========================================================================== */
+.page-banner {
+  text-align: center;
+  padding: 1.2rem 0 2rem;
+}
+
+.page-banner__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-rounded);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--water-deep);
+  background: var(--glass-pure);
+  border: 2px solid #ffffff;
+  padding: 0.3rem 1.05rem;
+  border-radius: 999px;
+  box-shadow: 0 5px 14px rgba(37, 126, 168, 0.12);
+  margin-bottom: 0.8rem;
+}
+
+.page-banner__title {
+  margin: 0;
+  font-family: var(--font-rounded);
+  font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+  font-weight: 700;
+  color: var(--ink-main);
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.85);
+}
+
+.page-banner__lead {
+  margin: 0.65rem auto 0;
+  max-width: 620px;
+  font-size: 0.94rem;
+  color: var(--ink-soft);
+}
+
+.shell-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.48rem 1.3rem 0.48rem 0.9rem;
+  border-radius: 26px 26px 26px 8px;
+  background: var(--glass-pure);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 6px 0 rgba(143, 216, 247, 0.65), 0 12px 24px rgba(37, 126, 168, 0.12);
+  margin: 0 0 1.4rem;
+  font-family: var(--font-rounded);
+  font-size: clamp(1.12rem, 2.3vw, 1.38rem);
+  font-weight: 700;
+  color: var(--ink-main);
+}
+
+.placeholder-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-rounded);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.18rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--water-deep);
+  border: 1.5px solid #9bdaf7;
+}
+
+.placeholder-tag::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--btn-coral);
+}
+
+/* ==========================================================================
+   木の看板共通パーツ
+   ========================================================================== */
+.wooden-sign {
+  position: relative;
+  padding: 1.85rem 1.9rem;
+  border-radius: 28px 34px 26px 32px;
+  background:
+    repeating-linear-gradient(
+      2.5deg,
+      rgba(140, 95, 52, 0.06) 0 8px,
+      transparent 8px 22px
+    ),
+    linear-gradient(170deg, #f5dbb8 0%, #e4bc8b 54%, #d5a56f 100%);
+  border: 4px solid var(--wood-border);
+  box-shadow:
+    0 9px 0 var(--wood-lip),
+    0 18px 32px rgba(37, 126, 168, 0.22),
+    inset 0 2px 0 rgba(255, 250, 240, 0.72);
+}
+
+.sign-nail {
+  position: absolute;
+  top: 14px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff8eb, #9e754a);
+  border: 2px solid #7c542b;
+}
+
+.sign-nail--left {
+  left: 16px;
+}
+
+.sign-nail--right {
+  right: 16px;
+}
+
+/* ==========================================================================
+   吹き出し＋丸い通知バルーン
+   ========================================================================== */
+.bubble-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.7rem;
+  transform: translate(-50%, 16px);
+  z-index: 95;
+  padding: 0.8rem 1.4rem;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 3px solid #9bdaf7;
+  box-shadow: 0 7px 0 rgba(126, 203, 240, 0.55), 0 14px 28px rgba(37, 126, 168, 0.24);
+  font-family: var(--font-rounded);
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--ink-main);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  max-width: min(92vw, 540px);
+  text-align: center;
+}
+
+.bubble-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* フッター（丸みのある海岸ボード） */
+.site-footer {
+  margin-top: 2rem;
+  padding: 1.5rem 0 2.2rem;
+}
+
+.footer-pill {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 2px solid #ffffff;
+  box-shadow: 0 8px 22px rgba(37, 126, 168, 0.14);
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .sun-ray,
+  .deco-bubble,
+  .deco-fish {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 720px) {
+  .floating-topbar {
+    border-radius: 28px;
+    padding: 0.85rem 1rem;
+  }
+  .tactile-btn {
+    font-size: 0.84rem;
+    padding: 0.55rem 1.05rem;
+  }
+}

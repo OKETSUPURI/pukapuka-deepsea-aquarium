@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>入口｜ぷかぷか深海水族館</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/common.css" />
+    <link rel="stylesheet" href="css/index.css" />
+  </head>
+  <body class="intro-locked" data-stage="loading">
+    <!-- 導入1・2：真っ暗な画面に文字だけ → 水の泡になって消える -->
+    <div id="opening-curtain" class="opening-curtain" aria-live="polite">
+      <div class="opening-stage">
+        <p id="opening-lines" class="opening-lines">
+          ようこそ やさしい水の居場所へ<br />
+          ぷかぷか深海水族館は
+        </p>
+        <div id="opening-bubbles" class="opening-bubbles" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="site-shell">
+      <header class="site-header entrance-chrome">
+        <div class="container">
+          <div class="floating-topbar">
+            <a href="index.html" class="site-brand">
+              <svg class="site-brand__mark" viewBox="0 0 36 36" aria-hidden="true">
+                <circle cx="18" cy="18" r="16" fill="#dff6ff" stroke="#53b8e8" stroke-width="2" />
+                <path d="M9 19 A9 9 0 0 1 27 19 Z" fill="#8fd8f7" stroke="#257ea8" stroke-width="1.5" />
+                <circle cx="14" cy="24" r="1.8" fill="#257ea8" />
+                <circle cx="21" cy="26" r="1.4" fill="#257ea8" />
+              </svg>
+              <span>ぷかぷか深海水族館</span>
+            </a>
+            <nav class="site-nav" aria-label="サイト案内">
+              <a href="index.html" class="tactile-btn tactile-btn--sm is-current-page">いま入口</a>
+              <a href="ayanoreo.html" class="tactile-btn tactile-btn--cream tactile-btn--sm">あやのれお公式</a>
+              <a href="ayano-utau.html" class="tactile-btn tactile-btn--cream tactile-btn--sm">UTAU音源・絢乃</a>
+              <a href="aquarium.html" class="tactile-btn tactile-btn--cream tactile-btn--sm">本館へ入る</a>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      <main class="entrance-main">
+        <div class="container entrance-stage">
+          <!-- 導入3：真っ暗な背景にキャラクター（仮図形）＋会話吹き出し -->
+          <section id="gate-character-scene" class="gate-character-scene" aria-label="受付の案内">
+            <div class="character-spot">
+              <div class="character-figure" aria-hidden="true">
+                <svg viewBox="0 0 160 190">
+                  <circle cx="80" cy="54" r="30" fill="#dff6ff" fill-opacity="0.18" stroke="#8fd8f7" stroke-width="2.5" />
+                  <path d="M50 54 A30 30 0 0 1 110 54" fill="#8fd8f7" fill-opacity="0.32" />
+                  <path d="M44 166 A36 52 0 0 1 116 166 Z" fill="#bfeaff" fill-opacity="0.2" stroke="#8fd8f7" stroke-width="2.5" />
+                  <circle cx="69" cy="56" r="3" fill="#ffffff" />
+                  <circle cx="91" cy="56" r="3" fill="#ffffff" />
+                  <circle cx="122" cy="94" r="6" fill="none" stroke="#8fd8f7" stroke-width="1.6" stroke-opacity="0.7" />
+                  <circle cx="36" cy="118" r="4" fill="#8fd8f7" fill-opacity="0.5" />
+                </svg>
+              </div>
+              <span class="character-placeholder-label">キャラクター（仮）</span>
+            </div>
+
+            <div class="gate-dialogue-wrap">
+              <div class="gate-speech-bubble" aria-live="polite">
+                <p id="gate-greeting-text" class="gate-speech-bubble__text"></p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 横長チケット3枚の選択エリア（会話後に表示） -->
+          <section id="ticket-selection-area" class="ticket-selection-area" aria-label="チケットを選ぶ">
+            <p id="ticket-hover-readout" class="ticket-hover-readout" aria-live="polite">
+              チケットにカーソルを合わせる（スマホではタッチ）と行き先が見えます
+            </p>
+
+            <div class="mini-ticket-row" role="list">
+              <!-- 左：あやのれお公式ウェブサイト -->
+              <button
+                type="button"
+                class="mini-ticket mini-ticket--left"
+                data-ticket-id="ayanoreo"
+                data-destination="あやのれお公式ウェブサイト"
+                role="listitem"
+              >
+                <span class="mini-ticket__main">
+                  <span class="mini-ticket__kicker">TICKET 01</span>
+                  <span class="mini-ticket__art">
+                    <svg viewBox="0 0 80 48" aria-hidden="true">
+                      <circle cx="24" cy="24" r="14" fill="#bfeaff" stroke="#257ea8" stroke-width="1.6" />
+                      <path d="M15 29 A11 9 0 0 1 33 29 Z" fill="#ffffff" />
+                      <circle cx="54" cy="18" r="5" fill="#ff9a7b" />
+                      <line x1="44" y1="30" x2="68" y2="30" stroke="#53b8e8" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <span class="mini-ticket__art-label">チケット図柄（仮）</span>
+                  </span>
+                  <span class="mini-ticket__dest">あやのれお公式ウェブサイト</span>
+                </span>
+                <span class="mini-ticket__stub" aria-hidden="true">
+                  <span>半券</span>
+                </span>
+              </button>
+
+              <!-- 真ん中：UTAU音源・絢乃 公式ウェブサイト -->
+              <button
+                type="button"
+                class="mini-ticket mini-ticket--center"
+                data-ticket-id="ayano-utau"
+                data-destination="UTAU音源・絢乃 公式ウェブサイト"
+                role="listitem"
+              >
+                <span class="mini-ticket__main">
+                  <span class="mini-ticket__kicker">TICKET 02</span>
+                  <span class="mini-ticket__art">
+                    <svg viewBox="0 0 80 48" aria-hidden="true">
+                      <circle cx="24" cy="22" r="11" fill="#ffd9ce" stroke="#d46b4d" stroke-width="1.6" />
+                      <path d="M12 39 A13 11 0 0 1 36 39 Z" fill="#8fd8f7" stroke="#257ea8" stroke-width="1.5" />
+                      <path d="M42 24 Q49 14 56 24 T70 24" fill="none" stroke="#ff8e72" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <span class="mini-ticket__art-label">チケット図柄（仮）</span>
+                  </span>
+                  <span class="mini-ticket__dest">UTAU音源・絢乃 公式ウェブサイト</span>
+                </span>
+                <span class="mini-ticket__stub" aria-hidden="true">
+                  <span>半券</span>
+                </span>
+              </button>
+
+              <!-- 右：ぷかぷか深海水族館 本館 -->
+              <button
+                type="button"
+                class="mini-ticket mini-ticket--right"
+                data-ticket-id="aquarium"
+                data-destination="ぷかぷか深海水族館 本館"
+                role="listitem"
+              >
+                <span class="mini-ticket__main">
+                  <span class="mini-ticket__kicker">TICKET 03</span>
+                  <span class="mini-ticket__art">
+                    <svg viewBox="0 0 80 48" aria-hidden="true">
+                      <path d="M12 24 A14 13 0 0 1 40 24 Z" fill="#9fe6d4" stroke="#2f967c" stroke-width="1.6" />
+                      <path d="M18 24 Q16 34 19 40 M26 24 Q28 35 25 41 M34 24 Q32 34 35 40" fill="none" stroke="#2f967c" stroke-width="1.6" stroke-linecap="round" />
+                      <circle cx="58" cy="22" r="9" fill="#dff6ff" stroke="#2f967c" stroke-width="1.5" />
+                    </svg>
+                    <span class="mini-ticket__art-label">チケット図柄（仮）</span>
+                  </span>
+                  <span class="mini-ticket__dest">ぷかぷか深海水族館 本館</span>
+                </span>
+                <span class="mini-ticket__stub" aria-hidden="true">
+                  <span>半券</span>
+                </span>
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- 拡大チケットモーダル（横長のもぎり演出） -->
+      <div
+        id="ticket-modal"
+        class="ticket-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="zoomed-ticket-title"
+        aria-hidden="true"
+      >
+        <div class="ticket-modal__stage">
+          <div class="ticket-modal__topbar">
+            <p class="ticket-modal__hint">ミシン目・半券部分をドラッグ / スワイプしてもぎってね</p>
+            <button type="button" id="close-ticket-modal" class="tactile-btn tactile-btn--cream tactile-btn--sm">
+              考え直す
+            </button>
+          </div>
+
+          <div class="zoomed-ticket">
+            <div class="zoomed-ticket__main">
+              <div id="zoomed-ticket-eyebrow" class="zoomed-ticket__eyebrow">TICKET 01</div>
+              <div id="zoomed-ticket-visual" class="zoomed-ticket__visual"></div>
+              <h2 id="zoomed-ticket-title" class="zoomed-ticket__title">チケット名</h2>
+              <p id="zoomed-ticket-desc" class="zoomed-ticket__desc"></p>
+            </div>
+
+            <div class="zoomed-ticket__stub-wrap">
+              <div class="perforation-line" aria-hidden="true">
+                <div class="perforation-dots">
+                  <div id="perforation-progress" class="perforation-progress"></div>
+                </div>
+              </div>
+
+              <div
+                id="ticket-stub"
+                class="zoomed-ticket__stub"
+                tabindex="0"
+                role="button"
+                aria-label="半券をドラッグまたはスワイプしてもぎる（Enterキーでも中へ進めます）"
+              >
+                <span class="zoomed-ticket__eyebrow">入館半券</span>
+
+                <div class="stub-grip">
+                  <div class="stub-grip__bars" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <span>ここを掴んで<br />もぎる → / ↓</span>
+                </div>
+
+                <div class="stub-meter">
+                  <div class="stub-meter__track">
+                    <div id="stub-meter-fill" class="stub-meter__fill"></div>
+                  </div>
+                  <span id="stub-meter-text" class="stub-meter__text">もぎり進捗 0%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p id="ticket-modal-status" class="ticket-modal__status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <footer class="site-footer entrance-chrome">
+        <div class="container">
+          <div class="footer-pill">
+            <span>© ぷかぷか深海水族館（入口）</span>
+            <div class="footer-links">
+              <a href="index.html" class="tactile-btn tactile-btn--cream tactile-btn--sm">入口に戻る</a>
+              <a href="ayanoreo.html" class="tactile-btn tactile-btn--cream tactile-btn--sm">あやのれお公式</a>
+              <a href="ayano-utau.html" class="tactile-btn tactile-btn--cream tactile-btn--sm">UTAU音源・絢乃</a>
+              <a href="aquarium.html" class="tactile-btn tactile-btn--cream tactile-btn--sm">本館へ</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/index.js"></script>
+  </body>
+</html>

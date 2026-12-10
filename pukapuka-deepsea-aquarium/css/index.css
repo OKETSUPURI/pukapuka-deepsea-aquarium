@@ -1,0 +1,773 @@
+/* ==========================================================================
+   index.html（入口）専用スタイル
+   - 導入1・2: 真っ暗な画面に文字だけ → 水の泡になって消える
+   - 導入3: 真っ暗な背景にキャラクター（仮図形）だけ＋会話吹き出し
+   - チケット選び: 最初から横長の小さいチケット3枚を横に並べ、
+     ホバー／タッチで拡大＋行き先名が表示される → 選んで横長もぎり
+   ========================================================================== */
+
+body {
+  background: #070b12;
+  color: #f0f7fc;
+}
+
+/* 会話が始まってチケットが出るまで、背景の水・魚・ヘッダー・フッターを一切出さない */
+body[data-stage="loading"] .caustics-curtain,
+body[data-stage="bubbling"] .caustics-curtain,
+body[data-stage="dialogue"] .caustics-curtain,
+body[data-stage="loading"] .ambient-deco-layer,
+body[data-stage="bubbling"] .ambient-deco-layer,
+body[data-stage="dialogue"] .ambient-deco-layer {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+body[data-stage="ready"] .caustics-curtain {
+  opacity: 0.14;
+  transition: opacity 1.2s ease;
+}
+
+body[data-stage="ready"] .ambient-deco-layer {
+  opacity: 0.35;
+  transition: opacity 1.2s ease;
+}
+
+.entrance-chrome {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+
+body[data-stage="ready"] .entrance-chrome {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* ==========================================================================
+   導入1・2：真っ暗な画面＋文字＋水の泡になって消える演出
+   ========================================================================== */
+.opening-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: #070b12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.65s ease, visibility 0.65s ease;
+}
+
+.opening-curtain.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.opening-stage {
+  position: relative;
+  text-align: center;
+  min-width: min(88vw, 560px);
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.opening-lines {
+  margin: 0;
+  font-family: var(--font-rounded);
+  font-size: clamp(1.25rem, 3.2vw, 1.9rem);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 2.1;
+  color: #eaf6ff;
+  transition: opacity 0.85s ease, transform 0.95s ease, filter 0.95s ease;
+}
+
+.opening-lines.is-dissolving {
+  opacity: 0;
+  transform: translateY(-22px) scale(0.96);
+  filter: blur(6px);
+}
+
+.opening-bubbles {
+  position: absolute;
+  inset: -40px -20px;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.text-dissolve-bubble {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid rgba(191, 234, 255, 0.85);
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.85), rgba(143, 216, 247, 0.2) 68%, transparent);
+  opacity: 0;
+  animation: textBubblePop var(--dur, 1.4s) ease-out forwards;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes textBubblePop {
+  0% {
+    transform: translate3d(0, 10px, 0) scale(0.35);
+    opacity: 0;
+  }
+  22% {
+    opacity: 0.92;
+  }
+  80% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(var(--drift, 14px), -110px, 0) scale(1.18);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   導入3：真っ暗な背景にキャラクター（仮図形）＋会話吹き出し
+   ========================================================================== */
+.entrance-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 170px);
+  padding: 1rem 0 2.5rem;
+}
+
+.entrance-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.2rem;
+}
+
+.gate-character-scene {
+  width: min(100%, 760px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.35rem;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+body[data-stage="dialogue"] .gate-character-scene,
+body[data-stage="ready"] .gate-character-scene {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.character-spot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.character-figure {
+  width: 156px;
+  height: 184px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.character-figure svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 18px rgba(143, 216, 247, 0.25));
+}
+
+.character-placeholder-label {
+  font-family: var(--font-rounded);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #9edbf7;
+  padding: 0.16rem 0.75rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(143, 216, 247, 0.45);
+  background: rgba(16, 28, 44, 0.8);
+}
+
+.gate-dialogue-wrap {
+  width: min(100%, 620px);
+}
+
+.gate-speech-bubble {
+  position: relative;
+  padding: 1.25rem 1.7rem;
+  border-radius: 28px;
+  background: #ffffff;
+  border: 3px solid #9bdaf7;
+  box-shadow: 0 8px 0 #5caed6, 0 18px 38px rgba(0, 0, 0, 0.45);
+  text-align: center;
+}
+
+.gate-speech-bubble::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 22px;
+  height: 22px;
+  background: #ffffff;
+  border-top: 3px solid #9bdaf7;
+  border-left: 3px solid #9bdaf7;
+}
+
+.gate-speech-bubble__text {
+  margin: 0;
+  min-height: 1.85em;
+  font-family: var(--font-rounded);
+  font-weight: 700;
+  font-size: clamp(1rem, 2.4vw, 1.22rem);
+  color: var(--ink-main);
+  letter-spacing: 0.04em;
+}
+
+/* ==========================================================================
+   横長チケット3枚の選択エリア（ホバー／タッチで拡大＆行き先表示）
+   ========================================================================== */
+.ticket-selection-area {
+  width: min(100%, 980px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity 0.65s ease, transform 0.65s ease, visibility 0.65s ease;
+}
+
+body[data-stage="ready"] .ticket-selection-area {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.ticket-hover-readout {
+  margin: 0;
+  min-height: 2.2rem;
+  padding: 0.35rem 1.2rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1.5px solid rgba(155, 218, 247, 0.45);
+  font-family: var(--font-rounded);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #dff6ff;
+  text-align: center;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.ticket-hover-readout.is-highlighted {
+  background: #ffffff;
+  border-color: #62c7f2;
+  color: var(--ink-main);
+}
+
+.mini-ticket-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  align-items: center;
+}
+
+/* 最初から横長の小さいチケット */
+.mini-ticket {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 44px;
+  width: 100%;
+  min-height: 108px;
+  padding: 0;
+  border: 2.5px solid #9bdaf7;
+  border-radius: 18px;
+  background: #fffdf8;
+  color: var(--ink-main);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 6px 0 #70bee3, 0 12px 24px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.mini-ticket--center {
+  border-color: #ffad95;
+  box-shadow: 0 6px 0 #de8870, 0 12px 24px rgba(0, 0, 0, 0.35);
+}
+
+.mini-ticket--right {
+  border-color: #7cd6be;
+  box-shadow: 0 6px 0 #54b299, 0 12px 24px rgba(0, 0, 0, 0.35);
+}
+
+.mini-ticket__main {
+  padding: 0.72rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.mini-ticket__kicker {
+  font-family: var(--font-rounded);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--water-deep);
+  letter-spacing: 0.08em;
+}
+
+.mini-ticket__art {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.28rem 0.48rem;
+  border-radius: 10px;
+  border: 1.5px dashed rgba(83, 184, 232, 0.45);
+  background: #f4fbff;
+}
+
+.mini-ticket__art svg {
+  width: 56px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.mini-ticket__art-label {
+  font-family: var(--font-rounded);
+  font-size: 0.68rem;
+  color: var(--ink-soft);
+}
+
+/* 通常時は折りたたまれており、ホバー/フォーカス/タッチで行き先名が大きく開く */
+.mini-ticket__dest {
+  display: block;
+  font-family: var(--font-rounded);
+  font-weight: 700;
+  font-size: 0.86rem;
+  line-height: 1.35;
+  color: var(--ink-main);
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(4px);
+  transition: max-height 0.22s ease, opacity 0.22s ease, transform 0.22s ease;
+}
+
+.mini-ticket__stub {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-left: 2.5px dashed #82cdf0;
+  background: #eaf8ff;
+  font-family: var(--font-rounded);
+  font-weight: 700;
+  font-size: 0.7rem;
+  writing-mode: vertical-rl;
+  color: var(--water-deep);
+}
+
+.mini-ticket--center .mini-ticket__stub {
+  border-left-color: #ffad95;
+  background: #fff2ed;
+  color: #c25b3e;
+}
+
+.mini-ticket--right .mini-ticket__stub {
+  border-left-color: #7cd6be;
+  background: #eafbf6;
+  color: #2c886f;
+}
+
+/* ホバー・フォーカス・スマホタッチ時に大きく＋行き先名を表示 */
+.mini-ticket:hover,
+.mini-ticket:focus-visible,
+.mini-ticket.is-previewed {
+  transform: scale(1.09) translateY(-6px);
+  z-index: 5;
+  outline: none;
+  box-shadow: 0 9px 0 #70bee3, 0 18px 34px rgba(143, 216, 247, 0.35);
+}
+
+.mini-ticket--center:hover,
+.mini-ticket--center:focus-visible,
+.mini-ticket--center.is-previewed {
+  box-shadow: 0 9px 0 #de8870, 0 18px 34px rgba(255, 173, 149, 0.35);
+}
+
+.mini-ticket--right:hover,
+.mini-ticket--right:focus-visible,
+.mini-ticket--right.is-previewed {
+  box-shadow: 0 9px 0 #54b299, 0 18px 34px rgba(124, 214, 190, 0.35);
+}
+
+.mini-ticket:hover .mini-ticket__dest,
+.mini-ticket:focus-visible .mini-ticket__dest,
+.mini-ticket.is-previewed .mini-ticket__dest {
+  max-height: 3.4em;
+  opacity: 1;
+  transform: translateY(0);
+  margin-top: 0.15rem;
+}
+
+/* ==========================================================================
+   拡大チケットモーダル＆横長もぎりギミック（そのまま継承）
+   ========================================================================== */
+.ticket-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem;
+  background: rgba(7, 11, 18, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.ticket-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.ticket-modal__stage {
+  width: min(100%, 760px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  transform: scale(0.94);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ticket-modal.is-open .ticket-modal__stage {
+  transform: scale(1);
+}
+
+.ticket-modal__topbar {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.ticket-modal__hint {
+  margin: 0;
+  padding: 0.4rem 1.05rem;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 2px solid #9bdaf7;
+  font-family: var(--font-rounded);
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--ink-main);
+}
+
+.zoomed-ticket {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 224px;
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.45));
+}
+
+.zoomed-ticket__main {
+  padding: 1.85rem 1.75rem;
+  border-radius: 30px 0 0 30px;
+  border: 3px solid #9bdaf7;
+  border-right: none;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(189, 231, 251, 0.32), transparent 55%),
+    #fffef9;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  color: var(--ink-main);
+}
+
+.zoomed-ticket__eyebrow {
+  font-family: var(--font-rounded);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--water-deep);
+}
+
+.zoomed-ticket__visual {
+  height: 144px;
+  border-radius: 22px;
+  border: 2px dashed #9bdaf7;
+  background: #f2fbff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.zoomed-ticket__visual svg {
+  width: 96px;
+  height: 74px;
+}
+
+.zoomed-ticket__title {
+  margin: 0;
+  font-family: var(--font-rounded);
+  font-size: clamp(1.22rem, 2.5vw, 1.62rem);
+  font-weight: 700;
+}
+
+.zoomed-ticket__desc {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.zoomed-ticket__stub-wrap {
+  position: relative;
+  display: flex;
+  touch-action: none;
+}
+
+.perforation-line {
+  position: relative;
+  width: 24px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #eefaff;
+  border-top: 3px solid #9bdaf7;
+  border-bottom: 3px solid #9bdaf7;
+  z-index: 3;
+}
+
+.perforation-line::before,
+.perforation-line::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #070b12;
+  border: 3px solid #9bdaf7;
+}
+
+.perforation-line::before {
+  top: -12px;
+}
+
+.perforation-line::after {
+  bottom: -12px;
+}
+
+.perforation-dots {
+  width: 3px;
+  height: calc(100% - 26px);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    #53b8e8 0 6px,
+    transparent 6px 13px
+  );
+  position: relative;
+}
+
+.perforation-progress {
+  position: absolute;
+  top: 0;
+  left: -2px;
+  width: 7px;
+  height: 0%;
+  border-radius: 999px;
+  background: var(--btn-coral);
+  transition: height 0.06s linear;
+}
+
+.zoomed-ticket__stub {
+  flex: 1;
+  padding: 1.4rem 1.15rem;
+  border-radius: 0 30px 30px 0;
+  border: 3px solid #9bdaf7;
+  border-left: none;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(143, 216, 247, 0.16) 0 7px,
+      transparent 7px 14px
+    ),
+    #eefaff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  cursor: grab;
+  transform-origin: top left;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.zoomed-ticket__stub.is-dragging {
+  cursor: grabbing;
+  transition: none;
+}
+
+.zoomed-ticket__stub.is-torn {
+  transition: transform 0.46s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.46s ease;
+  transform: translate(110px, 70px) rotate(22deg) !important;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stub-grip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.72rem 0.9rem;
+  border-radius: 18px;
+  border: 2px dashed #53b8e8;
+  background: #ffffff;
+  color: var(--water-deep);
+  font-family: var(--font-rounded);
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.stub-grip__bars {
+  display: flex;
+  gap: 4px;
+}
+
+.stub-grip__bars span {
+  width: 4px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--btn-coral);
+}
+
+.stub-meter {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.stub-meter__track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: #d5f0fc;
+  overflow: hidden;
+}
+
+.stub-meter__fill {
+  width: 0%;
+  height: 100%;
+  background: var(--btn-coral);
+  transition: width 0.06s linear;
+}
+
+.stub-meter__text {
+  font-family: var(--font-rounded);
+  font-weight: 700;
+  font-size: 0.74rem;
+  color: var(--ink-soft);
+}
+
+.ticket-modal__status {
+  min-height: 1.5rem;
+  margin: 0;
+  font-family: var(--font-rounded);
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: #eaf6ff;
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .mini-ticket-row {
+    grid-template-columns: 1fr;
+    max-width: 360px;
+  }
+}
+
+@media (max-width: 700px) {
+  .zoomed-ticket {
+    grid-template-columns: 1fr;
+  }
+  .zoomed-ticket__main {
+    border-radius: 26px 26px 0 0;
+    border-right: 3px solid #9bdaf7;
+    border-bottom: none;
+    padding: 1.3rem 1.2rem;
+  }
+  .zoomed-ticket__stub-wrap {
+    flex-direction: column;
+  }
+  .perforation-line {
+    width: 100%;
+    height: 22px;
+    border-top: none;
+    border-bottom: none;
+    border-left: 3px solid #9bdaf7;
+    border-right: 3px solid #9bdaf7;
+  }
+  .perforation-line::before {
+    top: 50%;
+    left: -12px;
+    transform: translateY(-50%);
+  }
+  .perforation-line::after {
+    top: 50%;
+    bottom: auto;
+    left: auto;
+    right: -12px;
+    transform: translateY(-50%);
+  }
+  .perforation-dots {
+    width: calc(100% - 26px);
+    height: 3px;
+    background-image: repeating-linear-gradient(
+      to right,
+      #53b8e8 0 6px,
+      transparent 6px 13px
+    );
+  }
+  .perforation-progress {
+    top: -2px;
+    left: 0;
+    width: 0%;
+    height: 7px;
+    transition: width 0.06s linear;
+  }
+  .zoomed-ticket__stub {
+    border-radius: 0 0 26px 26px;
+    border-left: 3px solid #9bdaf7;
+    border-top: none;
+    gap: 0.7rem;
+    padding: 1.1rem;
+  }
+}

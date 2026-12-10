@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>本館｜ぷかぷか深海水族館</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/common.css" />
+    <link rel="stylesheet" href="css/aquarium.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="container">
+          <div class="floating-topbar">
+            <a href="index.html" class="site-brand">
+              <svg class="site-brand__mark" viewBox="0 0 36 36" aria-hidden="true">
+                <circle cx="18" cy="18" r="16" fill="#dff6ff" stroke="#53b8e8" stroke-width="2" />
+                <path d="M9 19 A9 9 0 0 1 27 19 Z" fill="#8fd8f7" stroke="#257ea8" stroke-width="1.5" />
+                <circle cx="14" cy="24" r="1.8" fill="#257ea8" />
+                <circle cx="21" cy="26" r="1.4" fill="#257ea8" />
+              </svg>
+              <span>ぷかぷか深海水族館</span>
+            </a>
+            <nav class="site-nav" aria-label="サイト案内">
+              <a href="index.html" class="tactile-btn tactile-btn--cream tactile-btn--sm">入口に戻る</a>
+              <a href="ayanoreo.html" class="tactile-btn tactile-btn--cream tactile-btn--sm">あやのれお公式</a>
+              <a href="ayano-utau.html" class="tactile-btn tactile-btn--cream tactile-btn--sm">UTAU音源・絢乃</a>
+              <a href="aquarium.html" class="tactile-btn tactile-btn--sm is-current-page">いま本館</a>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="page-banner">
+          <div class="container">
+            <span class="page-banner__pill">ぷかぷか深海水族館 本館</span>
+            <h1 class="page-banner__title">ようこそ本館へ</h1>
+            <p class="page-banner__lead">
+              館内マップの丸窓やアーチ窓から、お好きな水槽や勉強の部屋をのぞきに行けます。
+            </p>
+          </div>
+        </section>
+
+        <div class="container">
+          <!-- 本館だけの案内役：絢乃の吹き出し（名前タグ＋タイプライター表示） -->
+          <section class="ayano-guide-box" aria-label="案内役・絢乃の案内">
+            <div class="guide-portrait">
+              <div class="guide-porthole">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <circle cx="50" cy="40" r="19" fill="#ffe9de" stroke="#ff8e72" stroke-width="2" />
+                  <path d="M31 40 A19 19 0 0 1 69 40" fill="#53b8e8" fill-opacity="0.7" />
+                  <path d="M26 86 A24 22 0 0 1 74 86 Z" fill="#6bc9f0" stroke="#ffffff" stroke-width="2" />
+                  <circle cx="43" cy="42" r="2.2" fill="#214159" />
+                  <circle cx="57" cy="42" r="2.2" fill="#214159" />
+                  <path d="M46 49 Q50 53 54 49" fill="none" stroke="#d46b4d" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+              </div>
+              <span class="placeholder-tag">案内役（仮図形）</span>
+            </div>
+
+            <div class="speech-bubble-wrap">
+              <div class="speaker-tag">
+                <span>絢乃</span>
+              </div>
+              <div class="speech-bubble" aria-live="polite">
+                <p class="speech-bubble__text">
+                  <span id="ayano-guide-text"></span><span class="speech-caret" aria-hidden="true"></span>
+                </p>
+                <div class="speech-bubble__actions">
+                  <button type="button" id="guide-replay-btn" class="tactile-btn tactile-btn--cream tactile-btn--sm">
+                    もういちど聞く
+                  </button>
+                  <button type="button" id="guide-next-btn" class="tactile-btn tactile-btn--sm">
+                    館内の小話を聞く
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 館内マップ（水槽や丸窓の形をした行き先ボタン） -->
+          <section id="aquarium-map" class="map-playground" aria-labelledby="map-heading">
+            <div class="map-playground__head">
+              <h2 id="map-heading" class="shell-heading" style="margin-bottom: 0;">館内マップ</h2>
+              <span class="placeholder-tag">行き先を選んでぽちっと押してね</span>
+            </div>
+
+            <svg class="map-wave-svg" viewBox="0 0 900 46" aria-hidden="true">
+              <path
+                d="M20 24 Q90 6 160 24 T300 24 T440 24 T580 24 T720 24 T880 24"
+                fill="none"
+                stroke="#ffffff"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+              <path
+                d="M20 28 Q90 10 160 28 T300 28 T440 28 T580 28 T720 28 T880 28"
+                fill="none"
+                stroke="#53b8e8"
+                stroke-opacity="0.45"
+                stroke-width="2"
+                stroke-dasharray="6 8"
+              />
+            </svg>
+
+            <div class="map-destinations">
+              <button
+                type="button"
+                class="dest-btn dest-arch is-active"
+                data-target-room="room-jellyfish"
+                data-guide-line="くらげの部屋へようこそ！ほわほわ浮かぶくらげを見ていると、肩の力がふっと抜けますよ。"
+              >
+                <svg width="56" height="46" viewBox="0 0 70 60" aria-hidden="true">
+                  <path d="M16 32 A19 16 0 0 1 54 32 Z" fill="#ffffff" fill-opacity="0.86" />
+                  <path d="M24 32 Q21 44 25 52 M35 32 Q38 45 34 54 M46 32 Q43 44 47 52" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <span class="dest-btn__title">くらげの部屋</span>
+                <span class="dest-btn__sub">アーチ窓をのぞく</span>
+              </button>
+
+              <button
+                type="button"
+                class="dest-btn dest-porthole"
+                data-target-room="room-sunfish"
+                data-guide-line="マンボウの部屋です！丸窓の向こうでのんびり浮かんでいて、見ているこちらもマイペースになれます。"
+              >
+                <svg width="54" height="46" viewBox="0 0 70 60" aria-hidden="true">
+                  <ellipse cx="34" cy="30" rx="16" ry="13" fill="#ffffff" fill-opacity="0.88" />
+                  <polygon points="34,17 41,6 44,18" fill="#ffffff" fill-opacity="0.88" />
+                  <polygon points="34,43 41,54 44,42" fill="#ffffff" fill-opacity="0.88" />
+                  <circle cx="25" cy="28" r="2.2" fill="#2e84ad" />
+                </svg>
+                <span class="dest-btn__title">マンボウの部屋</span>
+                <span class="dest-btn__sub">丸窓から顔を出す</span>
+              </button>
+
+              <button
+                type="button"
+                class="dest-btn dest-wave"
+                data-target-room="room-shark"
+                data-guide-line="サメの部屋へどうぞ！すいーっと静かに泳ぐ姿は、なんだかずっと目で追いたくなりますね。"
+              >
+                <svg width="62" height="44" viewBox="0 0 80 54" aria-hidden="true">
+                  <path d="M12 30 Q38 14 66 30 Q38 40 12 30 Z" fill="#ffffff" fill-opacity="0.88" />
+                  <polygon points="36,20 43,7 48,21" fill="#ffffff" fill-opacity="0.9" />
+                  <polygon points="64,30 74,21 71,30 74,39" fill="#ffffff" fill-opacity="0.88" />
+                </svg>
+                <span class="dest-btn__title">サメの部屋</span>
+                <span class="dest-btn__sub">波のむこうへ行く</span>
+              </button>
+
+              <button
+                type="button"
+                class="dest-btn dest-shell"
+                data-target-room="room-study"
+                data-guide-line="ここは勉強の部屋（ツール部屋）です。デッサンやクロッキー、色のしくみをゆっくり試す場所を用意してあります。"
+              >
+                <svg width="54" height="44" viewBox="0 0 70 52" aria-hidden="true">
+                  <circle cx="25" cy="28" r="12" fill="#ffffff" fill-opacity="0.86" />
+                  <polygon points="40,14 55,40 28,40" fill="#ffffff" fill-opacity="0.65" />
+                </svg>
+                <span class="dest-btn__title">勉強の部屋</span>
+                <span class="dest-btn__sub">ツール部屋に寄る</span>
+              </button>
+
+              <button
+                type="button"
+                class="dest-btn dest-gaze"
+                data-target-room="room-gaze"
+                data-guide-line="なにも用事がなくても大丈夫な「ただ眺める水槽」です。泡を浮かべたりして、ひと息ついてくださいね。"
+              >
+                <svg width="54" height="44" viewBox="0 0 70 54" aria-hidden="true">
+                  <path d="M18 36 L18 24 A17 16 0 0 1 52 24 L52 36 Z" fill="#ffffff" fill-opacity="0.82" />
+                  <circle cx="30" cy="24" r="3" fill="#6f8fe0" />
+                  <circle cx="41" cy="28" r="2.2" fill="#6f8fe0" />
+                </svg>
+                <span class="dest-btn__title">ただ眺める水槽</span>
+                <span class="dest-btn__sub">のんびり過ごす</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- 各展示室 -->
+          <div class="rooms-stack">
+            <!-- 1. くらげの部屋 -->
+            <section id="room-jellyfish" class="room-block" aria-labelledby="jellyfish-title">
+              <div class="room-topbar">
+                <h2 id="jellyfish-title" class="shell-heading" style="margin-bottom: 0;">くらげの部屋</h2>
+                <a href="#aquarium-map" class="tactile-btn tactile-btn--cream tactile-btn--sm">マップに戻る</a>
+              </div>
+
+              <div class="room-tank-arch">
+                <div class="room-tank-glass">
+                  <div class="creature-float">
+                    <svg class="creature-svg anim-jelly-1" viewBox="0 0 140 130" aria-hidden="true">
+                      <path d="M34 56 A36 32 0 0 1 106 56 Z" fill="#ffffff" fill-opacity="0.78" stroke="#ffffff" stroke-width="2.5" />
+                      <path d="M48 56 Q42 82 50 106 M70 56 Q76 85 68 114 M92 56 Q86 82 94 106" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+                    </svg>
+                    <span class="placeholder-tag">くらげA（仮）</span>
+                  </div>
+
+                  <div class="creature-float">
+                    <svg class="creature-svg anim-jelly-2" viewBox="0 0 140 130" aria-hidden="true">
+                      <path d="M40 58 A30 28 0 0 1 100 58 Z" fill="#ffe6f0" fill-opacity="0.82" stroke="#ffffff" stroke-width="2.2" />
+                      <path d="M54 58 Q48 84 55 104 M70 58 Q74 88 68 112 M86 58 Q80 84 87 104" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <span class="placeholder-tag">くらげB（仮）</span>
+                  </div>
+
+                  <div class="creature-float">
+                    <svg class="creature-svg anim-jelly-3" viewBox="0 0 140 130" aria-hidden="true">
+                      <circle cx="70" cy="48" r="24" fill="#dff6ff" fill-opacity="0.76" stroke="#ffffff" stroke-width="2.2" />
+                      <path d="M56 70 Q52 94 58 112 M70 72 Q75 96 68 118 M84 70 Q80 94 86 112" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <span class="placeholder-tag">くらげC（仮）</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 2. マンボウの部屋 -->
+            <section id="room-sunfish" class="room-block" aria-labelledby="sunfish-title">
+              <div class="room-topbar">
+                <h2 id="sunfish-title" class="shell-heading" style="margin-bottom: 0;">マンボウの部屋</h2>
+                <a href="#aquarium-map" class="tactile-btn tactile-btn--cream tactile-btn--sm">マップに戻る</a>
+              </div>
+
+              <div class="room-tank-arch">
+                <div class="room-tank-glass">
+                  <div class="creature-float">
+                    <svg class="creature-svg anim-sunfish-1" viewBox="0 0 140 130" aria-hidden="true">
+                      <ellipse cx="68" cy="65" rx="34" ry="28" fill="#ffffff" fill-opacity="0.88" stroke="#7bcdf2" stroke-width="2.2" />
+                      <polygon points="68,37 82,12 88,40" fill="#ffffff" fill-opacity="0.88" stroke="#7bcdf2" stroke-width="2" />
+                      <polygon points="68,93 82,118 88,90" fill="#ffffff" fill-opacity="0.88" stroke="#7bcdf2" stroke-width="2" />
+                      <circle cx="48" cy="58" r="3.5" fill="#214159" />
+                    </svg>
+                    <span class="placeholder-tag">マンボウA（仮）</span>
+                  </div>
+
+                  <div class="creature-float">
+                    <svg class="creature-svg anim-sunfish-2" viewBox="0 0 140 130" aria-hidden="true">
+                      <circle cx="68" cy="65" r="28" fill="#fff7e8" fill-opacity="0.92" stroke="#82cdf0" stroke-width="2.2" />
+                      <polygon points="66,37 78,16 84,39" fill="#fff7e8" stroke="#82cdf0" stroke-width="2" />
+                      <polygon points="66,93 78,114 84,91" fill="#fff7e8" stroke="#82cdf0" stroke-width="2" />
+                      <circle cx="50" cy="60" r="3" fill="#214159" />
+                    </svg>
+                    <span class="placeholder-tag">マンボウB（仮）</span>
+                  </div>
+
+                  <div class="creature-float">
+                    <svg class="creature-svg anim-sunfish-3" viewBox="0 0 140 130" aria-hidden="true">
+                      <ellipse cx="70" cy="65" rx="30" ry="24" fill="#e8f9ff" fill-opacity="0.9" stroke="#53b8e8" stroke-width="2.2" />
+                      <polygon points="70,41 80,20 86,43" fill="#e8f9ff" stroke="#53b8e8" stroke-width="2" />
+                      <polygon points="70,89 80,110 86,87" fill="#e8f9ff" stroke="#53b8e8" stroke-width="2" />
+                      <circle cx="53" cy="60" r="2.8" fill="#214159" />
+                    </svg>
+                    <span class="placeholder-tag">マンボウC（仮）</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 3. サメの部屋 -->
+            <section id="room-shark" class="room-block" aria-labelledby="shark-title">
+              <div class="room-topbar">
+                <h2 id="shark-title" class="shell-heading" style="margin-bottom: 0;">サメの部屋</h2>
+                <a href="#aquarium-map" class="tactile-btn tactile-btn--cream tactile-btn--sm">マップに戻る</a>
+              </div>
+
+              <div class="room-tank-arch">
+                <div class="room-tank-glass">
+                  <div class="creature-float">
+                    <svg class="creature-svg anim-shark-1" viewBox="0 0 140 130" aria-hidden="true">
+                      <path d="M18 68 Q62 40 112 68 Q62 86 18 68 Z" fill="#ffffff" fill-opacity="0.9" stroke="#257ea8" stroke-width="2" />
+                      <polygon points="56,51 68,26 76,52" fill="#ffffff" stroke="#257ea8" stroke-width="2" />
+                      <polygon points="108,68 128,48 120,68 128,88" fill="#ffffff" stroke="#257ea8" stroke-width="2" />
+                      <circle cx="34" cy="64" r="2.6" fill="#214159" />
+                    </svg>
+                    <span class="placeholder-tag">サメA（仮）</span>
+                  </div>
+
+                  <div class="creature-float">
+                    <svg class="creature-svg anim-shark-2" viewBox="0 0 140 130" aria-hidden="true">
+                      <path d="M24 68 Q66 44 108 68 Q66 84 24 68 Z" fill="#e3f6ff" stroke="#257ea8" stroke-width="2" />
+                      <polygon points="58,53 70,31 76,54" fill="#e3f6ff" stroke="#257ea8" stroke-width="1.8" />
+                      <polygon points="105,68 124,52 117,68 124,84" fill="#e3f6ff" stroke="#257ea8" stroke-width="1.8" />
+                      <circle cx="38" cy="64" r="2.4" fill="#214159" />
+                    </svg>
+                    <span class="placeholder-tag">サメB（仮）</span>
+                  </div>
+
+                  <div class="creature-float">
+                    <svg class="creature-svg anim-shark-3" viewBox="0 0 140 130" aria-hidden="true">
+                      <path d="M22 68 Q64 46 106 68 Q64 82 22 68 Z" fill="#f3fbff" stroke="#2f967c" stroke-width="2" />
+                      <polygon points="58,54 68,34 74,55" fill="#f3fbff" stroke="#2f967c" stroke-width="1.8" />
+                      <polygon points="103,68 120,54 114,68 120,82" fill="#f3fbff" stroke="#2f967c" stroke-width="1.8" />
+                      <circle cx="36" cy="64" r="2.4" fill="#214159" />
+                    </svg>
+                    <span class="placeholder-tag">サメC（仮）</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 4. 勉強の部屋（ツール部屋） -->
+            <section id="room-study" class="room-block" aria-labelledby="study-title">
+              <div class="room-topbar">
+                <h2 id="study-title" class="shell-heading" style="margin-bottom: 0;">勉強の部屋（ツール部屋）</h2>
+                <a href="#aquarium-map" class="tactile-btn tactile-btn--cream tactile-btn--sm">マップに戻る</a>
+              </div>
+
+              <div class="study-scatter">
+                <!-- デッサン -->
+                <article class="study-object study-object--dessin">
+                  <span class="placeholder-tag">デッサン枠（仮）</span>
+                  <svg viewBox="0 0 120 86" aria-hidden="true">
+                    <circle cx="46" cy="46" r="22" fill="#bfeaff" stroke="#257ea8" stroke-width="2" />
+                    <polygon points="74,24 98,68 54,68" fill="#ffffff" stroke="#257ea8" stroke-width="2" />
+                    <line x1="16" y1="68" x2="106" y2="68" stroke="#53b8e8" stroke-width="2" />
+                  </svg>
+                  <h3 class="study-object__title">デッサン</h3>
+                  <p class="study-object__desc">立体のかたちや陰影を練習するツールを置く場所です。</p>
+                  <button type="button" class="tactile-btn tactile-btn--sm" data-tool-name="デッサンツール">
+                    ちょっと試す（仮）
+                  </button>
+                </article>
+
+                <!-- クロッキー -->
+                <article class="study-object study-object--croquis">
+                  <span class="placeholder-tag">クロッキー枠（仮）</span>
+                  <svg viewBox="0 0 120 86" aria-hidden="true">
+                    <circle cx="60" cy="43" r="24" fill="#ffffff" stroke="#d46b4d" stroke-width="2.2" stroke-dasharray="5 3" />
+                    <line x1="60" y1="43" x2="60" y2="25" stroke="#d46b4d" stroke-width="2.5" stroke-linecap="round" />
+                    <line x1="60" y1="43" x2="74" y2="51" stroke="#ff9a7b" stroke-width="2.2" stroke-linecap="round" />
+                    <circle cx="60" cy="43" r="4" fill="#d46b4d" />
+                  </svg>
+                  <h3 class="study-object__title">クロッキー</h3>
+                  <p class="study-object__desc">タイマー付きで素早く線を引く練習ツールを置く場所です。</p>
+                  <button type="button" class="tactile-btn tactile-btn--coral tactile-btn--sm" data-tool-name="クロッキーツール">
+                    ちょっと試す（仮）
+                  </button>
+                </article>
+
+                <!-- 色の仕組み -->
+                <article class="study-object study-object--color">
+                  <span class="placeholder-tag">色の仕組み枠（仮）</span>
+                  <svg viewBox="0 0 120 86" aria-hidden="true">
+                    <circle cx="48" cy="44" r="18" fill="#8fd8f7" fill-opacity="0.7" stroke="#ffffff" stroke-width="2" />
+                    <circle cx="72" cy="44" r="18" fill="#ffb9a3" fill-opacity="0.7" stroke="#ffffff" stroke-width="2" />
+                    <circle cx="60" cy="30" r="16" fill="#9fe6d4" fill-opacity="0.7" stroke="#ffffff" stroke-width="2" />
+                  </svg>
+                  <h3 class="study-object__title">色の仕組み</h3>
+                  <p class="study-object__desc">色の見え方や組み合わせを体験するツールを置く場所です。</p>
+                  <button type="button" class="tactile-btn tactile-btn--mint tactile-btn--sm" data-tool-name="色の仕組みツール">
+                    ちょっと試す（仮）
+                  </button>
+                </article>
+              </div>
+            </section>
+
+            <!-- 5. 「ただ眺める水槽」の場面 -->
+            <section id="room-gaze" class="room-block" aria-labelledby="gaze-title">
+              <div class="room-topbar">
+                <h2 id="gaze-title" class="shell-heading" style="margin-bottom: 0;">ただ眺める水槽</h2>
+                <a href="#aquarium-map" class="tactile-btn tactile-btn--cream tactile-btn--sm">マップに戻る</a>
+              </div>
+
+              <div class="gaze-tank-frame">
+                <div id="gaze-tank-glass" class="gaze-tank-glass">
+                  <svg class="tank-svg" viewBox="0 0 900 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="SVGのくらげ・マンボウ・小魚が漂う明るい水槽">
+                    <defs>
+                      <linearGradient id="tankLight" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55" />
+                        <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                      </linearGradient>
+                    </defs>
+
+                    <polygon points="180,0 320,0 410,360 220,360" fill="url(#tankLight)" />
+                    <polygon points="480,0 640,0 740,360 510,360" fill="url(#tankLight)" />
+
+                    <path d="M0 325 Q180 296 380 324 T760 318 T900 328 L900 360 L0 360 Z" fill="#f7eedc" fill-opacity="0.92" />
+                    <path d="M0 338 Q240 318 480 338 T900 334 L900 360 L0 360 Z" fill="#ebd9b9" fill-opacity="0.9" />
+
+                    <g class="tank-weed">
+                      <path d="M110 335 Q96 290 116 250 Q128 220 110 190" fill="none" stroke="#62d1b2" stroke-width="10" stroke-linecap="round" stroke-opacity="0.74" />
+                      <path d="M134 338 Q148 300 130 264 Q118 240 136 218" fill="none" stroke="#8de3ca" stroke-width="8" stroke-linecap="round" stroke-opacity="0.78" />
+                    </g>
+                    <g class="tank-weed">
+                      <path d="M770 336 Q756 292 778 248 Q792 214 772 184" fill="none" stroke="#62d1b2" stroke-width="10" stroke-linecap="round" stroke-opacity="0.74" />
+                      <path d="M796 340 Q810 302 792 270" fill="none" stroke="#8de3ca" stroke-width="8" stroke-linecap="round" stroke-opacity="0.78" />
+                    </g>
+
+                    <g class="tank-jelly">
+                      <path d="M195 148 A36 30 0 0 1 267 148 Z" fill="#ffffff" fill-opacity="0.72" stroke="#ffffff" stroke-width="2.5" />
+                      <path d="M210 148 Q205 176 212 198 M231 148 Q236 180 229 204 M252 148 Q248 176 254 196" fill="none" stroke="#ffffff" stroke-opacity="0.82" stroke-width="2.2" stroke-linecap="round" />
+                    </g>
+
+                    <g class="tank-jelly tank-jelly--2">
+                      <path d="M625 122 A28 24 0 0 1 681 122 Z" fill="#ffe6f0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2" />
+                      <path d="M638 122 Q634 146 640 164 M653 122 Q657 150 651 170 M668 122 Q664 146 670 162" fill="none" stroke="#ffffff" stroke-opacity="0.82" stroke-width="2" stroke-linecap="round" />
+                    </g>
+
+                    <g class="tank-sunfish">
+                      <ellipse cx="455" cy="182" rx="44" ry="36" fill="#ffffff" fill-opacity="0.88" stroke="#7bcdf2" stroke-width="2.5" />
+                      <polygon points="456,146 474,104 484,148" fill="#ffffff" fill-opacity="0.88" stroke="#7bcdf2" stroke-width="2" />
+                      <polygon points="456,218 474,258 484,216" fill="#ffffff" fill-opacity="0.88" stroke="#7bcdf2" stroke-width="2" />
+                      <circle cx="430" cy="174" r="4" fill="#214159" />
+                      <path d="M412 184 Q420 189 425 184" fill="none" stroke="#486b84" stroke-width="2" stroke-linecap="round" />
+                    </g>
+
+                    <g class="tank-fish-group">
+                      <g transform="translate(300 92)">
+                        <ellipse cx="0" cy="0" rx="13" ry="7" fill="#ffe49e" />
+                        <polygon points="11,0 20,-6 20,6" fill="#ffe49e" />
+                      </g>
+                      <g transform="translate(338 112)">
+                        <ellipse cx="0" cy="0" rx="10" ry="5.5" fill="#fff4cc" />
+                        <polygon points="8,0 15,-5 15,5" fill="#fff4cc" />
+                      </g>
+                      <g transform="translate(560 228)">
+                        <ellipse cx="0" cy="0" rx="12" ry="6.5" fill="#ffb9a3" />
+                        <polygon points="-10,0 -18,-5 -18,5" fill="#ffb9a3" />
+                      </g>
+                      <g transform="translate(596 244)">
+                        <ellipse cx="0" cy="0" rx="9" ry="5" fill="#ffd4c6" />
+                        <polygon points="-8,0 -14,-4 -14,4" fill="#ffd4c6" />
+                      </g>
+                    </g>
+                  </svg>
+                </div>
+
+                <div class="gaze-tank-footer">
+                  <p id="gaze-tank-caption" class="gaze-tank-caption">
+                    なにもしなくても大丈夫な場所。水面の光と泡だけを眺めて過ごせます。
+                  </p>
+                  <button type="button" id="spawn-bubble-btn" class="tactile-btn tactile-btn--mint">
+                    泡をひとつ浮かべる
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-pill">
+            <span>© ぷかぷか深海水族館｜本館（仮）</span>
+            <div class="footer-links">
+              <a href="index.html" class="tactile-btn tactile-btn--cream tactile-btn--sm">入口に戻る</a>
+              <a href="ayanoreo.html" class="tactile-btn tactile-btn--cream tactile-btn--sm">あやのれお公式</a>
+              <a href="ayano-utau.html" class="tactile-btn tactile-btn--cream tactile-btn--sm">UTAU音源・絢乃</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/aquarium.js"></script>
+  </body>
+</html>

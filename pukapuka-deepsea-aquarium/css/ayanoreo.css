@@ -1,0 +1,370 @@
+/* ==========================================================================
+   ayanoreo.html（あやのれお公式ウェブサイト）専用スタイル — 普通の水族館テイスト
+   - 四角いカード整列禁止：缶バッジ・ハンコ・音盤・多面プレート・貝殻型
+   - 押せる物の選択肢（イラスト / 3D / ボカロ曲 / 漫画）
+   ========================================================================== */
+
+/* 入口の質問ダイアログ（丸みのあるガラスボード） */
+.origin-dialog {
+  padding: 2.1rem clamp(1.1rem, 3vw, 2.3rem) 2.4rem;
+  border-radius: 44px 40px 46px 38px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.96), rgba(225, 246, 255, 0.9) 75%);
+  border: 4px solid #ffffff;
+  box-shadow: 0 11px 0 rgba(128, 206, 242, 0.6), 0 20px 40px rgba(37, 126, 168, 0.18);
+  text-align: center;
+  margin-bottom: 2.8rem;
+}
+
+.origin-dialog__question {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-rounded);
+  font-size: clamp(1.22rem, 2.6vw, 1.72rem);
+  font-weight: 700;
+  color: var(--ink-main);
+}
+
+.origin-dialog__hint {
+  margin: 0 auto 1.8rem;
+  max-width: 560px;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+/* 4つの選択肢：すべて物の形＆押すとへこむ */
+.genre-choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem 1.8rem;
+}
+
+.genre-object-btn {
+  border: 4px solid #ffffff;
+  font-family: var(--font-rounded);
+  color: var(--ink-main);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  text-align: center;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.15s ease;
+  user-select: none;
+}
+
+.genre-object-btn svg {
+  width: 54px;
+  height: 48px;
+}
+
+.genre-object-btn__label {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+/* イラスト: 水玉丸缶バッジ */
+.genre-object-btn--illust {
+  width: 172px;
+  height: 172px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.85) 0 14%, transparent 40%),
+    radial-gradient(#7ed2f6 1.5px, transparent 1.5px) 0 0 / 15px 15px,
+    linear-gradient(160deg, #effaff 0%, #c8eeff 100%);
+  box-shadow: 0 8px 0 #7ec4e6, 0 14px 26px rgba(37, 126, 168, 0.2);
+  transform: rotate(-2.5deg);
+}
+
+.genre-object-btn--illust:hover {
+  transform: rotate(0deg) translateY(-2px);
+}
+
+.genre-object-btn--illust:active,
+.genre-object-btn--illust.is-selected {
+  transform: rotate(0deg) translateY(5px);
+  box-shadow: 0 2px 0 #7ec4e6, 0 5px 12px rgba(37, 126, 168, 0.2);
+  outline: 3px solid #257ea8;
+}
+
+/* 3D: 斜め方眼プレート */
+.genre-object-btn--3d {
+  width: 184px;
+  min-height: 162px;
+  padding: 1rem;
+  border-radius: 34px 14px 34px 14px;
+  background:
+    linear-gradient(30deg, rgba(114, 152, 232, 0.11) 12%, transparent 12.5%, transparent 87%, rgba(114, 152, 232, 0.11) 87.5%),
+    linear-gradient(150deg, rgba(114, 152, 232, 0.11) 12%, transparent 12.5%, transparent 87%, rgba(114, 152, 232, 0.11) 87.5%),
+    linear-gradient(160deg, #f3f6ff 0%, #dce6ff 100%);
+  background-size: 22px 38px;
+  box-shadow: 0 8px 0 #95ace6, 0 14px 26px rgba(74, 102, 178, 0.2);
+  transform: rotate(2deg);
+}
+
+.genre-object-btn--3d:hover {
+  transform: rotate(0deg) translateY(-2px);
+}
+
+.genre-object-btn--3d:active,
+.genre-object-btn--3d.is-selected {
+  transform: rotate(0deg) translateY(5px);
+  box-shadow: 0 2px 0 #95ace6, 0 5px 12px rgba(74, 102, 178, 0.2);
+  outline: 3px solid #4966b2;
+}
+
+/* ボカロ曲: 同心円レコード */
+.genre-object-btn--vocaloid {
+  width: 174px;
+  height: 174px;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(
+      circle at 50% 50%,
+      rgba(78, 196, 167, 0.15) 0 3px,
+      transparent 3px 13px
+    ),
+    linear-gradient(165deg, #f0fffb 0%, #c8f5e9 100%);
+  box-shadow: 0 8px 0 #72c4ae, 0 14px 26px rgba(55, 157, 129, 0.2);
+  transform: rotate(-1.6deg);
+}
+
+.genre-object-btn--vocaloid:hover {
+  transform: rotate(0deg) translateY(-2px);
+}
+
+.genre-object-btn--vocaloid:active,
+.genre-object-btn--vocaloid.is-selected {
+  transform: rotate(0deg) translateY(5px);
+  box-shadow: 0 2px 0 #72c4ae, 0 5px 12px rgba(55, 157, 129, 0.2);
+  outline: 3px solid #2f967c;
+}
+
+/* 漫画: 斜線ハンコ風 */
+.genre-object-btn--manga {
+  width: 184px;
+  min-height: 162px;
+  padding: 1rem;
+  border-radius: 22px 30px 20px 28px;
+  border-color: #eb7a61;
+  outline: 2.5px dashed rgba(235, 122, 97, 0.45);
+  outline-offset: -9px;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 142, 114, 0.08) 0 4px,
+      transparent 4px 12px
+    ),
+    #fffaf4;
+  box-shadow: 0 8px 0 #d98d7b, 0 14px 26px rgba(212, 107, 77, 0.18);
+  transform: rotate(2.4deg);
+}
+
+.genre-object-btn--manga:hover {
+  transform: rotate(0deg) translateY(-2px);
+}
+
+.genre-object-btn--manga:active,
+.genre-object-btn--manga.is-selected {
+  transform: rotate(0deg) translateY(5px);
+  box-shadow: 0 2px 0 #d98d7b, 0 5px 12px rgba(212, 107, 77, 0.18);
+  outline: 3px solid #c25b3e;
+}
+
+/* ==========================================================================
+   作品展示エリア（缶バッジ・ハンコ・音盤・多面プレートの不揃いな楽しい並び）
+   ========================================================================== */
+.works-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.works-stage.is-hidden {
+  display: none;
+}
+
+.works-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.05rem 1.5rem;
+  border-radius: 999px;
+  background: var(--glass-pure);
+  border: 3px solid #ffffff;
+  box-shadow: 0 8px 0 rgba(143, 216, 247, 0.55), 0 14px 28px rgba(37, 126, 168, 0.14);
+}
+
+.works-summary__title {
+  margin: 0;
+  font-family: var(--font-rounded);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.works-summary__meta {
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.works-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+
+.showcase-scatter {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem 2.4rem;
+  padding: 1.2rem 0.5rem 1.6rem;
+}
+
+/* 作品アイテム共通の土台 */
+.work-object {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  user-select: none;
+}
+
+.work-object svg {
+  width: 82px;
+  height: 62px;
+}
+
+.work-object__title {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-rounded);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink-main);
+}
+
+.work-object__desc {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--ink-soft);
+  max-width: 180px;
+  line-height: 1.5;
+}
+
+.hanko-mark {
+  display: inline-block;
+  font-family: var(--font-rounded);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #d95b43;
+  border: 2px solid #d95b43;
+  border-radius: 7px;
+  padding: 0.05rem 0.48rem;
+  transform: rotate(-5deg);
+  background: rgba(255, 255, 255, 0.78);
+}
+
+/* 4種類の物の形＋ジャンル別模様 */
+.work-object--pinbadge {
+  width: 238px;
+  height: 238px;
+  padding: 1.4rem;
+  border-radius: 50%;
+  border: 5px solid #ffffff;
+  background:
+    radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.78) 0 14%, transparent 40%),
+    radial-gradient(#7ed2f6 1.5px, transparent 1.5px) 0 0 / 16px 16px,
+    linear-gradient(160deg, #effaff 0%, #c8eeff 100%);
+  box-shadow: 0 9px 0 #7ec4e6, 0 18px 30px rgba(37, 126, 168, 0.2);
+}
+
+.work-object--prism {
+  width: 244px;
+  min-height: 214px;
+  padding: 1.3rem 1.2rem;
+  border-radius: 38px 14px 38px 14px;
+  border: 4px solid #ffffff;
+  background:
+    linear-gradient(30deg, rgba(114, 152, 232, 0.1) 12%, transparent 12.5%, transparent 87%, rgba(114, 152, 232, 0.1) 87.5%),
+    linear-gradient(150deg, rgba(114, 152, 232, 0.1) 12%, transparent 12.5%, transparent 87%, rgba(114, 152, 232, 0.1) 87.5%),
+    linear-gradient(160deg, #f3f6ff 0%, #dce6ff 100%);
+  background-size: 24px 42px;
+  box-shadow: 0 9px 0 #95ace6, 0 18px 30px rgba(74, 102, 178, 0.2);
+}
+
+.work-object--record {
+  width: 240px;
+  height: 240px;
+  padding: 1.4rem;
+  border-radius: 50%;
+  border: 5px solid #ffffff;
+  background:
+    repeating-radial-gradient(
+      circle at 50% 50%,
+      rgba(78, 196, 167, 0.14) 0 3px,
+      transparent 3px 13px
+    ),
+    linear-gradient(165deg, #f0fffb 0%, #c8f5e9 100%);
+  box-shadow: 0 9px 0 #72c4ae, 0 18px 30px rgba(55, 157, 129, 0.2);
+}
+
+.work-object--stamp {
+  width: 244px;
+  min-height: 214px;
+  padding: 1.3rem 1.15rem;
+  border-radius: 22px 30px 20px 28px;
+  border: 4px solid #eb7a61;
+  outline: 3px dashed rgba(235, 122, 97, 0.42);
+  outline-offset: -10px;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 142, 114, 0.08) 0 4px,
+      transparent 4px 12px
+    ),
+    #fffaf4;
+  box-shadow: 0 9px 0 #d98d7b, 0 18px 30px rgba(212, 107, 77, 0.18);
+}
+
+/* ばらけ感・手づくり感のための自然な傾き */
+.tilt-a {
+  transform: rotate(-2.8deg);
+}
+.tilt-b {
+  transform: rotate(2.2deg) translateY(-10px);
+}
+.tilt-c {
+  transform: rotate(-1.5deg) translateY(8px);
+}
+
+.work-object:hover {
+  transform: rotate(0deg) translateY(-4px) scale(1.03);
+}
+
+.work-object:active {
+  transform: rotate(0deg) translateY(3px);
+}
+
+@media (max-width: 720px) {
+  .works-summary {
+    border-radius: 28px;
+  }
+  .tilt-a,
+  .tilt-b,
+  .tilt-c {
+    transform: none;
+  }
+}

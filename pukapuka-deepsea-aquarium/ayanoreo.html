@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>あやのれお公式ウェブサイト｜ぷかぷか深海水族館</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/common.css" />
+    <link rel="stylesheet" href="css/ayanoreo.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="container">
+          <div class="floating-topbar">
+            <a href="index.html" class="site-brand">
+              <svg class="site-brand__mark" viewBox="0 0 36 36" aria-hidden="true">
+                <circle cx="18" cy="18" r="16" fill="#dff6ff" stroke="#53b8e8" stroke-width="2" />
+                <path d="M9 19 A9 9 0 0 1 27 19 Z" fill="#8fd8f7" stroke="#257ea8" stroke-width="1.5" />
+                <circle cx="14" cy="24" r="1.8" fill="#257ea8" />
+                <circle cx="21" cy="26" r="1.4" fill="#257ea8" />
+              </svg>
+              <span>ぷかぷか深海水族館</span>
+            </a>
+            <nav class="site-nav" aria-label="サイト案内">
+              <a href="index.html" class="tactile-btn tactile-btn--cream tactile-btn--sm">入口に戻る</a>
+              <a href="ayanoreo.html" class="tactile-btn tactile-btn--sm is-current-page">あやのれお公式</a>
+              <a href="ayano-utau.html" class="tactile-btn tactile-btn--cream tactile-btn--sm">UTAU音源・絢乃</a>
+              <a href="aquarium.html" class="tactile-btn tactile-btn--cream tactile-btn--sm">本館へ入る</a>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="page-banner">
+          <div class="container">
+            <span class="page-banner__pill">あやのれお公式ウェブサイト</span>
+            <h1 class="page-banner__title">あやのれおの作品展示室</h1>
+            <p class="page-banner__lead">
+              缶バッジやハンコのかたちで並べた、お仕事作品と二次創作のコレクションです。
+            </p>
+          </div>
+        </section>
+
+        <div class="container">
+          <!-- 質問ダイアログ -->
+          <section
+            id="origin-dialog"
+            class="origin-dialog"
+            aria-labelledby="origin-question"
+          >
+            <h2 id="origin-question" class="origin-dialog__question">
+              あなたはどこからあやのれおを知りましたか？
+            </h2>
+            <p class="origin-dialog__hint">
+              ピンときたものをぽちっと押してみてね。そのジャンルの作品たちが、お仕事作品・二次創作の順に並びます。
+            </p>
+
+            <div class="genre-choices" role="radiogroup" aria-label="ジャンル選択">
+              <button type="button" class="genre-object-btn genre-object-btn--illust" data-genre="illust">
+                <svg viewBox="0 0 64 56" aria-hidden="true">
+                  <circle cx="32" cy="28" r="18" fill="#ffffff" stroke="#257ea8" stroke-width="2" />
+                  <path d="M18 35 A15 12 0 0 1 46 35 Z" fill="#8fd8f7" />
+                  <circle cx="41" cy="19" r="3.5" fill="#ff9a7b" />
+                </svg>
+                <span class="genre-object-btn__label">イラスト</span>
+                <span class="placeholder-tag">アイコン（仮）</span>
+              </button>
+
+              <button type="button" class="genre-object-btn genre-object-btn--3d" data-genre="3d">
+                <svg viewBox="0 0 64 56" aria-hidden="true">
+                  <polygon points="32,8 52,19 52,39 32,50 12,39 12,19" fill="#ffffff" stroke="#4966b2" stroke-width="2" />
+                  <line x1="32" y1="8" x2="32" y2="29" stroke="#4966b2" stroke-width="1.6" />
+                  <line x1="52" y1="19" x2="32" y2="29" stroke="#4966b2" stroke-width="1.6" />
+                  <line x1="12" y1="19" x2="32" y2="29" stroke="#4966b2" stroke-width="1.6" />
+                  <line x1="32" y1="29" x2="32" y2="50" stroke="#4966b2" stroke-width="1.6" />
+                </svg>
+                <span class="genre-object-btn__label">3D</span>
+                <span class="placeholder-tag">アイコン（仮）</span>
+              </button>
+
+              <button type="button" class="genre-object-btn genre-object-btn--vocaloid" data-genre="vocaloid">
+                <svg viewBox="0 0 64 56" aria-hidden="true">
+                  <circle cx="32" cy="28" r="19" fill="#ffffff" stroke="#2f967c" stroke-width="2" />
+                  <circle cx="32" cy="28" r="11" fill="none" stroke="#4ec4a7" stroke-width="1.6" stroke-dasharray="3 3" />
+                  <circle cx="32" cy="28" r="4.5" fill="#4ec4a7" />
+                </svg>
+                <span class="genre-object-btn__label">ボカロ曲</span>
+                <span class="placeholder-tag">アイコン（仮）</span>
+              </button>
+
+              <button type="button" class="genre-object-btn genre-object-btn--manga" data-genre="manga">
+                <svg viewBox="0 0 64 56" aria-hidden="true">
+                  <rect x="14" y="10" width="36" height="36" rx="5" fill="#ffffff" stroke="#d46b4d" stroke-width="2" />
+                  <line x1="32" y1="10" x2="32" y2="46" stroke="#d46b4d" stroke-width="1.6" />
+                  <circle cx="23" cy="22" r="4" fill="#ffb9a3" />
+                  <path d="M37 35 Q42 25 46 35" fill="none" stroke="#d46b4d" stroke-width="1.8" />
+                </svg>
+                <span class="genre-object-btn__label">漫画</span>
+                <span class="placeholder-tag">アイコン（仮）</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- 選択ジャンルの作品エリア -->
+          <div id="works-stage" class="works-stage is-hidden" aria-live="polite">
+            <div class="works-summary">
+              <div>
+                <h2 id="works-summary-title" class="works-summary__title">えらんだジャンル</h2>
+                <p id="works-summary-meta" class="works-summary__meta"></p>
+              </div>
+              <a href="index.html" class="tactile-btn tactile-btn--cream tactile-btn--sm">入口を考え直す</a>
+            </div>
+
+            <!-- 1. ワーク（お仕事）セクション -->
+            <section class="works-section" aria-labelledby="work-section-heading">
+              <h3 id="work-section-heading" class="shell-heading">ワーク（お仕事絵）</h3>
+              <div id="work-cards-grid" class="showcase-scatter"></div>
+            </section>
+
+            <!-- 2. 二次創作セクション -->
+            <section class="works-section" aria-labelledby="fanart-section-heading">
+              <h3 id="fanart-section-heading" class="shell-heading">二次創作</h3>
+              <div id="fanart-cards-grid" class="showcase-scatter"></div>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-pill">
+            <span>© ぷかぷか深海水族館｜あやのれお公式ウェブサイト（仮）</span>
+            <div class="footer-links">
+              <a href="index.html" class="tactile-btn tactile-btn--cream tactile-btn--sm">入口に戻る</a>
+              <a href="ayano-utau.html" class="tactile-btn tactile-btn--cream tactile-btn--sm">UTAU音源・絢乃</a>
+              <a href="aquarium.html" class="tactile-btn tactile-btn--cream tactile-btn--sm">本館へ</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/ayanoreo.js"></script>
+  </body>
+</html>

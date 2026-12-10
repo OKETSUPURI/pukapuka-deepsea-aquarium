@@ -1,0 +1,700 @@
+/* ==========================================================================
+   aquarium.html（ぷかぷか深海水族館 本館）専用スタイル — 普通の水族館テイスト
+   - ここだけ案内役「絢乃」の吹き出し（名前タグ＋タイプライター）を表示
+   - 館内マップ（アーチ窓・丸窓・波型・貝殻・しずく型の行き先ボタン）
+   - くらげ・マンボウ・サメの漂う水槽（アーチガラス窓）
+   - 勉強の部屋（デッサン・クロッキー・色の仕組みの物型ツール枠）
+   - 「ただ眺める水槽」
+   ========================================================================== */
+
+/* 案内役・絢乃の吹き出しエリア（本館のみ） */
+.ayano-guide-box {
+  display: grid;
+  grid-template-columns: 136px 1fr;
+  gap: 1.3rem;
+  align-items: end;
+  margin-bottom: 2.5rem;
+}
+
+.guide-portrait {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.guide-porthole {
+  width: 126px;
+  height: 126px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff, #d9f3ff 70%, #a5e2ff);
+  border: 5px solid #ffffff;
+  box-shadow: 0 8px 0 #8ccce9, 0 14px 26px rgba(37, 126, 168, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.guide-porthole svg {
+  width: 90px;
+  height: 90px;
+}
+
+.speech-bubble-wrap {
+  position: relative;
+}
+
+.speaker-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-rounded);
+  font-weight: 700;
+  font-size: 0.96rem;
+  padding: 0.34rem 1.2rem;
+  border-radius: 18px 18px 14px 4px;
+  border: 2.5px solid #ffffff;
+  background: var(--speaker-ayano);
+  color: var(--speaker-ayano-ink);
+  box-shadow: 0 4px 0 rgba(33, 65, 89, 0.15);
+  position: relative;
+  z-index: 2;
+  margin-left: 1.2rem;
+  margin-bottom: -14px;
+}
+
+.speech-bubble {
+  position: relative;
+  padding: 1.85rem 1.75rem 1.35rem;
+  border-radius: 32px 34px 30px 28px;
+  background: #ffffff;
+  border: 3px solid #b5e7ff;
+  box-shadow: 0 10px 0 rgba(126, 203, 240, 0.52), 0 18px 34px rgba(37, 126, 168, 0.18);
+}
+
+.speech-bubble::before {
+  content: "";
+  position: absolute;
+  left: -18px;
+  bottom: 32px;
+  width: 28px;
+  height: 24px;
+  background: #ffffff;
+  border-left: 3px solid #b5e7ff;
+  border-bottom: 3px solid #b5e7ff;
+  border-radius: 0 0 0 22px;
+  transform: rotate(16deg);
+}
+
+.speech-bubble__text {
+  margin: 0;
+  min-height: 3.6em;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--ink-main);
+  line-height: 1.88;
+}
+
+.speech-caret {
+  display: inline-block;
+  width: 8px;
+  height: 1.05em;
+  background: var(--speaker-ayano);
+  border-radius: 3px;
+  margin-left: 3px;
+  vertical-align: -2px;
+  animation: caretBlink 0.75s ease-in-out infinite;
+}
+
+@keyframes caretBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+
+.speech-bubble__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
+/* ==========================================================================
+   館内マップ（物の形をした行き先ボタン＋波線パス）
+   ========================================================================== */
+.map-playground {
+  padding: 2rem clamp(1rem, 3vw, 2.2rem) 2.3rem;
+  border-radius: 44px 48px 40px 46px;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.94), rgba(215, 244, 255, 0.86) 72%);
+  border: 4px solid #ffffff;
+  box-shadow: 0 11px 0 rgba(128, 206, 242, 0.58), 0 18px 38px rgba(37, 126, 168, 0.16);
+  margin-bottom: 3.4rem;
+  scroll-margin-top: 20px;
+}
+
+.map-playground__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-bottom: 0.8rem;
+}
+
+.map-wave-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.map-destinations {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.4rem 1.7rem;
+  padding: 0.6rem 0.25rem;
+}
+
+.dest-btn {
+  border: 3px solid #ffffff;
+  font-family: var(--font-rounded);
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  text-align: center;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+  user-select: none;
+}
+
+.dest-btn__title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(25, 65, 90, 0.26);
+}
+
+.dest-btn__sub {
+  font-size: 0.72rem;
+  opacity: 0.94;
+}
+
+/* 1. くらげの部屋: アーチ窓 */
+.dest-arch {
+  width: 168px;
+  padding: 1.25rem 0.9rem 1.05rem;
+  border-radius: 90px 90px 22px 22px;
+  background: linear-gradient(180deg, #98e0ff 0%, #63c6f2 100%);
+  box-shadow: 0 7px 0 #3194c4, 0 12px 22px rgba(37, 126, 168, 0.22);
+}
+
+.dest-arch:hover {
+  transform: translateY(-2px);
+}
+
+.dest-arch:active,
+.dest-arch.is-active {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 #3194c4, 0 5px 10px rgba(37, 126, 168, 0.2);
+}
+
+/* 2. マンボウの部屋: 丸窓 */
+.dest-porthole {
+  width: 162px;
+  height: 162px;
+  padding: 0.9rem;
+  border-radius: 50%;
+  border-width: 6px;
+  border-color: #fff6e4;
+  background: radial-gradient(circle at 35% 30%, #8be3f8, #4cb2df 78%);
+  box-shadow: 0 7px 0 #2e84ad, 0 12px 22px rgba(37, 126, 168, 0.22);
+}
+
+.dest-porthole:hover {
+  transform: translateY(-2px);
+}
+
+.dest-porthole:active,
+.dest-porthole.is-active {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 #2e84ad, 0 5px 10px rgba(37, 126, 168, 0.2);
+}
+
+/* 3. サメの部屋: 波型 */
+.dest-wave {
+  width: 176px;
+  padding: 1.2rem 0.9rem;
+  border-radius: 38px 18px 42px 18px;
+  background: linear-gradient(155deg, #7be0c7 0%, #4ec4a7 100%);
+  box-shadow: 0 7px 0 #2f967c, 0 12px 22px rgba(47, 150, 124, 0.22);
+  transform: rotate(-1.5deg);
+}
+
+.dest-wave:hover {
+  transform: rotate(-1.5deg) translateY(-2px);
+}
+
+.dest-wave:active,
+.dest-wave.is-active {
+  transform: rotate(-1.5deg) translateY(5px);
+  box-shadow: 0 2px 0 #2f967c, 0 5px 10px rgba(47, 150, 124, 0.2);
+}
+
+/* 4. 勉強の部屋: 貝殻型 */
+.dest-shell {
+  width: 176px;
+  padding: 1.25rem 0.9rem 1.05rem;
+  border-radius: 56% 56% 34% 34% / 64% 64% 28% 28%;
+  background: linear-gradient(175deg, #ffb9a3 0%, #ff8f70 100%);
+  box-shadow: 0 7px 0 #cc6347, 0 12px 22px rgba(204, 99, 71, 0.22);
+  transform: rotate(1.5deg);
+}
+
+.dest-shell:hover {
+  transform: rotate(1.5deg) translateY(-2px);
+}
+
+.dest-shell:active,
+.dest-shell.is-active {
+  transform: rotate(1.5deg) translateY(5px);
+  box-shadow: 0 2px 0 #cc6347, 0 5px 10px rgba(204, 99, 71, 0.2);
+}
+
+/* 5. ただ眺める水槽: 水滴・丸み枠 */
+.dest-gaze {
+  width: 168px;
+  padding: 1.15rem 0.9rem;
+  border-radius: 50% 50% 42% 42% / 58% 58% 36% 36%;
+  background: linear-gradient(175deg, #9fb9ff 0%, #6f8fe0 100%);
+  box-shadow: 0 7px 0 #4a66b2, 0 12px 22px rgba(74, 102, 178, 0.22);
+}
+
+.dest-gaze:hover {
+  transform: translateY(-2px);
+}
+
+.dest-gaze:active,
+.dest-gaze.is-active {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 #4a66b2, 0 5px 10px rgba(74, 102, 178, 0.2);
+}
+
+/* ==========================================================================
+   展示室セクション（アーチ水槽・丸窓水槽・勉強の部屋・ただ眺める水槽）
+   ========================================================================== */
+.rooms-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 3.8rem;
+}
+
+.room-block {
+  scroll-margin-top: 24px;
+}
+
+.room-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  margin-bottom: 1.1rem;
+}
+
+.room-tank-arch {
+  padding: 1.4rem 1.4rem 1.8rem;
+  border-radius: 170px 170px 36px 36px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(223, 246, 255, 0.78));
+  border: 5px solid #ffffff;
+  box-shadow: 0 12px 0 #8ccce9, 0 20px 40px rgba(37, 126, 168, 0.18);
+}
+
+.room-tank-glass {
+  position: relative;
+  min-height: 270px;
+  border-radius: 150px 150px 24px 24px;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, 0.92);
+  background:
+    radial-gradient(ellipse 80% 42% at 50% 0%, rgba(255, 255, 255, 0.75), transparent 70%),
+    linear-gradient(180deg, #b5ecff 0%, #7ad3f7 52%, #4fb0de 100%);
+  padding: 1.5rem 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.room-tank-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 18%,
+    rgba(255, 255, 255, 0.28) 26%,
+    rgba(255, 255, 255, 0.06) 36%,
+    transparent 45%
+  );
+}
+
+.creature-float {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.creature-svg {
+  width: 150px;
+  height: 126px;
+}
+
+.anim-jelly-1 {
+  animation: jellyFloat 6.5s ease-in-out infinite;
+}
+.anim-jelly-2 {
+  animation: jellyFloat 8s ease-in-out infinite -2.5s;
+}
+.anim-jelly-3 {
+  animation: jellyFloat 7.2s ease-in-out infinite -4.5s;
+}
+
+@keyframes jellyFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 8px, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(0, -15px, 0) rotate(2deg);
+  }
+}
+
+.anim-sunfish-1 {
+  animation: sunfishDrift 9.5s ease-in-out infinite;
+}
+.anim-sunfish-2 {
+  animation: sunfishDrift 11s ease-in-out infinite -3.5s;
+}
+.anim-sunfish-3 {
+  animation: sunfishDrift 8.6s ease-in-out infinite -6s;
+}
+
+@keyframes sunfishDrift {
+  0%,
+  100% {
+    transform: translate3d(-8px, 6px, 0) rotate(-3deg);
+  }
+  50% {
+    transform: translate3d(10px, -10px, 0) rotate(3deg);
+  }
+}
+
+.anim-shark-1 {
+  animation: sharkGlide 7.5s ease-in-out infinite;
+}
+.anim-shark-2 {
+  animation: sharkGlide 8.8s ease-in-out infinite -2.8s;
+}
+.anim-shark-3 {
+  animation: sharkGlide 6.8s ease-in-out infinite -5s;
+}
+
+@keyframes sharkGlide {
+  0%,
+  100% {
+    transform: translate3d(-14px, 4px, 0);
+  }
+  50% {
+    transform: translate3d(14px, -7px, 0);
+  }
+}
+
+/* ==========================================================================
+   勉強の部屋（デッサン・クロッキー・色の仕組み：物の形のツール枠）
+   ========================================================================== */
+.study-scatter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem 2.2rem;
+  padding: 1rem 0.5rem;
+}
+
+.study-object {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.55rem;
+  padding: 1.5rem 1.35rem;
+  border: 5px solid #ffffff;
+}
+
+/* デッサン: 丸い画板・缶バッジ型 */
+.study-object--dessin {
+  width: 270px;
+  height: 270px;
+  border-radius: 50%;
+  background:
+    radial-gradient(#bfeaff 1.4px, transparent 1.4px) 0 0 / 16px 16px,
+    #fffef9;
+  box-shadow: 0 9px 0 #8ccce9, 0 18px 32px rgba(37, 126, 168, 0.18);
+  transform: rotate(-2deg);
+}
+
+/* クロッキー: ストップウォッチ／丸窓型 */
+.study-object--croquis {
+  width: 278px;
+  min-height: 256px;
+  border-radius: 48% 48% 36% 36% / 44% 44% 48% 48%;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 154, 123, 0.08) 0 5px,
+      transparent 5px 15px
+    ),
+    #fffaf6;
+  box-shadow: 0 9px 0 #e59c87, 0 18px 32px rgba(212, 107, 77, 0.16);
+  transform: rotate(2deg) translateY(-8px);
+}
+
+/* 色の仕組み: パレット／貝殻型 */
+.study-object--color {
+  width: 280px;
+  min-height: 256px;
+  border-radius: 54% 46% 38% 42% / 48% 52% 40% 44%;
+  background:
+    repeating-radial-gradient(
+      circle at 50% 50%,
+      rgba(98, 209, 178, 0.11) 0 3px,
+      transparent 3px 14px
+    ),
+    #f9fffd;
+  box-shadow: 0 9px 0 #7ec9b4, 0 18px 32px rgba(55, 157, 129, 0.16);
+  transform: rotate(-1.4deg) translateY(6px);
+}
+
+.study-object svg {
+  width: 96px;
+  height: 70px;
+}
+
+.study-object__title {
+  margin: 0;
+  font-family: var(--font-rounded);
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+.study-object__desc {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  max-width: 205px;
+  line-height: 1.55;
+}
+
+/* ==========================================================================
+   「ただ眺める水槽」の場面
+   ========================================================================== */
+.gaze-tank-frame {
+  padding: 1.5rem 1.5rem 1.9rem;
+  border-radius: 190px 190px 38px 38px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(223, 246, 255, 0.78));
+  border: 6px solid #ffffff;
+  box-shadow: 0 14px 0 #8ccce9, 0 22px 44px rgba(37, 126, 168, 0.22);
+}
+
+.gaze-tank-glass {
+  position: relative;
+  height: 360px;
+  border-radius: 170px 170px 24px 24px;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, 0.92);
+  background:
+    radial-gradient(ellipse 80% 42% at 50% 0%, rgba(255, 255, 255, 0.78), transparent 70%),
+    linear-gradient(180deg, #b5ecff 0%, #7ad3f7 52%, #4fb0de 100%);
+}
+
+.gaze-tank-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 18%,
+    rgba(255, 255, 255, 0.28) 26%,
+    rgba(255, 255, 255, 0.06) 36%,
+    transparent 45%
+  );
+}
+
+.tank-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.tank-jelly {
+  animation: tankJellyBob 6.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.tank-jelly--2 {
+  animation-duration: 8.2s;
+  animation-delay: -2.4s;
+}
+
+.tank-sunfish {
+  animation: tankSunfishGlide 11s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.tank-fish-group {
+  animation: tankFishFloat 9.5s ease-in-out infinite alternate;
+}
+
+.tank-weed {
+  animation: tankWeedSway 5.5s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: bottom center;
+}
+
+@keyframes tankJellyBob {
+  0%,
+  100% {
+    transform: translateY(10px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-16px) rotate(2.5deg);
+  }
+}
+
+@keyframes tankSunfishGlide {
+  0%,
+  100% {
+    transform: translate(-18px, 6px) rotate(-2deg);
+  }
+  50% {
+    transform: translate(22px, -10px) rotate(2deg);
+  }
+}
+
+@keyframes tankFishFloat {
+  0% {
+    transform: translate(-12px, 4px);
+  }
+  100% {
+    transform: translate(18px, -8px);
+  }
+}
+
+@keyframes tankWeedSway {
+  0% {
+    transform: skewX(-4deg);
+  }
+  100% {
+    transform: skewX(5deg);
+  }
+}
+
+.extra-bubble {
+  position: absolute;
+  bottom: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  background: radial-gradient(circle at 30% 30%, #ffffff, rgba(255, 255, 255, 0.2));
+  pointer-events: none;
+  animation: extraBubbleRise 3.2s ease-out forwards;
+}
+
+@keyframes extraBubbleRise {
+  0% {
+    transform: translateY(0) scale(0.7);
+    opacity: 0.92;
+  }
+  100% {
+    transform: translateY(-340px) scale(1.18);
+    opacity: 0;
+  }
+}
+
+.gaze-tank-footer {
+  margin-top: 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 0.4rem;
+}
+
+.gaze-tank-caption {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-jelly-1,
+  .anim-jelly-2,
+  .anim-jelly-3,
+  .anim-sunfish-1,
+  .anim-sunfish-2,
+  .anim-sunfish-3,
+  .anim-shark-1,
+  .anim-shark-2,
+  .anim-shark-3,
+  .tank-jelly,
+  .tank-sunfish,
+  .tank-fish-group,
+  .tank-weed {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .ayano-guide-box {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .speech-bubble::before {
+    display: none;
+  }
+  .study-object--dessin,
+  .study-object--croquis,
+  .study-object--color {
+    transform: none;
+  }
+  .gaze-tank-frame,
+  .room-tank-arch {
+    border-radius: 100px 100px 28px 28px;
+  }
+  .gaze-tank-glass,
+  .room-tank-glass {
+    border-radius: 90px 90px 20px 20px;
+  }
+  .gaze-tank-glass {
+    height: 300px;
+  }
+}
