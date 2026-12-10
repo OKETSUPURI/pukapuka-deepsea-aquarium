@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>漫画の部屋 | あやのれお美術館 | ぷかぷか深海水族館</title>
+  <meta name="description" content="あやのれお美術館1階・漫画の部屋。本屋さんの棚に並んだ漫画本をタップすると、サンプルページが読めます。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/manga.css" />
+</head>
+<body class="manga-room-page">
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-brand" href="index.html">ぷかぷか深海水族館</a>
+      <nav class="site-nav" aria-label="サイト内ナビゲーション">
+        <a class="site-nav__link" href="index.html">入口に戻る</a>
+        <a class="site-nav__link is-current-page" href="ayanoreo.html">1階 美術館</a>
+        <a class="site-nav__link" href="ayano-utau.html">UTAU音源・絢乃</a>
+        <a class="site-nav__link" href="aquarium.html">本館へ入る</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="room-page-main">
+    <div class="room-page-inner">
+      <a href="ayanoreo.html" class="back-map-btn">← 美術館マップへ戻る</a>
+
+      <section class="room-banner" aria-labelledby="manga-room-title">
+        <p class="room-banner__kicker"><span class="room-pill">ROOM 03 / MANGA</span></p>
+        <h1 id="manga-room-title" class="room-banner__title">漫画の部屋</h1>
+        <p class="room-banner__lead">本屋さんの棚に、描き下ろしの漫画本が並んでいます。表紙が見える形で並んだ本をタップすると、本が開いてサンプルページが読めます。</p>
+        <p class="room-scroll-hint">📖 本をタップすると、サンプルページが読めます</p>
+      </section>
+
+      <section class="manga-shelf-section" aria-label="漫画の本棚">
+        <div class="manga-shelf">
+          <button type="button" class="manga-book" data-book="work-manga" aria-label="お仕事漫画（仮）を開く">
+            <span class="manga-book__cover">
+              <svg viewBox="0 0 200 280" role="img" aria-label="お仕事漫画（仮）の表紙（仮図形）">
+                <rect width="200" height="280" fill="#ff9a7b" />
+                <rect x="14" y="14" width="172" height="252" fill="none" stroke="#fff3e0" stroke-width="3" />
+                <circle cx="100" cy="105" r="46" fill="#fff3e0" />
+                <circle cx="86" cy="100" r="8" fill="#d46b4d" />
+                <circle cx="116" cy="100" r="8" fill="#d46b4d" />
+                <path d="M84 122 Q100 136 116 122" fill="none" stroke="#d46b4d" stroke-width="5" stroke-linecap="round" />
+                <text x="100" y="200" text-anchor="middle" font-size="20" font-weight="bold" fill="#ffffff">お仕事漫画</text>
+                <text x="100" y="228" text-anchor="middle" font-size="14" fill="#fff3e0">（仮）</text>
+              </svg>
+            </span>
+            <span class="manga-book__title">お仕事漫画（仮）</span>
+            <span class="manga-book__meta">サンプル 2見開き</span>
+          </button>
+
+          <button type="button" class="manga-book" data-book="deepsea-daily" aria-label="深海デイリー（仮）を開く">
+            <span class="manga-book__cover">
+              <svg viewBox="0 0 200 280" role="img" aria-label="深海デイリー（仮）の表紙（仮図形）">
+                <rect width="200" height="280" fill="#5aa9e6" />
+                <rect x="14" y="14" width="172" height="252" fill="none" stroke="#eaf6ff" stroke-width="3" />
+                <path d="M30 120 Q55 95 80 120 T130 120 T180 120" fill="none" stroke="#eaf6ff" stroke-width="6" stroke-linecap="round" />
+                <path d="M30 150 Q55 125 80 150 T130 150 T180 150" fill="none" stroke="#bfe3ff" stroke-width="6" stroke-linecap="round" />
+                <circle cx="100" cy="80" r="18" fill="#eaf6ff" />
+                <text x="100" y="205" text-anchor="middle" font-size="20" font-weight="bold" fill="#ffffff">深海デイリー</text>
+                <text x="100" y="233" text-anchor="middle" font-size="14" fill="#eaf6ff">（仮）</text>
+              </svg>
+            </span>
+            <span class="manga-book__title">深海デイリー（仮）</span>
+            <span class="manga-book__meta">サンプル 2見開き</span>
+          </button>
+
+          <button type="button" class="manga-book" data-book="jellyfish-note" aria-label="くらげの観察記録（仮）を開く">
+            <span class="manga-book__cover">
+              <svg viewBox="0 0 200 280" role="img" aria-label="くらげの観察記録（仮）の表紙（仮図形）">
+                <rect width="200" height="280" fill="#9fe6d4" />
+                <rect x="14" y="14" width="172" height="252" fill="none" stroke="#eafff8" stroke-width="3" />
+                <path d="M60 110 A40 40 0 0 1 140 110 Z" fill="#eafff8" />
+                <path d="M75 112 Q70 150 78 175" fill="none" stroke="#eafff8" stroke-width="5" stroke-linecap="round" />
+                <path d="M100 112 Q100 150 96 178" fill="none" stroke="#eafff8" stroke-width="5" stroke-linecap="round" />
+                <path d="M125 112 Q130 150 122 175" fill="none" stroke="#eafff8" stroke-width="5" stroke-linecap="round" />
+                <text x="100" y="205" text-anchor="middle" font-size="19" font-weight="bold" fill="#1f6f5c">くらげの観察記録</text>
+                <text x="100" y="233" text-anchor="middle" font-size="14" fill="#1f6f5c">（仮）</text>
+              </svg>
+            </span>
+            <span class="manga-book__title">くらげの観察記録（仮）</span>
+            <span class="manga-book__meta">サンプル 2見開き</span>
+          </button>
+
+          <button type="button" class="manga-book" data-book="picture-diary" aria-label="絵日記ノート（仮）を開く">
+            <span class="manga-book__cover">
+              <svg viewBox="0 0 200 280" role="img" aria-label="絵日記ノート（仮）の表紙（仮図形）">
+                <rect width="200" height="280" fill="#e8d3ae" />
+                <rect x="14" y="14" width="172" height="252" fill="none" stroke="#8b6943" stroke-width="3" />
+                <rect x="45" y="70" width="110" height="70" rx="6" fill="#fffdf5" stroke="#8b6943" stroke-width="3" />
+                <circle cx="80" cy="98" r="12" fill="#ffb3a0" />
+                <path d="M62 128 L138 128" stroke="#8b6943" stroke-width="3" stroke-linecap="round" />
+                <text x="100" y="185" text-anchor="middle" font-size="20" font-weight="bold" fill="#5c4527">絵日記ノート</text>
+                <text x="100" y="213" text-anchor="middle" font-size="14" fill="#5c4527">（仮）</text>
+              </svg>
+            </span>
+            <span class="manga-book__title">絵日記ノート（仮）</span>
+            <span class="manga-book__meta">サンプル 2見開き</span>
+          </button>
+        </div>
+        <p class="manga-shelf__note">※ 表紙とサンプルページは仮の図形とテキストです。本の内容は今後追加します。</p>
+      </section>
+
+      <div class="room-back-large">
+        <a href="ayanoreo.html" class="back-map-btn back-map-btn--large">1階 美術館マップへ戻る</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- 漫画モーダル：本を開いてサンプルページを読む -->
+  <div id="manga-book-modal" class="world-modal" role="dialog" aria-modal="true" aria-labelledby="manga-modal-title" hidden>
+    <div class="world-modal__backdrop" data-manga-close></div>
+    <div class="world-modal__panel manga-modal-panel">
+      <button type="button" class="world-modal__close" data-manga-close aria-label="閉じる">×</button>
+      <h2 id="manga-modal-title" class="manga-modal__title">お仕事漫画（仮）</h2>
+      <p class="manga-modal__meta">サンプルページ</p>
+      <div id="manga-spread" class="manga-spread"></div>
+      <div class="manga-modal__controls">
+        <button type="button" id="manga-prev" class="manga-modal__nav">← 前の見開き</button>
+        <p id="manga-indicator" class="manga-modal__indicator">1 / 2 見開き</p>
+        <button type="button" id="manga-next" class="manga-modal__nav">次の見開き →</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p class="site-footer__text">© ぷかぷか深海水族館 / あやのれお美術館（仮）</p>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/manga.js"></script>
+</body>
+</html>
