@@ -1,0 +1,182 @@
+/* ============================================================
+   イラストの部屋（illust.html）
+   暗い壁に額縁入りの絵とスポットライト。縦スクロールに連動して
+   絵が横へ流れる展示回廊。順序はワーク（お仕事絵）→二次創作。
+   ============================================================ */
+
+/* ---------- 美術館マップへ戻るボタン ---------- */
+.back-map-btn {
+  display: inline-block;
+  margin: 18px 0 4px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #257ea8;
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(37, 126, 168, 0.35);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.back-map-btn:hover {
+  background: #1b6a8f;
+  transform: translateY(-1px);
+}
+
+.back-map-btn--large {
+  display: block;
+  width: fit-content;
+  margin: 28px auto 40px;
+  padding: 14px 26px;
+  font-size: 16px;
+}
+
+/* ---------- 部屋ピルとスクロール案内 ---------- */
+.room-pill {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #1c2738;
+  color: #ffd9a0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.room-scroll-hint {
+  margin: 10px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #257ea8;
+}
+
+/* ---------- スクロール連動の横移動ギャラリー ---------- */
+.gallery-scroll-section {
+  position: relative;
+  height: 340vh;
+  margin-top: 8px;
+}
+
+.gallery-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 0%, rgba(255, 240, 200, 0.14), transparent 60%),
+    linear-gradient(180deg, #141a26 0%, #1c2738 55%, #10151f 100%);
+}
+
+.gallery-track {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  width: max-content;
+  padding: 0 8vw;
+  will-change: transform;
+}
+
+.gallery-group-label {
+  flex: 0 0 auto;
+  align-self: center;
+  writing-mode: vertical-rl;
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 0.28em;
+  color: #ffd9a0;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- 額縁入りの絵 ---------- */
+.gallery-frame {
+  position: relative;
+  flex: 0 0 auto;
+  width: 300px;
+  margin: 0;
+  padding: 18px 18px 14px;
+  border-radius: 6px;
+  background: #f9efd9;
+  border: 10px solid #5a3e22;
+  outline: 2px solid #9e7a52;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+
+.gallery-frame__spot {
+  position: absolute;
+  left: 50%;
+  top: -46vh;
+  width: 220px;
+  height: 46vh;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, rgba(255, 244, 200, 0.55), rgba(255, 244, 200, 0.05));
+  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+
+.gallery-frame__inner {
+  display: block;
+  background: #fff;
+  border: 1px solid #c3c8cf;
+}
+
+.gallery-frame__inner svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gallery-frame figcaption {
+  padding-top: 10px;
+  color: #2b2f36;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.gallery-frame figcaption strong {
+  display: block;
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.gallery-frame figcaption span {
+  display: inline-block;
+  margin: 2px 0 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #257ea8;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.gallery-frame figcaption em {
+  display: block;
+  font-style: normal;
+  color: #3a4048;
+}
+
+/* ---------- レスポンシブ ---------- */
+@media (max-width: 860px) {
+  .gallery-scroll-section {
+    height: 300vh;
+  }
+
+  .gallery-track {
+    gap: 28px;
+    padding: 0 6vw;
+  }
+
+  .gallery-frame {
+    width: 240px;
+  }
+
+  .gallery-group-label {
+    font-size: 18px;
+  }
+}
