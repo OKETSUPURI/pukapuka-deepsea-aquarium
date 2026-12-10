@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>映画館 | あやのれお美術館 | ぷかぷか深海水族館</title>
+  <meta name="description" content="あやのれお美術館1階・映画館。大きな白いスクリーンとサムネイル。サムネを押すとカチンコが鳴って上映が始まります。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/cinema.css" />
+</head>
+<body class="cinema-room-page">
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-brand" href="index.html">ぷかぷか深海水族館</a>
+      <nav class="site-nav" aria-label="サイト内ナビゲーション">
+        <a class="site-nav__link" href="index.html">入口に戻る</a>
+        <a class="site-nav__link is-current-page" href="ayanoreo.html">1階 美術館</a>
+        <a class="site-nav__link" href="ayano-utau.html">UTAU音源・絢乃</a>
+        <a class="site-nav__link" href="aquarium.html">本館へ入る</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="room-page-main">
+    <div class="room-page-inner">
+      <a href="ayanoreo.html" class="back-map-btn">← 美術館マップへ戻る</a>
+
+      <section class="room-banner" aria-labelledby="cinema-room-title">
+        <p class="room-banner__kicker"><span class="room-pill">ROOM 05 / CINEMA</span></p>
+        <h1 id="cinema-room-title" class="room-banner__title">映画館</h1>
+        <p class="room-banner__lead">大きな白いスクリーンと、下に並ぶサムネイル。サムネを押すとカチンコが下から出てきて「カン！」と鳴り、上映が始まります。</p>
+        <p class="room-scroll-hint">🎬 サムネを押すと、カチンコのあと上映が始まります</p>
+      </section>
+
+      <section class="theater" aria-label="映画館のスクリーンと座席">
+        <div class="theater-screen" id="theater-screen">
+          <div class="theater-screen__idle" id="theater-screen-idle">
+            <p class="theater-screen__idle-text">上映をお楽しみに</p>
+            <p class="theater-screen__idle-sub">下のサムネイルから作品を選んでください</p>
+          </div>
+          <div class="theater-screen__player" id="theater-screen-player" hidden>
+            <p class="theater-screen__now">🎬 上映中（仮）</p>
+            <h2 class="theater-screen__title" id="theater-screen-title">お仕事紹介動画（仮）</h2>
+            <p class="theater-screen__desc">再生エリアのプレースホルダーです。実際の動画・楽曲は外部サイトでご覧ください。</p>
+            <a class="theater-screen__watch" id="theater-screen-watch" href="https://www.youtube.com/" target="_blank" rel="noopener">YouTubeで観る（仮リンク） →</a>
+          </div>
+        </div>
+
+        <div class="theater-thumbs" role="group" aria-label="上映する作品を選ぶ">
+          <button type="button" class="theater-thumb" data-media-title="お仕事紹介動画（仮）" data-media-site="YouTube" data-media-url="https://www.youtube.com/" data-media-type="映像" data-media-duration="2:15">
+            <span class="theater-thumb__img">
+              <svg viewBox="0 0 320 180" role="img" aria-label="お仕事紹介動画（仮）のサムネイル（仮図形）">
+                <rect width="320" height="180" fill="#5aa9e6" />
+                <circle cx="160" cy="90" r="34" fill="rgba(255,255,255,0.9)" />
+                <polygon points="150,74 150,106 178,90" fill="#1f6f8b" />
+              </svg>
+            </span>
+            <span class="theater-thumb__title">お仕事紹介動画（仮）</span>
+            <span class="theater-thumb__meta">映像 2:15</span>
+          </button>
+          <button type="button" class="theater-thumb" data-media-title="深海BGMセレクション（仮）" data-media-site="ニコニコ動画" data-media-url="https://www.nicovideo.jp/" data-media-type="音楽" data-media-duration="3:40">
+            <span class="theater-thumb__img">
+              <svg viewBox="0 0 320 180" role="img" aria-label="深海BGMセレクション（仮）のサムネイル（仮図形）">
+                <rect width="320" height="180" fill="#9fe6d4" />
+                <text x="160" y="115" text-anchor="middle" font-size="64" fill="#ffffff">♪</text>
+              </svg>
+            </span>
+            <span class="theater-thumb__title">深海BGMセレクション（仮）</span>
+            <span class="theater-thumb__meta">音楽 3:40</span>
+          </button>
+          <button type="button" class="theater-thumb" data-media-title="深海の生きもの図鑑（仮）" data-media-site="YouTube" data-media-url="https://www.youtube.com/" data-media-type="映像" data-media-duration="1:30">
+            <span class="theater-thumb__img">
+              <svg viewBox="0 0 320 180" role="img" aria-label="深海の生きもの図鑑（仮）のサムネイル（仮図形）">
+                <rect width="320" height="180" fill="#2ec4b6" />
+                <ellipse cx="150" cy="90" rx="52" ry="30" fill="#ffe9c9" />
+                <polygon points="198,90 232,68 232,112" fill="#ffe9c9" />
+                <circle cx="132" cy="84" r="6" fill="#0b3d5c" />
+              </svg>
+            </span>
+            <span class="theater-thumb__title">深海の生きもの図鑑（仮）</span>
+            <span class="theater-thumb__meta">映像 1:30</span>
+          </button>
+          <button type="button" class="theater-thumb" data-media-title="波の音アンビエント（仮）" data-media-site="ニコニコ動画" data-media-url="https://www.nicovideo.jp/" data-media-type="音楽" data-media-duration="5:20">
+            <span class="theater-thumb__img">
+              <svg viewBox="0 0 320 180" role="img" aria-label="波の音アンビエント（仮）のサムネイル（仮図形）">
+                <rect width="320" height="180" fill="#7c6ff0" />
+                <path d="M20 90 Q60 60 100 90 T180 90 T300 90" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
+                <path d="M20 120 Q60 90 100 120 T180 120 T300 120" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="5" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="theater-thumb__title">波の音アンビエント（仮）</span>
+            <span class="theater-thumb__meta">音楽 5:20</span>
+          </button>
+        </div>
+
+        <div class="theater-seats" id="theater-seats" aria-hidden="true"></div>
+      </section>
+
+      <section class="movie-link-section" aria-label="曲・映像の一覧へのリンク">
+        <a class="movie-link-card" href="movie.html">
+          <span class="movie-link-card__arrow" aria-hidden="true">←</span>
+          <span class="movie-link-card__text">
+            <span class="movie-link-card__title">曲・映像の一覧へ戻る</span>
+            <span class="movie-link-card__desc">サムネイル一覧から、YouTubeやニコニコ動画へ移動できます。</span>
+          </span>
+        </a>
+      </section>
+
+      <div class="room-back-large">
+        <a href="ayanoreo.html" class="back-map-btn back-map-btn--large">1階 美術館マップへ戻る</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- カチンコ演出レイヤー -->
+  <div id="clapper-overlay" class="clapper-overlay" hidden>
+    <div id="clapperboard" class="clapperboard">
+      <div class="clapperboard__stick"></div>
+      <div class="clapperboard__body">
+        <p class="clapperboard__title">ぷかぷか深海水族館</p>
+        <p class="clapperboard__scene" id="clapper-scene">お仕事紹介動画（仮）</p>
+      </div>
+    </div>
+    <p class="clapper-bang-badge" id="clapper-bang" hidden>カン！</p>
+  </div>
+
+  <footer class="site-footer">
+    <p class="site-footer__text">© ぷかぷか深海水族館 / あやのれお美術館（仮）</p>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/cinema.js"></script>
+</body>
+</html>
