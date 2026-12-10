@@ -1,0 +1,355 @@
+/* ============================================================
+   映画館（cinema.html）
+   大きな白いスクリーンと下に横一列のサムネイル。
+   サムネを押すとカチンコが下から出てきて「カン！」と鳴り、
+   スクリーンで再生エリアが開く。
+   ============================================================ */
+
+.cinema-room-page {
+  background: #171310;
+  color: #f5ead9;
+}
+
+/* ---- 美術館マップへ戻るボタン（各部屋共通） ---- */
+.back-map-btn {
+  display: inline-block;
+  margin: 1.2rem 0 0.6rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1f6f5c;
+  border: 2px solid #1f6f5c;
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 2px 0 rgba(31, 111, 92, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.back-map-btn:hover,
+.back-map-btn:focus-visible {
+  transform: translateY(-2px);
+  background: #eafff8;
+  box-shadow: 0 4px 0 rgba(31, 111, 92, 0.25);
+}
+.back-map-btn--large {
+  font-size: 1.05rem;
+  padding: 0.8rem 1.6rem;
+}
+
+.room-back-large {
+  text-align: center;
+  margin: 2.5rem 0 1rem;
+}
+
+/* ---- 部屋バナー ---- */
+.room-banner {
+  text-align: center;
+  padding: 1rem 0 0.5rem;
+}
+.room-banner__kicker {
+  margin: 0 0 0.6rem;
+}
+.room-pill {
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  background: #ffe9c9;
+  color: #171310;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+.room-banner__title {
+  margin: 0 0 0.6rem;
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-size: 2.1rem;
+  font-weight: 900;
+  color: #ffffff;
+}
+.room-banner__lead {
+  max-width: 640px;
+  margin: 0 auto;
+  line-height: 1.8;
+  color: #d9c8ae;
+}
+.room-scroll-hint {
+  margin: 1rem 0 0;
+  font-weight: 700;
+  color: #ffd98a;
+}
+
+/* ---- スクリーン ---- */
+.theater {
+  margin-top: 1.4rem;
+}
+.theater-screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(180deg, #ffffff 0%, #f2ede2 100%);
+  color: #171310;
+  border: 10px solid #3a2f28;
+  border-radius: 8px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 0 60px rgba(58, 47, 40, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+  overflow: hidden;
+}
+.theater-screen__idle-text {
+  margin: 0;
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+.theater-screen__idle-sub {
+  margin: 0.5rem 0 0;
+  color: #6b5a48;
+}
+.theater-screen__player[hidden] {
+  display: none;
+}
+.theater-screen__now {
+  margin: 0;
+  font-weight: 700;
+  color: #b3261e;
+  letter-spacing: 0.1em;
+}
+.theater-screen__title {
+  margin: 0.5rem 0 0.4rem;
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+}
+.theater-screen__desc {
+  margin: 0 auto;
+  max-width: 480px;
+  line-height: 1.7;
+  color: #5c4a3d;
+  font-size: 0.92rem;
+}
+.theater-screen__watch {
+  display: inline-block;
+  margin-top: 0.9rem;
+  padding: 0.6rem 1.3rem;
+  border-radius: 999px;
+  background: #b3261e;
+  color: #ffffff;
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease;
+}
+.theater-screen__watch:hover,
+.theater-screen__watch:focus-visible {
+  transform: translateY(-2px);
+}
+
+/* ---- サムネイル（横一列） ---- */
+.theater-thumbs {
+  display: flex;
+  gap: 0.9rem;
+  margin-top: 1.2rem;
+  overflow-x: auto;
+  padding-bottom: 0.4rem;
+}
+.theater-thumb {
+  flex: 1 0 180px;
+  padding: 0;
+  border: 3px solid transparent;
+  border-radius: 10px;
+  background: #241c16;
+  color: #f5ead9;
+  cursor: pointer;
+  text-align: left;
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  overflow: hidden;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.theater-thumb:hover,
+.theater-thumb:focus-visible {
+  transform: translateY(-4px);
+  border-color: #ffd98a;
+}
+.theater-thumb.is-selected {
+  border-color: #ffd98a;
+  box-shadow: 0 0 0 2px rgba(255, 217, 138, 0.5);
+}
+.theater-thumb__img {
+  display: block;
+  aspect-ratio: 16 / 9;
+}
+.theater-thumb__img svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.theater-thumb__title {
+  display: block;
+  padding: 0.55rem 0.7rem 0.1rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+.theater-thumb__meta {
+  display: block;
+  padding: 0 0.7rem 0.65rem;
+  font-size: 0.8rem;
+  color: #c9b18a;
+}
+
+/* ---- 座席（仮図形・装飾） ---- */
+.theater-seats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: 1.4rem;
+}
+.theater-seat {
+  width: 30px;
+  height: 22px;
+  border-radius: 6px 6px 3px 3px;
+  background: #7a2e2e;
+  border: 2px solid #4a1c1c;
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* ---- 曲・映像の一覧へのリンク ---- */
+.movie-link-section {
+  margin-top: 1.8rem;
+}
+.movie-link-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  border-radius: 16px;
+  background: #0b1e33;
+  color: #eaf6ff;
+  text-decoration: none;
+  border: 2px solid #8fd8f7;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.movie-link-card:hover,
+.movie-link-card:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
+}
+.movie-link-card:focus-visible {
+  outline: 3px solid #ffe9c9;
+  outline-offset: 3px;
+}
+.movie-link-card__arrow {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.movie-link-card__text {
+  flex: 1;
+}
+.movie-link-card__title {
+  display: block;
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+.movie-link-card__desc {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.9rem;
+  color: #cfe6f5;
+  line-height: 1.6;
+}
+
+/* ---- カチンコ演出レイヤー ---- */
+.clapper-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 12vh;
+  background: rgba(10, 8, 6, 0.55);
+}
+.clapper-overlay[hidden] {
+  display: none !important;
+}
+.clapperboard {
+  width: min(420px, 86vw);
+  background: #ffffff;
+  color: #171310;
+  border-radius: 8px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  transform: translateY(120%);
+  transition: transform 0.45s ease;
+}
+.clapper-overlay.is-playing .clapperboard {
+  transform: translateY(0);
+}
+.clapperboard__stick {
+  height: 34px;
+  border-radius: 8px 8px 0 0;
+  background: repeating-linear-gradient(-45deg, #171310 0 22px, #ffffff 22px 44px);
+  transform-origin: left bottom;
+  transform: rotate(-14deg);
+  transition: transform 0.12s ease;
+}
+.clapperboard.is-closed .clapperboard__stick {
+  transform: rotate(0deg);
+}
+.clapperboard__body {
+  padding: 1rem 1.2rem 1.2rem;
+  border-top: 3px solid #171310;
+}
+.clapperboard__title {
+  margin: 0;
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+}
+.clapperboard__scene {
+  margin: 0.35rem 0 0;
+  color: #5c4a3d;
+}
+.clapper-bang-badge {
+  position: absolute;
+  top: 22%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1.15);
+  margin: 0;
+  padding: 0.4rem 1.2rem;
+  border-radius: 999px;
+  background: #b3261e;
+  color: #ffffff;
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-size: 2rem;
+  font-weight: 900;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.clapper-bang-badge[hidden] {
+  display: none !important;
+}
+
+/* ---- レスポンシブ ---- */
+@media (max-width: 860px) {
+  .room-banner__title {
+    font-size: 1.7rem;
+  }
+  .theater-screen {
+    border-width: 6px;
+  }
+  .theater-screen__idle-text {
+    font-size: 1.2rem;
+  }
+  .theater-screen__title {
+    font-size: 1.15rem;
+  }
+  .theater-thumb {
+    flex-basis: 160px;
+  }
+}
