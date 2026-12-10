@@ -1,12 +1,11 @@
 /* ==========================================================================
    index.html（入口）専用スクリプト
    - 導入1: 真っ暗画面に「ようこそ やさしい水の居場所へ / ぷかぷか深海水族館は」
-   - 導入2: 数秒後に文字が水の泡になって消える
+   - 導入2: 画面の下から大きな泡が数個ゆっくり上へ昇って過ぎ去る
    - 導入3: 真っ暗背景にキャラクター（仮図形）だけ＋「ようこそぷかぷか深海水族館へ。チケットを拝見します」
-   - チケット選び: 最初から横長チケット3枚を並べ、ホバー／タッチで拡大＋行き先名表示
-   - 選択後: 横長チケットのミシン目ドラッグ／スワイプでもぎり遷移
+   - チケット選び: 上下バー非表示、ホバー拡大なし、クリック／タップで直接選択
+   - 選択後: 横長チケットのミシン目ドラッグ／スワイプでもぎり → 右から大きな魚の大群が左へ流れ去り遷移
    ========================================================================== */
-
 (function () {
   "use strict";
 
@@ -14,7 +13,7 @@
     ayanoreo: {
       eyebrow: "TICKET 01 / 作品展示",
       title: "あやのれお公式ウェブサイト",
-      desc: "イラスト・3D・ボカロ曲・漫画をバッジやハンコのかたちで眺める展示室へ進みます。",
+      desc: "イラスト・3D・漫画・曲と映像を、それぞれの展示空間で眺めるページへ進みます。",
       href: "ayanoreo.html",
       svg: `
         <svg viewBox="0 0 100 80" aria-hidden="true">
@@ -61,37 +60,95 @@
     window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function spawnDissolveBubbles(container) {
+  // 画面の下から大きな泡が数個ゆっくり上へ昇って過ぎ去る演出
+  function spawnPassingBubbles(container) {
     if (!container) return;
     container.innerHTML = "";
-    const count = 24;
+    const specs = [
+      { left: "14%", size: 170, dur: "3.1s", delay: "0s", drift: "18px" },
+      { left: "34%", size: 230, dur: "3.4s", delay: "0.22s", drift: "-22px" },
+      { left: "58%", size: 195, dur: "3.2s", delay: "0.12s", drift: "26px" },
+      { left: "77%", size: 250, dur: "3.5s", delay: "0.35s", drift: "-18px" },
+      { left: "46%", size: 145, dur: "2.9s", delay: "0.48s", drift: "14px" },
+    ];
+
     const frag = document.createDocumentFragment();
-
-    for (let i = 0; i < count; i += 1) {
-      const b = document.createElement("span");
-      b.className = "text-dissolve-bubble";
-      const size = (10 + Math.random() * 22).toFixed(1);
-      b.style.width = `${size}px`;
-      b.style.height = `${size}px`;
-      b.style.left = `${(8 + Math.random() * 84).toFixed(1)}%`;
-      b.style.top = `${(20 + Math.random() * 60).toFixed(1)}%`;
-      b.style.setProperty("--dur", `${(1.0 + Math.random() * 0.7).toFixed(2)}s`);
-      b.style.setProperty("--delay", `${(Math.random() * 0.38).toFixed(2)}s`);
-      b.style.setProperty("--drift", `${((Math.random() - 0.5) * 46).toFixed(1)}px`);
-      frag.appendChild(b);
-    }
-
+    specs.forEach((s) => {
+      const bubble = document.createElement("span");
+      bubble.className = "passing-bubble";
+      bubble.style.left = s.left;
+      bubble.style.width = `${s.size}px`;
+      bubble.style.height = `${s.size}px`;
+      bubble.style.setProperty("--dur", s.dur);
+      bubble.style.setProperty("--delay", s.delay);
+      bubble.style.setProperty("--drift", s.drift);
+      frag.appendChild(bubble);
+    });
     container.appendChild(frag);
   }
 
+  // 右から大きな魚の大群が現れて左へ流れ去り、それに合わせて遷移する演出
+  function playFishSchoolTransition(targetHref) {
+    const layer = document.getElementById("fish-school-transition");
+    if (!layer || prefersReducedMotion) {
+      window.location.href = targetHref;
+      return;
+    }
+
+    layer.innerHTML = "";
+    layer.classList.add("is-active");
+
+    const curtain = document.createElement("div");
+    curtain.className = "fish-school-curtain";
+    layer.appendChild(curtain);
+
+    const fishSpecs = [
+      { top: "6%", width: 280, dur: "1.35s", delay: "0.02s", color: "#8fd8f7", accent: "#257ea8", wave: "-14px" },
+      { top: "18%", width: 340, dur: "1.45s", delay: "0.08s", color: "#ffffff", accent: "#53b8e8", wave: "12px" },
+      { top: "30%", width: 250, dur: "1.30s", delay: "0.14s", color: "#9fe6d4", accent: "#2f967c", wave: "-16px" },
+      { top: "40%", width: 390, dur: "1.52s", delay: "0.04s", color: "#bfeaff", accent: "#257ea8", wave: "10px" },
+      { top: "54%", width: 310, dur: "1.42s", delay: "0.16s", color: "#ffb9a3", accent: "#d46b4d", wave: "-12px" },
+      { top: "66%", width: 360, dur: "1.48s", delay: "0.06s", color: "#ffffff", accent: "#53b8e8", wave: "15px" },
+      { top: "78%", width: 270, dur: "1.34s", delay: "0.18s", color: "#8fd8f7", accent: "#257ea8", wave: "-10px" },
+      { top: "12%", width: 220, dur: "1.28s", delay: "0.22s", color: "#dff6ff", accent: "#53b8e8", wave: "14px" },
+      { top: "48%", width: 330, dur: "1.46s", delay: "0.20s", color: "#c8f5e9", accent: "#2f967c", wave: "-15px" },
+      { top: "72%", width: 300, dur: "1.40s", delay: "0.12s", color: "#ffd9ce", accent: "#d46b4d", wave: "11px" },
+    ];
+
+    const frag = document.createDocumentFragment();
+    fishSpecs.forEach((f) => {
+      const wrap = document.createElement("div");
+      wrap.className = "transition-big-fish";
+      wrap.style.top = f.top;
+      wrap.style.width = `${f.width}px`;
+      wrap.style.setProperty("--dur", f.dur);
+      wrap.style.setProperty("--delay", f.delay);
+      wrap.style.setProperty("--wave-y", f.wave);
+      wrap.innerHTML = `
+        <svg viewBox="0 0 220 110" width="100%" height="auto" aria-hidden="true">
+          <path d="M18 55 Q82 12 162 46 L206 20 L192 55 L206 90 L162 64 Q82 98 18 55 Z"
+                fill="${f.color}" stroke="${f.accent}" stroke-width="3.5" stroke-linejoin="round" />
+          <path d="M92 31 L116 10 L124 34 Z" fill="${f.color}" stroke="${f.accent}" stroke-width="3" />
+          <circle cx="56" cy="48" r="5.5" fill="#214159" />
+          <path d="M84 55 Q96 63 84 71" fill="none" stroke="${f.accent}" stroke-width="3" stroke-linecap="round" />
+        </svg>
+      `;
+      frag.appendChild(wrap);
+    });
+    layer.appendChild(frag);
+
+    window.setTimeout(() => {
+      window.location.href = targetHref;
+    }, 1350);
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
-    const curtain = document.getElementById("opening-curtain");
+    const openingCurtain = document.getElementById("opening-curtain");
     const openingLines = document.getElementById("opening-lines");
     const openingBubbles = document.getElementById("opening-bubbles");
     const greetingEl = document.getElementById("gate-greeting-text");
-    const readoutEl = document.getElementById("ticket-hover-readout");
-    const ticketButtons = document.querySelectorAll("[data-ticket-id]");
 
+    const ticketButtons = document.querySelectorAll("[data-ticket-id]");
     const modal = document.getElementById("ticket-modal");
     const closeBtn = document.getElementById("close-ticket-modal");
     const eyebrowEl = document.getElementById("zoomed-ticket-eyebrow");
@@ -111,9 +168,11 @@
         : null;
 
     function startDialogueAndTickets() {
+      document.body.classList.remove("intro-locked");
       document.body.dataset.stage = "dialogue";
-      if (curtain) {
-        curtain.classList.add("is-done");
+
+      if (openingCurtain) {
+        openingCurtain.classList.add("is-hidden");
       }
 
       if (greetingWriter) {
@@ -122,10 +181,7 @@
         greetingEl.textContent = GREETING_LINE;
       }
 
-      const dialogueWait = prefersReducedMotion
-        ? 120
-        : GREETING_LINE.length * 42 + 380;
-
+      const dialogueWait = prefersReducedMotion ? 200 : GREETING_LINE.length * 42 + 320;
       window.setTimeout(() => {
         document.body.dataset.stage = "ready";
       }, dialogueWait);
@@ -138,224 +194,178 @@
       window.setTimeout(() => {
         document.body.dataset.stage = "bubbling";
         if (openingLines) {
-          openingLines.classList.add("is-dissolving");
+          openingLines.classList.add("is-fading");
         }
-        spawnDissolveBubbles(openingBubbles);
+        spawnPassingBubbles(openingBubbles);
 
         window.setTimeout(() => {
           startDialogueAndTickets();
-        }, 1450);
-      }, 2200);
+        }, 2800);
+      }, 2100);
     }
 
     // ======================================================================
-    // 横長チケット3枚のホバー／タッチ挙動
+    // チケットの直接選択（ホバー演出なし・クリック／タップで即座に拡大表示）
     // ======================================================================
-    let lastPointerType = "mouse";
-
-    function setReadout(text, highlighted) {
-      if (!readoutEl) return;
-      readoutEl.textContent = text;
-      readoutEl.classList.toggle("is-highlighted", Boolean(highlighted));
-    }
-
-    function clearTouchPreviews(exceptBtn) {
-      ticketButtons.forEach((b) => {
-        if (b !== exceptBtn) {
-          b.classList.remove("is-previewed");
-        }
-      });
-    }
-
-    ticketButtons.forEach((btn) => {
-      const dest = btn.dataset.destination || "";
-
-      btn.addEventListener("pointerdown", (event) => {
-        lastPointerType = event.pointerType || "mouse";
-      });
-
-      btn.addEventListener("mouseenter", () => {
-        setReadout(`行き先：${dest}（クリックでもぎりへ進めます）`, true);
-      });
-
-      btn.addEventListener("mouseleave", () => {
-        const previewed = document.querySelector(".mini-ticket.is-previewed");
-        if (previewed) {
-          setReadout(
-            `行き先：${previewed.dataset.destination}（もういちど押すともぎれます）`,
-            true
-          );
-        } else {
-          setReadout("チケットにカーソルを合わせる（スマホではタッチ）と行き先が見えます", false);
-        }
-      });
-
-      btn.addEventListener("focus", () => {
-        setReadout(`行き先：${dest}（決定でもぎりへ進めます）`, true);
-      });
-
-      btn.addEventListener("click", () => {
-        if (lastPointerType === "touch" && !btn.classList.contains("is-previewed")) {
-          clearTouchPreviews(btn);
-          btn.classList.add("is-previewed");
-          setReadout(`行き先：${dest}（もういちどタッチすると拡大してもぎれます）`, true);
-          return;
-        }
-        openModal(btn.dataset.ticketId);
-      });
-    });
-
-    // ======================================================================
-    // 拡大横長チケットのもぎりギミック
-    // ======================================================================
-    if (!modal || !stubEl) return;
-
     let activeTicket = null;
     let isDragging = false;
     let isTorn = false;
     let startX = 0;
     let startY = 0;
-    let activePointerId = null;
 
-    function updateProgress(ratio, dx, dy) {
+    function isVerticalLayout() {
+      return window.matchMedia && window.matchMedia("(max-width: 700px)").matches;
+    }
+
+    function updateTearProgress(ratio, dx, dy) {
       const clamped = Math.max(0, Math.min(1, ratio));
       const pct = Math.round(clamped * 100);
 
-      meterFillEl.style.width = `${pct}%`;
-      meterTextEl.textContent = `もぎり進捗 ${pct}%`;
+      if (meterFillEl) meterFillEl.style.width = `${pct}%`;
+      if (meterTextEl) meterTextEl.textContent = `もぎり進捗 ${pct}%`;
 
-      if (window.innerWidth <= 700) {
-        perfProgressEl.style.width = `${pct}%`;
-        perfProgressEl.style.height = "7px";
-      } else {
-        perfProgressEl.style.height = `${pct}%`;
-        perfProgressEl.style.width = "7px";
+      if (perfProgressEl) {
+        if (isVerticalLayout()) {
+          perfProgressEl.style.width = `${pct}%`;
+          perfProgressEl.style.height = "7px";
+        } else {
+          perfProgressEl.style.height = `${pct}%`;
+          perfProgressEl.style.width = "7px";
+        }
       }
 
-      if (!isTorn) {
-        const limitedX = Math.max(-18, Math.min(96, dx * 0.65));
-        const limitedY = Math.max(-18, Math.min(96, dy * 0.65));
-        const rotate = clamped * 11;
-        stubEl.style.transform = `translate(${limitedX}px, ${limitedY}px) rotate(${rotate}deg)`;
+      if (stubEl && !isTorn) {
+        const moveX = Math.max(0, dx * 0.65);
+        const moveY = Math.max(0, dy * 0.65);
+        const rot = clamped * 14;
+        stubEl.style.transform = `translate(${moveX}px, ${moveY}px) rotate(${rot}deg)`;
       }
     }
 
-    function resetStub() {
+    function resetStubVisual() {
       isDragging = false;
       isTorn = false;
-      activePointerId = null;
-      stubEl.classList.remove("is-dragging", "is-torn");
-      stubEl.style.transform = "";
-      updateProgress(0, 0, 0);
-      statusEl.textContent = "";
+      if (stubEl) {
+        stubEl.classList.remove("is-dragging", "is-torn");
+        stubEl.style.transform = "";
+      }
+      updateTearProgress(0, 0, 0);
+      if (statusEl) statusEl.textContent = "";
     }
 
-    function openModal(ticketId) {
-      const data = TICKETS[ticketId];
-      if (!data) return;
-      activeTicket = data;
-      resetStub();
+    function openTicketModal(ticketKey) {
+      const ticket = TICKETS[ticketKey];
+      if (!ticket || !modal) return;
+      activeTicket = ticket;
+      resetStubVisual();
 
-      eyebrowEl.textContent = data.eyebrow;
-      visualEl.innerHTML = data.svg;
-      titleEl.textContent = data.title;
-      descEl.textContent = data.desc;
+      if (eyebrowEl) eyebrowEl.textContent = ticket.eyebrow;
+      if (visualEl) visualEl.innerHTML = ticket.svg;
+      if (titleEl) titleEl.textContent = ticket.title;
+      if (descEl) descEl.textContent = ticket.desc;
 
       modal.classList.add("is-open");
       modal.setAttribute("aria-hidden", "false");
-      stubEl.focus({ preventScroll: true });
+      if (stubEl) stubEl.focus();
     }
 
-    function closeModal() {
-      if (isTorn) return;
+    function closeTicketModal() {
+      if (!modal || isTorn) return;
       modal.classList.remove("is-open");
       modal.setAttribute("aria-hidden", "true");
-      activeTicket = null;
-      resetStub();
+      resetStubVisual();
     }
 
     function completeTear() {
-      if (!activeTicket || isTorn) return;
+      if (isTorn || !activeTicket) return;
       isTorn = true;
       isDragging = false;
-      updateProgress(1, 90, 40);
-      stubEl.classList.remove("is-dragging");
-      stubEl.classList.add("is-torn");
-      statusEl.textContent = `チケットを確認しました！「${activeTicket.title}」へご案内します…`;
+      updateTearProgress(1, 0, 0);
 
-      const targetHref = activeTicket.href;
+      if (stubEl) {
+        stubEl.classList.remove("is-dragging");
+        stubEl.classList.add("is-torn");
+      }
+      if (statusEl) {
+        statusEl.textContent = `チケットがもぎれました！『${activeTicket.title}』へご案内します…`;
+      }
+
+      const destinationHref = activeTicket.href;
       window.setTimeout(() => {
-        window.location.href = targetHref;
-      }, 520);
+        playFishSchoolTransition(destinationHref);
+      }, 360);
     }
 
-    closeBtn.addEventListener("click", closeModal);
-
-    modal.addEventListener("click", (event) => {
-      if (event.target === modal) {
-        closeModal();
-      }
+    ticketButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openTicketModal(btn.dataset.ticketId);
+      });
     });
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", closeTicketModal);
+    }
+
+    if (modal) {
+      modal.addEventListener("click", (event) => {
+        if (event.target === modal) {
+          closeTicketModal();
+        }
+      });
+    }
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && modal.classList.contains("is-open")) {
-        closeModal();
+      if (event.key === "Escape" && modal && modal.classList.contains("is-open")) {
+        closeTicketModal();
       }
     });
 
-    perforationWrap.addEventListener("pointerdown", (event) => {
-      if (!activeTicket || isTorn) return;
-      isDragging = true;
-      activePointerId = event.pointerId;
-      startX = event.clientX;
-      startY = event.clientY;
-      stubEl.classList.add("is-dragging");
-      if (perforationWrap.setPointerCapture) {
-        try {
-          perforationWrap.setPointerCapture(event.pointerId);
-        } catch (_) {
-          // ignore
+    const dragTarget = perforationWrap || stubEl;
+    if (dragTarget && stubEl) {
+      dragTarget.addEventListener("pointerdown", (event) => {
+        if (isTorn) return;
+        isDragging = true;
+        startX = event.clientX;
+        startY = event.clientY;
+        stubEl.classList.add("is-dragging");
+        if (dragTarget.setPointerCapture) {
+          dragTarget.setPointerCapture(event.pointerId);
         }
-      }
-    });
+      });
 
-    perforationWrap.addEventListener("pointermove", (event) => {
-      if (!isDragging || event.pointerId !== activePointerId || isTorn) return;
+      dragTarget.addEventListener("pointermove", (event) => {
+        if (!isDragging || isTorn) return;
+        const dx = event.clientX - startX;
+        const dy = event.clientY - startY;
+        const pull = Math.max(dx, dy, Math.hypot(Math.max(0, dx), Math.max(0, dy)) * 0.85);
+        const ratio = pull / TEAR_DISTANCE_PX;
+        updateTearProgress(ratio, dx, dy);
 
-      const dx = event.clientX - startX;
-      const dy = event.clientY - startY;
-      const directionalDistance = Math.max(
-        Math.hypot(Math.max(0, dx), Math.max(0, dy)),
-        Math.abs(dy) * 0.9,
-        Math.abs(dx) * 0.9
-      );
-      const ratio = directionalDistance / TEAR_DISTANCE_PX;
-      updateProgress(ratio, dx, dy);
+        if (ratio >= 1) {
+          completeTear();
+        }
+      });
 
-      if (ratio >= 1) {
-        completeTear();
-      }
-    });
+      const endDrag = () => {
+        if (!isDragging || isTorn) return;
+        isDragging = false;
+        stubEl.classList.remove("is-dragging");
+        stubEl.style.transform = "";
+        updateTearProgress(0, 0, 0);
+        if (statusEl) {
+          statusEl.textContent = "もう少しぐっと引っ張るともぎれます。";
+        }
+      };
 
-    function handlePointerEnd(event) {
-      if (!isDragging || event.pointerId !== activePointerId) return;
-      isDragging = false;
-      activePointerId = null;
-      stubEl.classList.remove("is-dragging");
-      if (!isTorn) {
-        resetStub();
-        statusEl.textContent = "もう少しぐいっとドラッグ（スワイプ）するとチケットがもぎれます。";
-      }
+      dragTarget.addEventListener("pointerup", endDrag);
+      dragTarget.addEventListener("pointercancel", endDrag);
+
+      stubEl.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          completeTear();
+        }
+      });
     }
-
-    perforationWrap.addEventListener("pointerup", handlePointerEnd);
-    perforationWrap.addEventListener("pointercancel", handlePointerEnd);
-
-    stubEl.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        completeTear();
-      }
-    });
   });
 })();
