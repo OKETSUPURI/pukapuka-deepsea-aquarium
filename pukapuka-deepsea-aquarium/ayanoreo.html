@@ -27,6 +27,7 @@
               </svg>
               <span>ぷかぷか深海水族館</span>
             </a>
+
             <nav class="site-nav" aria-label="サイト案内">
               <a href="index.html" class="tactile-btn tactile-btn--cream tactile-btn--sm">入口に戻る</a>
               <a href="ayanoreo.html" class="tactile-btn tactile-btn--sm is-current-page">あやのれお公式</a>
@@ -43,13 +44,13 @@
             <span class="page-banner__pill">あやのれお公式ウェブサイト</span>
             <h1 class="page-banner__title">あやのれおの作品展示室</h1>
             <p class="page-banner__lead">
-              缶バッジやハンコのかたちで並べた、お仕事作品と二次創作のコレクションです。
+              美術館の回廊、書店の本棚、映画館のスクリーン——ジャンルごとに異なる空間で、ワーク（お仕事）と二次創作を巡れます。
             </p>
           </div>
         </section>
 
         <div class="container">
-          <!-- 質問ダイアログ -->
+          <!-- ジャンル選択ダイアログ -->
           <section
             id="origin-dialog"
             class="origin-dialog"
@@ -59,18 +60,19 @@
               あなたはどこからあやのれおを知りましたか？
             </h2>
             <p class="origin-dialog__hint">
-              ピンときたものをぽちっと押してみてね。そのジャンルの作品たちが、お仕事作品・二次創作の順に並びます。
+              ジャンルを選ぶと、その世界観に合わせた展示室が開きます（すべて「ワーク（お仕事）」→「二次創作」の順で並びます）。
             </p>
 
             <div class="genre-choices" role="radiogroup" aria-label="ジャンル選択">
               <button type="button" class="genre-object-btn genre-object-btn--illust" data-genre="illust">
                 <svg viewBox="0 0 64 56" aria-hidden="true">
-                  <circle cx="32" cy="28" r="18" fill="#ffffff" stroke="#257ea8" stroke-width="2" />
-                  <path d="M18 35 A15 12 0 0 1 46 35 Z" fill="#8fd8f7" />
-                  <circle cx="41" cy="19" r="3.5" fill="#ff9a7b" />
+                  <rect x="12" y="10" width="40" height="36" rx="4" fill="#ffffff" stroke="#257ea8" stroke-width="2.2" />
+                  <rect x="17" y="15" width="30" height="26" fill="#eaf8ff" stroke="#53b8e8" stroke-width="1.4" />
+                  <path d="M19 37 A13 10 0 0 1 45 37 Z" fill="#8fd8f7" />
+                  <circle cx="38" cy="23" r="3.5" fill="#ff9a7b" />
                 </svg>
                 <span class="genre-object-btn__label">イラスト</span>
-                <span class="placeholder-tag">アイコン（仮）</span>
+                <span class="genre-object-btn__sub">美術館ギャラリー</span>
               </button>
 
               <button type="button" class="genre-object-btn genre-object-btn--3d" data-genre="3d">
@@ -82,17 +84,7 @@
                   <line x1="32" y1="29" x2="32" y2="50" stroke="#4966b2" stroke-width="1.6" />
                 </svg>
                 <span class="genre-object-btn__label">3D</span>
-                <span class="placeholder-tag">アイコン（仮）</span>
-              </button>
-
-              <button type="button" class="genre-object-btn genre-object-btn--vocaloid" data-genre="vocaloid">
-                <svg viewBox="0 0 64 56" aria-hidden="true">
-                  <circle cx="32" cy="28" r="19" fill="#ffffff" stroke="#2f967c" stroke-width="2" />
-                  <circle cx="32" cy="28" r="11" fill="none" stroke="#4ec4a7" stroke-width="1.6" stroke-dasharray="3 3" />
-                  <circle cx="32" cy="28" r="4.5" fill="#4ec4a7" />
-                </svg>
-                <span class="genre-object-btn__label">ボカロ曲</span>
-                <span class="placeholder-tag">アイコン（仮）</span>
+                <span class="genre-object-btn__sub">立体展示回廊</span>
               </button>
 
               <button type="button" class="genre-object-btn genre-object-btn--manga" data-genre="manga">
@@ -103,13 +95,24 @@
                   <path d="M37 35 Q42 25 46 35" fill="none" stroke="#d46b4d" stroke-width="1.8" />
                 </svg>
                 <span class="genre-object-btn__label">漫画</span>
-                <span class="placeholder-tag">アイコン（仮）</span>
+                <span class="genre-object-btn__sub">本屋さんの書棚</span>
+              </button>
+
+              <button type="button" class="genre-object-btn genre-object-btn--media" data-genre="media">
+                <svg viewBox="0 0 64 56" aria-hidden="true">
+                  <rect x="10" y="14" width="44" height="30" rx="5" fill="#182232" stroke="#2f967c" stroke-width="2" />
+                  <polygon points="27,22 41,29 27,36" fill="#62d1b2" />
+                </svg>
+                <span class="genre-object-btn__label">曲・映像</span>
+                <span class="genre-object-btn__sub">映画館シアター</span>
               </button>
             </div>
           </section>
+        </div>
 
-          <!-- 選択ジャンルの作品エリア -->
-          <div id="works-stage" class="works-stage is-hidden" aria-live="polite">
+        <!-- 選択ジャンルの展示ステージ -->
+        <div id="works-stage" class="works-stage is-hidden" aria-live="polite">
+          <div class="container">
             <div class="works-summary">
               <div>
                 <h2 id="works-summary-title" class="works-summary__title">えらんだジャンル</h2>
@@ -117,21 +120,111 @@
               </div>
               <a href="index.html" class="tactile-btn tactile-btn--cream tactile-btn--sm">入口を考え直す</a>
             </div>
-
-            <!-- 1. ワーク（お仕事）セクション -->
-            <section class="works-section" aria-labelledby="work-section-heading">
-              <h3 id="work-section-heading" class="shell-heading">ワーク（お仕事絵）</h3>
-              <div id="work-cards-grid" class="showcase-scatter"></div>
-            </section>
-
-            <!-- 2. 二次創作セクション -->
-            <section class="works-section" aria-labelledby="fanart-section-heading">
-              <h3 id="fanart-section-heading" class="shell-heading">二次創作</h3>
-              <div id="fanart-cards-grid" class="showcase-scatter"></div>
-            </section>
           </div>
+
+          <!-- ジャンル別の動的展示領域 -->
+          <div id="genre-world-root" class="genre-world-root"></div>
         </div>
       </main>
+
+      <!-- 漫画用：本が開いてサンプルページが読めるモーダル -->
+      <div
+        id="manga-book-modal"
+        class="world-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="manga-modal-title"
+        aria-hidden="true"
+      >
+        <div class="manga-reader-sheet">
+          <div class="manga-reader-sheet__top">
+            <div>
+              <span id="manga-modal-category" class="manga-reader-sheet__badge">お仕事漫画</span>
+              <h2 id="manga-modal-title" class="manga-reader-sheet__title">作品タイトル</h2>
+            </div>
+            <button type="button" id="close-manga-modal" class="tactile-btn tactile-btn--cream tactile-btn--sm">
+              本を閉じて棚へ戻す
+            </button>
+          </div>
+
+          <div class="manga-spread" id="manga-spread">
+            <div class="manga-page manga-page--left">
+              <div id="manga-page-left-art" class="manga-page__art"></div>
+              <p id="manga-page-left-text" class="manga-page__caption"></p>
+              <span id="manga-page-left-num" class="manga-page__num">P.1</span>
+            </div>
+            <div class="manga-spine" aria-hidden="true"></div>
+            <div class="manga-page manga-page--right">
+              <div id="manga-page-right-art" class="manga-page__art"></div>
+              <p id="manga-page-right-text" class="manga-page__caption"></p>
+              <span id="manga-page-right-num" class="manga-page__num">P.2</span>
+            </div>
+          </div>
+
+          <div class="manga-reader-sheet__controls">
+            <button type="button" id="manga-prev-page" class="tactile-btn tactile-btn--cream tactile-btn--sm">
+              ← 前の見開き
+            </button>
+            <span id="manga-spread-indicator" class="manga-spread-indicator">1 / 2 見開き</span>
+            <button type="button" id="manga-next-page" class="tactile-btn tactile-btn--coral tactile-btn--sm">
+              次の見開き →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 曲・映像用：下から出てくるカチンコ（クラッパーボード）演出レイヤー -->
+      <div id="clapper-overlay" class="clapper-overlay" aria-hidden="true">
+        <div id="clapperboard" class="clapperboard">
+          <div id="clapper-stick" class="clapperboard__stick">
+            <div class="clapper-stripes"></div>
+          </div>
+          <div class="clapperboard__body">
+            <div class="clapper-stripes clapper-stripes--fixed"></div>
+            <div class="clapperboard__meta">
+              <span class="clapperboard__label">PUKAPUKA THEATER / TAKE 01</span>
+              <strong id="clapper-scene-title" class="clapperboard__title">作品タイトル</strong>
+            </div>
+          </div>
+          <div id="clapper-bang-badge" class="clapper-bang-badge">カン！</div>
+        </div>
+      </div>
+
+      <!-- 曲・映像用：カチンコ演出後に開く再生エリアモーダル -->
+      <div
+        id="cinema-player-modal"
+        class="world-modal world-modal--cinema"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cinema-player-title"
+        aria-hidden="true"
+      >
+        <div class="cinema-player-box">
+          <div class="cinema-player-box__top">
+            <div>
+              <span id="cinema-player-tag" class="cinema-player-tag">NOW PLAYING</span>
+              <h2 id="cinema-player-title" class="cinema-player-title">作品タイトル</h2>
+            </div>
+            <button type="button" id="close-cinema-modal" class="tactile-btn tactile-btn--cream tactile-btn--sm">
+              シアターを閉じる
+            </button>
+          </div>
+
+          <div id="cinema-screen" class="cinema-screen">
+            <div id="cinema-screen-visual" class="cinema-screen__visual"></div>
+            <div class="cinema-equalizer" id="cinema-equalizer" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="cinema-controls">
+            <button type="button" id="cinema-toggle-play" class="tactile-btn tactile-btn--mint tactile-btn--sm">
+              一時停止
+            </button>
+            <p id="cinema-player-desc" class="cinema-player-desc"></p>
+          </div>
+        </div>
+      </div>
 
       <footer class="site-footer">
         <div class="container">
