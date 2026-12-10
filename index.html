@@ -13,45 +13,30 @@
     <link rel="stylesheet" href="css/common.css" />
     <link rel="stylesheet" href="css/index.css" />
   </head>
-  <body class="intro-locked" data-stage="loading">
-    <!-- 導入1・2：真っ暗な画面に文字 → 下から大きな泡が数個ゆっくり昇って過ぎ去る -->
-    <div id="opening-curtain" class="opening-curtain" aria-live="polite">
-      <div class="opening-stage">
-        <p id="opening-lines" class="opening-lines">
-          ようこそ やさしい水の居場所へ<br />
-          ぷかぷか深海水族館は
-        </p>
-      </div>
-      <div id="opening-bubbles" class="opening-bubbles" aria-hidden="true"></div>
+  <body class="intro-locked" data-stage="white-intro">
+    <!-- 1. 最初の画面：白い背景に黒い文字で「ようこそ／ぷかぷか深海水族館へ」とだけ表示 -->
+    <div id="white-opening-curtain" class="white-opening-curtain" aria-live="polite">
+      <p class="white-opening-curtain__text">
+        ようこそ<br />
+        ぷかぷか深海水族館へ
+      </p>
     </div>
-
     <div class="site-shell">
       <main class="entrance-main">
-        <div class="container entrance-stage">
-          <!-- 導入3：真っ暗な背景にキャラクター（仮図形）だけ＋会話吹き出し -->
-          <section id="gate-character-scene" class="gate-character-scene" aria-label="受付の案内">
+        <div class="entrance-stage">
+          <!-- 2. 真っ黒な背景の上部中央：キャラクター（白い丸＋三角の仮図形） -->
+          <section id="gate-character-scene" class="gate-character-scene" aria-label="受付の案内人">
             <div class="character-spot">
               <div class="character-figure" aria-hidden="true">
-                <svg viewBox="0 0 160 160" width="148" height="148">
-                  <circle cx="80" cy="58" r="28" fill="#ffe9de" stroke="#ff8e72" stroke-width="2.4" />
-                  <path d="M52 58 A28 28 0 0 1 108 58" fill="#53b8e8" fill-opacity="0.78" />
-                  <path d="M44 134 A36 32 0 0 1 116 134 Z" fill="#6bc9f0" stroke="#ffffff" stroke-width="2.4" />
-                  <circle cx="70" cy="60" r="3" fill="#214159" />
-                  <circle cx="90" cy="60" r="3" fill="#214159" />
-                  <path d="M74 70 Q80 75 86 70" fill="none" stroke="#d46b4d" stroke-width="2.2" stroke-linecap="round" />
+                <svg viewBox="0 0 180 180" width="168" height="168">
+                  <circle cx="90" cy="52" r="28" fill="#ffffff" />
+                  <polygon points="90,78 44,162 136,162" fill="#ffffff" />
                 </svg>
               </div>
-              <span class="character-placeholder-label">キャラクター（仮）</span>
-            </div>
-
-            <div class="gate-dialogue-wrap">
-              <div class="gate-speech-bubble" aria-live="polite">
-                <p id="gate-greeting-text" class="gate-speech-bubble__text"></p>
-              </div>
+              <span class="character-placeholder-label">案内人（仮図形）</span>
             </div>
           </section>
-
-          <!-- 横長チケット3枚の選択エリア（クリック／タップで直接選択） -->
+          <!-- 2. 下半分：横長のチケット3枚が、少し斜めに傾いて浮かぶように並ぶ -->
           <section id="ticket-selection-area" class="ticket-selection-area" aria-label="チケットを選ぶ">
             <div class="mini-ticket-row" role="list">
               <!-- 左：あやのれお公式ウェブサイト -->
@@ -79,8 +64,7 @@
                   <span>半券</span>
                 </span>
               </button>
-
-              <!-- 真ん中：UTAU音源・絢乃 公式ウェブサイト -->
+              <!-- 中央：UTAU音源・絢乃 公式ウェブサイト -->
               <button
                 type="button"
                 class="mini-ticket mini-ticket--center"
@@ -104,7 +88,6 @@
                   <span>半券</span>
                 </span>
               </button>
-
               <!-- 右：ぷかぷか深海水族館 本館 -->
               <button
                 type="button"
@@ -131,10 +114,15 @@
               </button>
             </div>
           </section>
+          <!-- 3. 画面下の水色の角丸の大きなダイアログボックス（白い太めの枠線つき） -->
+          <section class="gate-dialogue-dock" aria-label="案内メッセージ">
+            <div class="gate-dialogue-box" aria-live="polite">
+              <p id="gate-greeting-text" class="gate-dialogue-box__text"></p>
+            </div>
+          </section>
         </div>
       </main>
-
-      <!-- 拡大チケットモーダル（横長のもぎり演出） -->
+      <!-- 4. 拡大チケットモーダル（もぎり演出） -->
       <div
         id="ticket-modal"
         class="ticket-modal"
@@ -150,7 +138,6 @@
               考え直す
             </button>
           </div>
-
           <div class="zoomed-ticket">
             <div class="zoomed-ticket__main">
               <div id="zoomed-ticket-eyebrow" class="zoomed-ticket__eyebrow">TICKET 01</div>
@@ -158,14 +145,12 @@
               <h2 id="zoomed-ticket-title" class="zoomed-ticket__title">チケット名</h2>
               <p id="zoomed-ticket-desc" class="zoomed-ticket__desc"></p>
             </div>
-
             <div class="zoomed-ticket__stub-wrap">
               <div class="perforation-line" aria-hidden="true">
                 <div class="perforation-dots">
                   <div id="perforation-progress" class="perforation-progress"></div>
                 </div>
               </div>
-
               <div
                 id="ticket-stub"
                 class="zoomed-ticket__stub"
@@ -189,15 +174,12 @@
               </div>
             </div>
           </div>
-
           <p id="ticket-modal-status" class="ticket-modal__status" aria-live="polite"></p>
         </div>
       </div>
-
-      <!-- チケットもぎり後：右から大きな魚の大群が左へ流れ去る場面転換オーバーレイ -->
+      <!-- 4. もぎった後に魚の大群が右から左へ流れる場面転換 -->
       <div id="fish-school-transition" class="fish-school-transition" aria-hidden="true"></div>
     </div>
-
     <script src="js/common.js"></script>
     <script src="js/index.js"></script>
   </body>
